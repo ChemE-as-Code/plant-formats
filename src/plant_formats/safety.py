@@ -102,7 +102,7 @@ def _walk_tags(node: Any, annotation: Any, path: Path) -> Iterator[tuple[Path, s
     elif isinstance(node, BaseModel):
         for name, info in type(node).model_fields.items():
             if name in node.model_fields_set:
-                hint = Annotated.__class_getitem__((info.annotation, *info.metadata)) if info.metadata else info.annotation  # type: ignore[attr-defined]
+                hint = Annotated[(info.annotation, *info.metadata)] if info.metadata else info.annotation  # type: ignore[attr-defined]
                 yield from _walk_tags(getattr(node, name), hint, (*path, info.alias or name))
     elif origin is list and isinstance(node, list):
         (item,) = get_args(annotation) or (Any,)
