@@ -41,7 +41,8 @@
                 "specified",
                 "given",
                 "assumed",
-                "calculated"
+                "calculated",
+                "estimated"
               ],
               "type": "string"
             },
@@ -117,7 +118,8 @@
                 "specified",
                 "given",
                 "assumed",
-                "calculated"
+                "calculated",
+                "estimated"
               ],
               "type": "string"
             },

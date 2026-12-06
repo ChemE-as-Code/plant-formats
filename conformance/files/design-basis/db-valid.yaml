@@ -1,0 +1,13 @@
+schema: pac/design-basis/0.8
+provenance: specified
+ProcessPlant: {ProcessPlantName: Example plant, ProcessPlantIdentificationCode: EX1}
+climate:
+  'upper limit site ambient temperature': {value: 35, unit: Cel}
+  'average ambient operating pressure at equipment location': {value: 1.013, unit: "bar{a}"}
+MaterialDefinition:
+  - {ID: prd_a, Description: Product A, MaterialClassID: product, TestSpecificationID: ts_a, flow: {value: 2, unit: t/h}}
+TestSpecification:
+  - {ID: ts_a, TestSpecificationCriteria: [{Sequence: 1, Expression: "A >= 99 wt%"}]}
+utilities_available:
+  - {id: steam_lp, name: LP steam, pressure: {value: 4, unit: "bar{g}"}}
+operation: {process_type: continuous, availability: {value: 0.95, unit: "1", provenance: assumed}}

@@ -1,0 +1,5 @@
+schema: pac/design-basis/0.8
+provenance: specified
+utilities_available:
+  - name: LP steam
+    pressure: {value: 4, unit: bar}

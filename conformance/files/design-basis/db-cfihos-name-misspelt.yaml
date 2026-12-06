@@ -1,0 +1,4 @@
+schema: pac/design-basis/0.8
+provenance: specified
+climate:
+  'upper limit ambient temperature': {value: 35, unit: Cel}

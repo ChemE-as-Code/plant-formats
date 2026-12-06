@@ -1,0 +1,7 @@
+schema: pac/design-basis/0.7
+provenance: specified
+IfcSite:
+  RefElevation: {value: 12, unit: m, provenance: estimated}
+operation:
+  process_type: batch
+  note: two shifts on weekdays

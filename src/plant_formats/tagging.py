@@ -134,3 +134,6 @@ def dexpi_classes(tag: str, tagging: Tagging) -> list[str]:
 #: Tags of one object under several conventions (owner, EPC, vendor), keyed by scheme name.
 #: Each is checked against its own scheme's tagging file.
 AlternateTags = dict[str, str]
+
+
+FORMATS = {"tagging": {"0.1": Tagging}}

@@ -14,7 +14,7 @@ from typing import Any
 import yaml
 from pydantic import BaseModel, ValidationError
 
-from .core import TBD, Composition, Quantity
+from .core import LEGACY_PROVENANCE, TBD, Composition, Quantity
 from .documents import UnknownFormat, model_for
 from .findings import Finding, Level
 from .units import legacy_replacement
@@ -118,8 +118,30 @@ def _quantity_rules(
     return findings
 
 
-def _context_findings(model: BaseModel, file: str, data: Any, lines: dict[Path, int]) -> list[Finding]:
+def _legacy_provenance(data: Any, path: Path = ()) -> Iterator[Path]:
+    """Every place a legacy provenance word is written."""
+    if isinstance(data, dict):
+        if data.get("provenance") in LEGACY_PROVENANCE:
+            yield (*path, "provenance")
+        for key, value in data.items():
+            yield from _legacy_provenance(value, (*path, key))
+    elif isinstance(data, list):
+        for i, value in enumerate(data):
+            yield from _legacy_provenance(value, (*path, i))
+
+
+def _legacy_provenance_findings(data: Any, file: str, lines: dict[Path, int]) -> list[Finding]:
     findings = []
+    for path in _legacy_provenance(data):
+        word = data
+        for step in path:
+            word = word[step]
+        findings.append(Finding(file, line_of(path, lines), "warning", "pac.provenance-legacy", f"{'.'.join(map(str, path))}: {word!r} is a legacy provenance word", f"write {LEGACY_PROVENANCE[word]}", _ids(path, data), path))
+    return findings
+
+
+def _context_findings(model: BaseModel, file: str, data: Any, lines: dict[Path, int]) -> list[Finding]:
+    findings = _legacy_provenance_findings(data, file, lines)
     for path, value, provenance, status in _walk(model, (), None, None):
         findings += _quantity_rules(value, provenance, status, file, path, line_of(path, lines), _ids(path, data), "error")
     return findings
@@ -156,7 +178,7 @@ def raw_quantity_findings(data: Any, lines: dict[Path, int], file: str) -> list[
                 walk(value, (*path, i), provenance, status)
 
     walk(data, (), None, None)
-    return findings
+    return _legacy_provenance_findings(data, file, lines) + findings
 
 
 def validate_text(text: str, file: str = "<text>") -> list[Finding]:

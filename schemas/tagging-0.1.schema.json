@@ -136,7 +136,8 @@
             "specified",
             "given",
             "assumed",
-            "calculated"
+            "calculated",
+            "estimated"
           ],
           "type": "string"
         },

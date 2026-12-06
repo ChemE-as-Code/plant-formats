@@ -1,0 +1,14 @@
+# The findings each file must produce (rule and line), and no others.
+db-valid.yaml: []
+db-pac-07.yaml:
+  - {rule: pac.provenance-legacy, line: 4}
+db-pressure-without-reference.yaml:
+  - {rule: pac.value-invalid, line: 5}
+db-flow-not-a-flow.yaml:
+  - {rule: pac.value-invalid, line: 4}
+db-unknown-test-spec.yaml:
+  - {rule: pac.value-invalid, line: 1}
+db-duplicate-id.yaml:
+  - {rule: pac.value-invalid, line: 1}
+db-cfihos-name-misspelt.yaml:
+  - {rule: pac.field-unknown, line: 4}
