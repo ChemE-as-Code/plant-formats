@@ -66,15 +66,17 @@ def meta(
     cfihos: str | None = None,
     mode: Mode = "value",
     dimension: str | None = None,
+    of: list[str] | None = None,
     description: str | None = None,
     **kwargs: Any,
 ) -> Any:
     """A pydantic ``Field`` carrying the shared field metadata (``x-pac`` in the JSON Schema).
 
     The overlay, the JSON Schema and the docs are generated from this, so a field's standard,
-    CFIHOS id, mode and dimension are written once.
+    CFIHOS id, mode and dimension are written once. ``of`` makes a text field a typed bare id:
+    the paths of the entries it names, e.g. ``["design_basis#standards[*]"]`` (decision 7).
     """
-    data = {k: v for k, v in {"standard": standard, "cfihos": cfihos, "mode": mode, "dimension": dimension}.items() if v}
+    data = {k: v for k, v in {"standard": standard, "cfihos": cfihos, "mode": mode, "dimension": dimension, "of": of}.items() if v}
     if mode == "derived":
         kwargs.setdefault("default", None)
     return Field(description=description, json_schema_extra={"x-pac": data}, **kwargs)

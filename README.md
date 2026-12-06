@@ -18,6 +18,7 @@ BCF 3.0 for reviews and UCUM for units. Where no standard has a word, the format
 | The specification (the formats in words) | [`spec/`](spec/) | CC BY 4.0 |
 | Pydantic v2 models, the source of truth | [`src/plant_formats/`](src/plant_formats/) | Apache-2.0 |
 | JSON Schema 2020-12, generated from the models | [`schemas/`](schemas/) | Apache-2.0 |
+| Plant as Code's format overlays (`pac/format-overlay/0.1`), generated from the models: `plant-formats overlay` | [`overlays/`](overlays/) | Apache-2.0 |
 | Conformance suite: valid and invalid files with the expected findings | [`conformance/`](conformance/) | CC BY 4.0 |
 | A validator, `plant-formats validate` | [`src/plant_formats/cli.py`](src/plant_formats/cli.py) | Apache-2.0 |
 | A worked example: an air separation unit from the ChemE-as-Code library | [`examples/asu-1/`](examples/asu-1/) | CC BY 4.0 |
