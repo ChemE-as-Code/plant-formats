@@ -5,7 +5,8 @@ Path grammar (one value, never a set)::
     path     := step ("." step)*
     step     := key selector*
     key      := name | 'quoted key' | "quoted key"
-    selector := "[" id "]"              the list item (or mapping entry) with that id
+    selector := "[" id "]"              the list item with that id (key `id`, or ISA-95's `ID`),
+                                        or the mapping entry with that key
               | "[" Key "=" Value "]"   the one list item whose Key equals Value
 
 Examples: ``design_basis#climate.'upper limit site ambient temperature'``,
@@ -97,8 +98,12 @@ def _select(node: Any, selector: Selector, where: str) -> Any:
         return node[selector.value]
     if not isinstance(node, Sequence) or isinstance(node, str):
         raise RefError(f"{where}: [{selector.value}] needs a list")
-    field = selector.key or "id"
-    hits = [item for item in node if isinstance(item, Mapping) and str(item.get(field)) == selector.value]
+    if selector.key:
+        field = selector.key
+        hits = [item for item in node if isinstance(item, Mapping) and str(item.get(field)) == selector.value]
+    else:  # an id: `id`, or ISA-95's `ID`
+        field = "id"
+        hits = [item for item in node if isinstance(item, Mapping) and selector.value in (item.get("id"), item.get("ID"))]
     if not hits:
         raise RefError(f"{where}: no item with {field} = {selector.value!r}")
     if len(hits) > 1:

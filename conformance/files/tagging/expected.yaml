@@ -14,5 +14,3 @@ tagging-missing-line-number.yaml:
   - {rule: pac.field-missing, line: 1}
 tagging-unanchored.yaml:
   - {rule: pac.value-invalid, line: 3}
-not-yaml.yaml:
-  - {rule: pac.yaml-syntax, line: 6}

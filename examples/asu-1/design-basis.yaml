@@ -1,61 +1,110 @@
-# ASU-1 design basis, part of it, in the shared quantity notation (no shared design-basis format
-# yet, so the file has no schema header; plant-formats still checks every quantity in it).
+# ASU-1 design basis, the main part, in pac/design-basis/0.8.
 # From the ChemE-as-Code process library (processes/asu-1/process/design-basis.yaml), CC BY 4.0.
 #
-# Provenance: values the owner fixed (decision D-099) are `specified`; engineering estimates
-# (ASSUMED in the library) are `assumed`. The default for the file is `specified`.
+# Provenance: values the owner fixed (decision D-099) are `specified`, the default for the file;
+# engineering estimates (ASSUMED in the library) are `assumed`.
+schema: pac/design-basis/0.8
 provenance: specified
+description: >-
+  Cryogenic air separation unit, double-column process without argon column. 500 t/d GOX 99.5 mol%
+  at 30 bar(g) (GOX compressor), 10,000 Nm3/h GAN with at most 10 ppm O2 at 8 bar(g), LOX/LIN backup
+  storage with cryogenic pumps and ambient-air vaporizers.
 
-capacity:
-  gox: {value: 500, unit: t/d, description: GOX product to pipeline}
-  gox_normal_volume: {value: 14600, unit: "m3{normal}/h", provenance: calculated, description: "20,833 kg/h / 1.429 kg/Nm3"}
-  gan: {value: 10000, unit: "m3{normal}/h"}
-  liquid_production:
+ProcessPlant: {ProcessPlantName: ASU-1, ProcessPlantIdentificationCode: ASU1}
+Site:
+  SiteName: Coastal industrial site (assumed)
+
+IfcSite:
+  RefElevation: {value: 5, unit: m, provenance: assumed, origin: estimate}
+
+climate:
+  'upper limit site ambient temperature': {value: 30, unit: Cel, description: "design ambient, with 80 % relative humidity (D-099)"}
+  'lower limit site ambient temperature': {value: -5, unit: Cel, provenance: assumed, origin: estimate}
+  'upper limit relative humidity': {value: 80, unit: "%"}
+  'average ambient operating pressure at equipment location': {value: 1.013, unit: "bar{a}"}
+
+site_requirements:
+  - id: sr_intake_survey
+    text: >-
+      A hydrocarbon intake survey of the site before basic engineering; the air intake stays away from
+      hydrocarbon sources (D-010).
     provenance: assumed
-    lox: {value: 600, unit: kg/h, origin: estimate, description: limited by the expander refrigeration (D-003)}
-    lin: {value: 600, unit: kg/h, origin: estimate}
-  operating_time: {value: 8400, unit: h/a, provenance: assumed, origin: estimate}
-  turndown: {value: 70, unit: "%", provenance: assumed, origin: design-rule, description: MAC inlet guide vanes and GOX compressor recycle}
 
-feeds:
-  - id: air
-    name: Atmospheric air
+MaterialDefinition:
+  - ID: raw_air
+    Description: Atmospheric air, the design air of D-099
+    MaterialClassID: raw_material
     flow: {value: 85840, unit: "m3{normal}/h", description: "dry air, the sizing rate of the plant (D-066, D-099)"}
     composition:
       basis: mole
       unit: "%"
       values: {nitrogen: 78.084, oxygen: 20.9476, argon: 0.934, carbon_dioxide: 0.042}
       source: dry air of the U.S. Standard Atmosphere 1976 / ISO 2533 (minor gases left out), CO2 420 ppm
-    pressure: {value: 1.013, unit: "bar{a}"}
-    temperature: {value: 30, unit: Cel}
-    relative_humidity: {value: 80, unit: "%"}
-
-products:
-  - id: gox
-    name: GOX
-    purity: O2 >= 99.5 mol%
-    flow: {value: 14600, unit: "m3{normal}/h"}
+    delivery:
+      pressure: {value: 1.013, unit: "bar{a}"}
+      temperature: {value: 30, unit: Cel}
+  - ID: prd_gox
+    Description: Gaseous oxygen to pipeline
+    MaterialClassID: product
+    TestSpecificationID: ts_gox
+    flow: {value: 500, unit: t/d, description: "14,600 Nm3/h"}
     delivery:
       pressure: {value: 30, unit: "bar{g}"}
       temperature: {value: 40, unit: Cel}
-  - id: gan
-    name: GAN
-    purity: O2 <= 10 ppm(mol)
+      battery_limit: pipeline
+  - ID: prd_gan
+    Description: Gaseous nitrogen to pipeline
+    MaterialClassID: product
+    TestSpecificationID: ts_gan
     flow: {value: 10000, unit: "m3{normal}/h"}
     delivery:
       pressure: {value: 8, unit: "bar{g}"}
       temperature: {value: 40, unit: Cel}
+      battery_limit: pipeline
+  - ID: prd_lox
+    Description: Liquid oxygen to backup storage
+    MaterialClassID: product
+    TestSpecificationID: ts_gox
+    flow: {value: 600, unit: kg/h, provenance: assumed, origin: estimate, description: limited by the expander refrigeration (D-003)}
+  - ID: prd_lin
+    Description: Liquid nitrogen to backup storage
+    MaterialClassID: product
+    TestSpecificationID: ts_gan
+    flow: {value: 600, unit: kg/h, provenance: assumed, origin: estimate}
 
-utilities:
+TestSpecification:
+  - ID: ts_gox
+    Description: Oxygen product purity
+    TestSpecificationCriteria: [{Sequence: 1, Expression: "O2 >= 99.5 mol%"}]
+  - ID: ts_gan
+    Description: Nitrogen product purity
+    TestSpecificationCriteria: [{Sequence: 1, Expression: "O2 <= 10 ppm(mol)"}]
+
+utilities_available:
   - id: cooling_water
+    name: Cooling water
+    fluid_code: CW
     supply_temperature: {value: 25, unit: Cel}
     return_temperature: {value: 35, unit: Cel}
-    supply_pressure: {value: 4, unit: "bar{g}", provenance: assumed, origin: estimate}
+    pressure: {value: 4, unit: "bar{g}", provenance: assumed, origin: estimate}
   - id: power
-    voltage: {value: 6.6, unit: kV, description: "MAC, GOX and GAN compressor motors; 400 V LV"}
+    name: Electric power
+    NominalVoltage: {value: 6.6, unit: kV, description: "MAC, GOX and GAN compressor motors; 400 V LV"}
+  - id: instrument_air
+    name: Instrument air
+    pressure: {value: 6, unit: "bar{g}", provenance: assumed, origin: estimate}
+    source: dry air after the TSA; backup N2 from the LIN vaporizers
+  - id: steam
+    name: Steam
+    available: false
+    description: the regeneration heater is electric
 
-site:
-  design_ambient_temperature: {value: 30, unit: Cel, description: with 80 % relative humidity}
-  min_ambient_temperature: {value: -5, unit: Cel, provenance: assumed, origin: estimate}
-  atmospheric_pressure: {value: 1.013, unit: "bar{a}"}
-  elevation: {value: 5, unit: m, provenance: assumed, origin: estimate}
+operation:
+  process_type: continuous
+  operating_time: {value: 8400, unit: h/a, provenance: assumed, origin: estimate}
+  turndown: {value: 70, unit: "%", provenance: assumed, origin: design-rule, description: MAC inlet guide vanes and GOX compressor recycle}
+
+standards:
+  - {id: std_eiga_13, code: EIGA Doc 13, title: Oxygen pipeline and piping systems}
+  - {id: std_eiga_33, code: EIGA Doc 33, title: Cleaning of equipment for oxygen service}
+  - {id: std_astm_g93, code: ASTM G93, title: Cleanliness levels and cleaning methods for materials and equipment used in oxygen-enriched environments}

@@ -132,7 +132,7 @@ bund: {ref: "building#structures.bunds[bd_tanks]"}
 
 `<alias>#<path>`. The alias names a document and is declared in the plant manifest. The path
 walks keys (`climate.wind`), quoted keys (`'upper limit ...'`), id selectors (`[bd_tanks]`, the
-list item with that `id`, or the mapping entry with that key) and filters (`[Fluid=steam]`, the
+list item with that `id` (or ISA-95's `ID`), or the mapping entry with that key) and filters (`[Fluid=steam]`, the
 one list item whose `Fluid` is `steam`). A reference names exactly one value.
 
 Rules (cross-file): the reference resolves; its target has the type the field declares; and it

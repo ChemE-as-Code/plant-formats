@@ -24,8 +24,11 @@ Status = Literal["draft", "checked", "released"]
 
 #: Where a value came from. ``specified``: a requirement or a design decision; ``given``: a fact
 #: from outside the design (measured, vendor, literature); ``assumed``: the author's estimate or
-#: rule of thumb; ``calculated``: computed by a tool from other values.
-Provenance = Literal["specified", "given", "assumed", "calculated"]
+#: rule of thumb; ``calculated``: computed by a tool from other values. ``estimated`` (Plant as
+#: Code 0.x) is read as a legacy spelling of ``assumed`` with origin ``estimate``, with a warning.
+Provenance = Literal["specified", "given", "assumed", "calculated", "estimated"]
+
+LEGACY_PROVENANCE = {"estimated": "assumed (origin: estimate)"}
 
 #: What kind of figure it is, refining the provenance (the pairs are in ``ORIGINS``).
 Origin = Literal["measured", "vendor", "literature", "design-rule", "estimate", "simulated", "correlation"]
@@ -35,6 +38,7 @@ ORIGINS: dict[str, frozenset[str]] = {
     "given": frozenset({"measured", "vendor", "literature"}),
     "assumed": frozenset({"design-rule", "estimate", "literature"}),
     "calculated": frozenset({"simulated", "correlation"}),
+    "estimated": frozenset({"estimate"}),
 }
 
 #: How a format field is filled (schema metadata, see ``meta``). A derived field is computed

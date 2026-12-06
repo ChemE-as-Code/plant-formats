@@ -1,0 +1,2099 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/design-basis-0.7.schema.json",
+  "title": "DesignBasis",
+  "$defs": {
+    "Batch": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "size_nominal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "mass"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "size_min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "mass"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cycle_time_target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "time"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Batch",
+      "type": "object"
+    },
+    "Climate": {
+      "additionalProperties": false,
+      "description": "Site climate under CFIHOS 2.0 property names, copied onto each tag that has them in a\nCFIHOS handover.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "upper limit site ambient temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "temperature"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "lower limit site ambient temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "temperature"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "upper limit daily average ambient air temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "temperature"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "upper limit relative humidity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "dimensionless"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "lower limit site relative humidity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "dimensionless"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "average relative humidity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "dimensionless"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "average ambient operating pressure at equipment location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "pressure"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "prevailing_wind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prevailing Wind"
+        }
+      },
+      "title": "Climate",
+      "type": "object"
+    },
+    "Composition": {
+      "additionalProperties": false,
+      "description": "Fractions keyed by component id. They sum to 1 (or 100 with unit ``%``) within\n``COMPOSITION_TOLERANCE``; that the keys exist in the component list is a cross-file check.",
+      "properties": {
+        "basis": {
+          "enum": [
+            "mass",
+            "mole"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "unit": {
+          "default": "1",
+          "enum": [
+            "1",
+            "%"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "values": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_]*$": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "title": "Values",
+          "type": "object"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "basis",
+        "values"
+      ],
+      "title": "Composition",
+      "type": "object"
+    },
+    "Constraints": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "headroom_min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "length"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "general": {
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          },
+          "title": "General",
+          "type": "array"
+        }
+      },
+      "title": "Constraints",
+      "type": "object"
+    },
+    "Delivery": {
+      "additionalProperties": false,
+      "description": "Where and how a product leaves the plant, or a raw material arrives.",
+      "properties": {
+        "pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "pressure"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "temperature"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "battery_limit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. pipeline, road tanker, storage",
+          "title": "Battery Limit",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "title": "Delivery",
+      "type": "object"
+    },
+    "IfcSiteData": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "RefElevation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "length"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "IFC 4.3 IfcSite"
+          }
+        },
+        "RefLatitude": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reflatitude",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IFC 4.3 IfcSite"
+          }
+        },
+        "RefLongitude": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reflongitude",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IFC 4.3 IfcSite"
+          }
+        },
+        "TrueNorth": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A direction [x, y] in the plant frame.",
+          "title": "Truenorth",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IFC 4.3 IfcGeometricRepresentationContext.TrueNorth"
+          }
+        }
+      },
+      "title": "IfcSiteData",
+      "type": "object"
+    },
+    "Material": {
+      "additionalProperties": false,
+      "description": "A raw material, product or by-product (ISA-95 / B2MML MaterialDefinition).",
+      "properties": {
+        "ID": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "B2MML MaterialDefinition"
+          }
+        },
+        "Description": {
+          "title": "Description",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "B2MML MaterialDefinition"
+          }
+        },
+        "MaterialClassID": {
+          "description": "e.g. raw_material, product, by_product, utility",
+          "title": "Materialclassid",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "B2MML MaterialDefinition"
+          }
+        },
+        "TestSpecificationID": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Testspecificationid",
+          "x-pac": {
+            "mode": "value",
+            "standard": "B2MML MaterialDefinition"
+          }
+        },
+        "annual_demand": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "mass_flow"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "annual": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "mass_flow"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A co-product's annual amount.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "packaging": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Packaging"
+        },
+        "supply": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supply"
+        },
+        "flow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The design rate, as mass, volume or molar flow (added in 0.8).",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "composition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Composition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Added in 0.8.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "delivery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Delivery"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Added in 0.8.",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "ID",
+        "Description",
+        "MaterialClassID"
+      ],
+      "title": "Material",
+      "type": "object"
+    },
+    "Operation": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "process_type": {
+          "description": "continuous, batch, semi-batch or campaign",
+          "title": "Process Type",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "days_per_week": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Days Per Week"
+        },
+        "shifts_per_day": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shifts Per Day"
+        },
+        "hours_per_shift": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "time"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "weeks_per_year": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weeks Per Year"
+        },
+        "availability": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "dimensionless"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "operating_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "dimensionless"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hours a year, e.g. {value: 8400, unit: h/a} (added in 0.8).",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "turndown": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "dimensionless"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The lowest rate as a fraction of design (added in 0.8).",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "process_type"
+      ],
+      "title": "Operation",
+      "type": "object"
+    },
+    "ProcessPlantData": {
+      "additionalProperties": false,
+      "properties": {
+        "ProcessPlantName": {
+          "title": "Processplantname",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0 Plant/PlantStructure.ProcessPlant"
+          }
+        },
+        "ProcessPlantIdentificationCode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Processplantidentificationcode",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0 Plant/PlantStructure.ProcessPlant"
+          }
+        }
+      },
+      "required": [
+        "ProcessPlantName"
+      ],
+      "title": "ProcessPlantData",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A value with its unit and where it came from.\n\n``provenance`` and ``status`` may be left out when an enclosing object or the document\nstates them; the validator then applies the nearest one, and reports a quantity that has\nnone. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Limits that belong to the value (operating window, design envelope), in its unit.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "Requirement": {
+      "additionalProperties": false,
+      "description": "One requirement, after ISO/IEC/IEEE 29148's concepts: an id and the text.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "verified_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How the requirement is verified (a check, test or review).",
+          "title": "Verified By",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "Requirement",
+      "type": "object"
+    },
+    "ScopeEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "verified_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How the requirement is verified (a check, test or review).",
+          "title": "Verified By",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "system": {
+          "title": "System",
+          "type": "string"
+        },
+        "by": {
+          "description": "Who designs or supplies it: here, owner, vendor, ...",
+          "title": "By",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "system",
+        "by"
+      ],
+      "title": "ScopeEntry",
+      "type": "object"
+    },
+    "SiteData": {
+      "additionalProperties": false,
+      "properties": {
+        "SiteName": {
+          "title": "Sitename",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0 Plant/PlantStructure.Site"
+          }
+        }
+      },
+      "required": [
+        "SiteName"
+      ],
+      "title": "SiteData",
+      "type": "object"
+    },
+    "StandardRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 source standard"
+          }
+        },
+        "title": {
+          "title": "Title",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 source standard"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "title"
+      ],
+      "title": "StandardRef",
+      "type": "object"
+    },
+    "TestCriterion": {
+      "additionalProperties": false,
+      "properties": {
+        "Sequence": {
+          "title": "Sequence",
+          "type": "integer",
+          "x-pac": {
+            "mode": "value",
+            "standard": "B2MML TestSpecificationCriteria"
+          }
+        },
+        "Expression": {
+          "title": "Expression",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "B2MML TestSpecificationCriteria"
+          }
+        }
+      },
+      "required": [
+        "Sequence",
+        "Expression"
+      ],
+      "title": "TestCriterion",
+      "type": "object"
+    },
+    "TestSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "ID": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "B2MML TestSpecification"
+          }
+        },
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "B2MML TestSpecification"
+          }
+        },
+        "TestSpecificationCriteria": {
+          "items": {
+            "$ref": "#/$defs/TestCriterion"
+          },
+          "title": "Testspecificationcriteria",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "B2MML TestSpecification"
+          }
+        }
+      },
+      "required": [
+        "ID"
+      ],
+      "title": "TestSpec",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
+      "properties": {
+        "distribution": {
+          "enum": [
+            "normal",
+            "lognormal",
+            "uniform",
+            "triangular"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "relative": {
+          "default": true,
+          "title": "Relative",
+          "type": "boolean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "gsd2": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gsd2"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the uncertainty comes from (evidence, pedigree, source).",
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    },
+    "Utility": {
+      "additionalProperties": false,
+      "description": "A utility the site provides.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "fluid_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fluid Code"
+        },
+        "pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "pressure"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "supply_temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "temperature"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "return_temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "temperature"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "capacity_required": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "mass_flow"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the site must deliver (a flow).",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "duty_required": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "power"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the site must carry (a heat).",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "NominalVoltage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "voltage"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0"
+          }
+        },
+        "AlternatingCurrentFrequency": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-pac": {
+                "dimension": "frequency"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0"
+          }
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "supply": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the supply is beyond its values (TN-S, ...).",
+          "title": "Supply",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "available": {
+          "default": true,
+          "title": "Available",
+          "type": "boolean"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Utility",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A plant's design basis (``design-basis.yaml``).",
+  "properties": {
+    "schema": {
+      "enum": [
+        "pac/design-basis/0.8",
+        "pac/design-basis/0.7"
+      ],
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "ProcessPlant": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProcessPlantData"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "x-pac": {
+        "mode": "value",
+        "standard": "DEXPI 2.0 Plant/PlantStructure.ProcessPlant"
+      }
+    },
+    "Site": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SiteData"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "x-pac": {
+        "mode": "value",
+        "standard": "DEXPI 2.0 Plant/PlantStructure.Site"
+      }
+    },
+    "IfcSite": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/IfcSiteData"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "x-pac": {
+        "mode": "value",
+        "standard": "IFC 4.3 IfcSite"
+      }
+    },
+    "climate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Climate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "x-pac": {
+        "mode": "value",
+        "standard": "CFIHOS 2.0 property names"
+      }
+    },
+    "site_requirements": {
+      "items": {
+        "$ref": "#/$defs/Requirement"
+      },
+      "title": "Site Requirements",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "ISO/IEC/IEEE 29148 concepts"
+      }
+    },
+    "MaterialDefinition": {
+      "items": {
+        "$ref": "#/$defs/Material"
+      },
+      "title": "Materialdefinition",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "B2MML (ISA-95) MaterialDefinition"
+      }
+    },
+    "TestSpecification": {
+      "items": {
+        "$ref": "#/$defs/TestSpec"
+      },
+      "title": "Testspecification",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "B2MML (ISA-95) TestSpecification"
+      }
+    },
+    "utilities_available": {
+      "items": {
+        "$ref": "#/$defs/Utility"
+      },
+      "title": "Utilities Available",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "pac; electrical values DEXPI 2.0 names"
+      }
+    },
+    "operation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Operation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "batch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Batch"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "scope": {
+      "items": {
+        "$ref": "#/$defs/ScopeEntry"
+      },
+      "title": "Scope",
+      "type": "array"
+    },
+    "standards": {
+      "items": {
+        "$ref": "#/$defs/StandardRef"
+      },
+      "title": "Standards",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "CFIHOS 2.0 source standard"
+      }
+    },
+    "constraints": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Constraints"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "ProcessSteps": {
+      "default": null,
+      "description": "Not modelled in 0.8; accepted as written.",
+      "title": "Processsteps",
+      "x-pac": {
+        "mode": "value",
+        "standard": "DEXPI 2.0.1 Process"
+      }
+    },
+    "storage_requirements": {
+      "default": null,
+      "description": "Not modelled in 0.8; accepted as written.",
+      "title": "Storage Requirements",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "cleaning": {
+      "default": null,
+      "description": "Not modelled in 0.8; accepted as written.",
+      "title": "Cleaning",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "product_families": {
+      "default": null,
+      "description": "Not modelled in 0.8; accepted as written.",
+      "title": "Product Families",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "guarantees": {
+      "default": null,
+      "description": "Not modelled in 0.8; accepted as written.",
+      "title": "Guarantees",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "liquid_cooling": {
+      "default": null,
+      "description": "Not modelled in 0.8; accepted as written.",
+      "title": "Liquid Cooling",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "gmp": {
+      "default": null,
+      "description": "Not modelled in 0.8; accepted as written.",
+      "title": "Gmp",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "emission_limits": {
+      "default": null,
+      "description": "Not modelled in 0.8; accepted as written.",
+      "title": "Emission Limits",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "batch_units": {
+      "default": null,
+      "description": "Not modelled in 0.8; accepted as written.",
+      "title": "Batch Units",
+      "x-pac": {
+        "mode": "value"
+      }
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}

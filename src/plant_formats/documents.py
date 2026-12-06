@@ -33,11 +33,24 @@ class UnknownFormat(ValueError):
 
 
 def formats() -> dict[str, dict[str, type[Document]]]:
-    """Every format this package reads: name -> version -> model."""
-    from .plant import Plant
-    from .tagging import Tagging
+    """Every format this package reads: name -> version -> model.
 
-    return {"plant": {"0.1": Plant}, "tagging": {"0.1": Tagging}}
+    Each format lives in its own module of this package and declares what it reads in a
+    module-level ``FORMATS = {"<name>": {"<version>": Model}}``; adding a format adds a module.
+    """
+    import importlib
+    import pkgutil
+
+    import plant_formats
+
+    found: dict[str, dict[str, type[Document]]] = {}
+    for module_info in pkgutil.iter_modules(plant_formats.__path__):
+        module = importlib.import_module(f"plant_formats.{module_info.name}")
+        for name, versions in getattr(module, "FORMATS", {}).items():
+            if name in found:
+                raise RuntimeError(f"format {name!r} declared by two modules")
+            found[name] = dict(versions)
+    return dict(sorted(found.items()))
 
 
 def model_for(schema_id: object) -> type[Document]:

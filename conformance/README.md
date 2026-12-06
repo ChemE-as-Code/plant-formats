@@ -17,10 +17,11 @@ cases:
 For `type: Unit`, `data` is the unit code. An implementation passes when it accepts exactly the
 cases marked `valid: true`. Messages are not compared; they are each implementation's own.
 
-## Files: `files/*.yaml` and `files/expected.yaml`
+## Files: `files/<format>/*.yaml` and `files/<format>/expected.yaml`
 
-Whole files, validated as a tool would. `expected.yaml` lists, per file, the findings (rule id and
-line) the file must produce, and no others; `[]` means the file is clean. Warnings count.
+Whole files, validated as a tool would, one folder per format (`generic/` for rules every format
+shares). Each folder's `expected.yaml` lists, per file, the findings (rule id and line) the file must
+produce, in any order, and no others; `[]` means the file is clean. Warnings count.
 
 ## Plants: `plants/<name>/` and `plants/expected.yaml`
 

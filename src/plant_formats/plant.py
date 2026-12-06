@@ -133,3 +133,6 @@ def validate_plant(manifest: FsPath, plant: Plant) -> list[Finding]:
                             "move the value upstream, or derive it instead of referring to it", (), path)
                 )
     return findings
+
+
+FORMATS = {"plant": {"0.1": Plant}}
