@@ -1,0 +1,7 @@
+provenance: specified
+site:
+  elevation: {value: 5, unit: m}
+  # refers downstream: the design basis may not depend on the equipment
+  pump_count: {ref: "equipment#equipment[eq_p101].count"}
+utilities:
+  steam_pressure: {value: 10, unit: barg}

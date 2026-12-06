@@ -1,0 +1,8 @@
+# The findings each plant must produce (file relative to the plant directory, rule, line), and no others.
+broken-refs:
+  - {file: equipment.yaml, rule: pac.provenance-missing, line: 5}
+  - {file: design-basis.yaml, rule: pac.unit-legacy, line: 7}
+  - {file: plant.yaml, rule: pac.document-missing, line: 6}
+  - {file: design-basis.yaml, rule: pac.ref-downstream, line: 5}
+  - {file: equipment.yaml, rule: pac.ref-unresolved, line: 7}
+  - {file: equipment.yaml, rule: pac.ref-unresolved, line: 8}

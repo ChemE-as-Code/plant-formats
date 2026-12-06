@@ -1,0 +1,10 @@
+# ASU-1: a cryogenic air separation unit (500 t/d GOX), in the shared formats.
+# From the ChemE-as-Code process library (processes/asu-1), CC BY 4.0; see README.md.
+schema: pac/plant/0.1
+name: ASU-1 (500 t/d GOX)
+documents:
+  design_basis: design-basis.yaml
+  tagging: tagging.yaml
+  equipment: equipment.yaml
+# Data flows downstream: the equipment list may refer to the design basis, never the reverse.
+order: [design_basis, tagging, equipment]

@@ -22,6 +22,11 @@ cases marked `valid: true`. Messages are not compared; they are each implementat
 Whole files, validated as a tool would. `expected.yaml` lists, per file, the findings (rule id and
 line) the file must produce, and no others; `[]` means the file is clean. Warnings count.
 
+## Plants: `plants/<name>/` and `plants/expected.yaml`
+
+Whole plant directories with a `plant.yaml`, validated together. `expected.yaml` lists, per plant,
+the findings (file relative to the plant directory, rule id and line), in any order, and no others.
+
 ## Running
 
 ```sh

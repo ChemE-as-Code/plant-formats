@@ -1,0 +1,61 @@
+# ASU-1 design basis, part of it, in the shared quantity notation (no shared design-basis format
+# yet, so the file has no schema header; plant-formats still checks every quantity in it).
+# From the ChemE-as-Code process library (processes/asu-1/process/design-basis.yaml), CC BY 4.0.
+#
+# Provenance: values the owner fixed (decision D-099) are `specified`; engineering estimates
+# (ASSUMED in the library) are `assumed`. The default for the file is `specified`.
+provenance: specified
+
+capacity:
+  gox: {value: 500, unit: t/d, description: GOX product to pipeline}
+  gox_normal_volume: {value: 14600, unit: "m3{normal}/h", provenance: calculated, description: "20,833 kg/h / 1.429 kg/Nm3"}
+  gan: {value: 10000, unit: "m3{normal}/h"}
+  liquid_production:
+    provenance: assumed
+    lox: {value: 600, unit: kg/h, origin: estimate, description: limited by the expander refrigeration (D-003)}
+    lin: {value: 600, unit: kg/h, origin: estimate}
+  operating_time: {value: 8400, unit: h/a, provenance: assumed, origin: estimate}
+  turndown: {value: 70, unit: "%", provenance: assumed, origin: design-rule, description: MAC inlet guide vanes and GOX compressor recycle}
+
+feeds:
+  - id: air
+    name: Atmospheric air
+    flow: {value: 85840, unit: "m3{normal}/h", description: "dry air, the sizing rate of the plant (D-066, D-099)"}
+    composition:
+      basis: mole
+      unit: "%"
+      values: {nitrogen: 78.084, oxygen: 20.9476, argon: 0.934, carbon_dioxide: 0.042}
+      source: dry air of the U.S. Standard Atmosphere 1976 / ISO 2533 (minor gases left out), CO2 420 ppm
+    pressure: {value: 1.013, unit: "bar{a}"}
+    temperature: {value: 30, unit: Cel}
+    relative_humidity: {value: 80, unit: "%"}
+
+products:
+  - id: gox
+    name: GOX
+    purity: O2 >= 99.5 mol%
+    flow: {value: 14600, unit: "m3{normal}/h"}
+    delivery:
+      pressure: {value: 30, unit: "bar{g}"}
+      temperature: {value: 40, unit: Cel}
+  - id: gan
+    name: GAN
+    purity: O2 <= 10 ppm(mol)
+    flow: {value: 10000, unit: "m3{normal}/h"}
+    delivery:
+      pressure: {value: 8, unit: "bar{g}"}
+      temperature: {value: 40, unit: Cel}
+
+utilities:
+  - id: cooling_water
+    supply_temperature: {value: 25, unit: Cel}
+    return_temperature: {value: 35, unit: Cel}
+    supply_pressure: {value: 4, unit: "bar{g}", provenance: assumed, origin: estimate}
+  - id: power
+    voltage: {value: 6.6, unit: kV, description: "MAC, GOX and GAN compressor motors; 400 V LV"}
+
+site:
+  design_ambient_temperature: {value: 30, unit: Cel, description: with 80 % relative humidity}
+  min_ambient_temperature: {value: -5, unit: Cel, provenance: assumed, origin: estimate}
+  atmospheric_pressure: {value: 1.013, unit: "bar{a}"}
+  elevation: {value: 5, unit: m, provenance: assumed, origin: estimate}

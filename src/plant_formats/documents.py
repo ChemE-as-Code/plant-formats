@@ -34,9 +34,10 @@ class UnknownFormat(ValueError):
 
 def formats() -> dict[str, dict[str, type[Document]]]:
     """Every format this package reads: name -> version -> model."""
+    from .plant import Plant
     from .tagging import Tagging
 
-    return {"tagging": {"0.1": Tagging}}
+    return {"plant": {"0.1": Plant}, "tagging": {"0.1": Tagging}}
 
 
 def model_for(schema_id: object) -> type[Document]:

@@ -1,0 +1,24 @@
+# Example: ASU-1, a cryogenic air separation unit
+
+A slice of the ASU-1 plant from the [ChemE-as-Code process library](https://github.com/ChemE-as-Code/process-library)
+(`processes/asu-1`), written in the shared formats: 500 t/d gaseous oxygen at 30 bar(g), a
+double-column process without an argon column, with liquid backup storage.
+
+| File | What it shows |
+| --- | --- |
+| `plant.yaml` | `pac/plant/0.1`: the document aliases references use, and their order |
+| `tagging.yaml` | `pac/tagging/0.1`: the plant's tag convention (its decision D-007); every equipment, instrument and line tag of the full plant matches it |
+| `design-basis.yaml` | Quantities with UCUM units (`bar{g}`, `m3{normal}/h`, `t/d`), provenance inherited from the file, a mole composition. No shared design-basis format exists yet, so the file has no header; its quantities are still checked |
+| `equipment.yaml` | Five items with tags, DEXPI classes, quantities, and `{ref}` values that point upstream into the design basis |
+
+```sh
+plant-formats validate examples/asu-1      # 0 errors, 0 warnings
+```
+
+Compare the library's own files, which use units in key names (`gox_t_per_d`,
+`delivery: {pressure_barg: 30}`): moving them to this notation is phase 1 of the migration.
+
+**Source and licence.** The data comes from the ChemE-as-Code process library (Process
+Intelligence Research, Delft University of Technology), library commit `8696f6d6`. It is licensed
+under CC BY 4.0 (the library's LICENSE-DATA). The values are research results at concept or basic
+engineering maturity, not approved for construction.

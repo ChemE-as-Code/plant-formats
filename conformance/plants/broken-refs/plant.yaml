@@ -1,0 +1,7 @@
+schema: pac/plant/0.1
+name: A plant whose references are broken
+documents:
+  design_basis: design-basis.yaml
+  equipment: equipment.yaml
+  safety: safety.yaml
+order: [design_basis, equipment, safety]

@@ -28,3 +28,4 @@ jobs:
       - run: uv run --no-sync pytest -q
       - run: uv run --no-sync plant-formats schema --out schemas --check
       - run: uv run --no-sync plant-formats validate conformance/files/tagging-valid.yaml --strict
+      - run: uv run --no-sync plant-formats validate examples/asu-1 --strict

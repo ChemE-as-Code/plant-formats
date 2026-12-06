@@ -20,6 +20,10 @@ BCF 3.0 for reviews and UCUM for units. Where no standard has a word, the format
 | JSON Schema 2020-12, generated from the models | [`schemas/`](schemas/) | Apache-2.0 |
 | Conformance suite: valid and invalid files with the expected findings | [`conformance/`](conformance/) | CC BY 4.0 |
 | A validator, `plant-formats validate` | [`src/plant_formats/cli.py`](src/plant_formats/cli.py) | Apache-2.0 |
+| A worked example: an air separation unit from the ChemE-as-Code library | [`examples/asu-1/`](examples/asu-1/) | CC BY 4.0 |
+
+Formats in 0.1: `pac/plant` (the [plant manifest](spec/plant.md): document aliases and their
+order, so references can be checked across files) and `pac/tagging` (a plant's tag convention).
 
 What is **not** in it: tool-specific formats (they stay in each tool until a second party needs
 them), and physical or safety rules (balances, hydraulics, relief), which stay in each tool as
@@ -50,6 +54,7 @@ ambient_max: {ref: "design_basis#climate.'upper limit site ambient temperature'"
 ```sh
 pip install plant-formats            # not yet on PyPI; for now: pip install git+https://github.com/ChemE-as-Code/plant-formats
 plant-formats validate tagging.yaml
+plant-formats validate examples/asu-1   # a whole plant: every document and every reference
 plant-formats schema --out schemas   # regenerate the JSON Schemas
 ```
 

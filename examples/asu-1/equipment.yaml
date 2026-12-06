@@ -1,0 +1,44 @@
+# ASU-1 equipment, five of its 40 items, in the shared notation: tags per tagging.yaml, DEXPI
+# class names, quantities with units and provenance, and references to the design basis.
+# From the ChemE-as-Code process library (processes/asu-1/equipment/equipment-list.yaml), CC BY 4.0.
+# Design pressures and temperatures are concept values (ASSUMED in the library).
+provenance: assumed
+
+equipment:
+  - id: eq_k1101
+    tag: K-1101
+    class: CentrifugalCompressor
+    service: Main air compressor (MAC)
+    sheet: P-01
+    design_pressure: {value: 8, unit: "bar{g}", origin: estimate}
+    design_temperature: {value: 180, unit: Cel, origin: estimate}
+    suction_temperature: {ref: "design_basis#site.design_ambient_temperature"}
+  - id: eq_c3101
+    tag: C-3101
+    class: ProcessColumn
+    service: HP column
+    sheet: P-03
+    design_pressure: {value: 7, unit: "bar{g}", origin: estimate}
+    design_temperature: {value: -196, unit: Cel, origin: estimate}
+  - id: eq_k4101
+    tag: K-4101
+    class: CentrifugalCompressor
+    service: GOX compressor
+    sheet: P-04
+    design_pressure: {value: 34, unit: "bar{g}", origin: design-rule, description: above the 30 bar(g) delivery pressure}
+    design_temperature: {value: 150, unit: Cel, origin: estimate}
+    discharge_pressure: {ref: "design_basis#products[gox].delivery.pressure"}
+  - id: eq_t4101
+    tag: T-4101
+    class: Tank
+    service: LOX storage tank
+    sheet: P-04
+    design_pressure: {value: 0.5, unit: "bar{g}", origin: estimate}
+    design_temperature: {value: -196, unit: Cel, origin: estimate}
+  - id: eq_p4101a
+    tag: P-4101A
+    class: CentrifugalPump
+    service: LOX backup pump
+    sheet: P-04
+    design_pressure: {value: 40, unit: "bar{g}", origin: estimate}
+    design_temperature: {value: -196, unit: Cel, origin: estimate}
