@@ -1,0 +1,4 @@
+schema: pac/design-basis/0.8
+provenance: specified
+MaterialDefinition:
+  - {ID: prd_a, Description: Product A, MaterialClassID: product, TestSpecificationID: ts_missing}

@@ -1,0 +1,5 @@
+schema: pac/design-basis/0.8
+provenance: specified
+standards:
+  - {id: std_a, code: EN 13445, title: Unfired pressure vessels}
+  - {id: std_a, code: EN 13480, title: Metallic industrial piping}

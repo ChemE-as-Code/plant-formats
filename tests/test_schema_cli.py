@@ -43,12 +43,12 @@ def test_json_schema_accepts_every_valid_case(core: dict, type_name: str, data: 
 
 
 def test_valid_tagging_file_passes_its_json_schema() -> None:
-    data = yaml.safe_load((ROOT / "conformance" / "files" / "tagging-valid.yaml").read_text(encoding="utf-8"))
+    data = yaml.safe_load((ROOT / "conformance" / "files" / "tagging" / "tagging-valid.yaml").read_text(encoding="utf-8"))
     jsonschema.Draft202012Validator(schema.format_schemas()["tagging-0.1.schema.json"]).validate(data)
 
 
 def test_cli_validate_exit_codes(capsys: pytest.CaptureFixture[str]) -> None:
-    files = ROOT / "conformance" / "files"
+    files = ROOT / "conformance" / "files" / "tagging"
     assert main(["validate", str(files / "tagging-valid.yaml")]) == 0
     assert main(["validate", str(files / "tagging-unanchored.yaml")]) == 1
     assert "pac.value-invalid" in capsys.readouterr().out

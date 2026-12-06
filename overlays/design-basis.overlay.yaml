@@ -1,0 +1,166 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: design-basis
+documents: [design_basis]
+schemas: [pac/design-basis/0.7, pac/design-basis/0.8]
+
+sections:
+  - {path: description, standard: pac}
+  - {path: ProcessPlant, standard: DEXPI 2.0 Plant/PlantStructure.ProcessPlant}
+  - {path: Site, standard: DEXPI 2.0 Plant/PlantStructure.Site}
+  - {path: IfcSite, standard: IFC 4.3 IfcSite}
+  - {path: climate, standard: CFIHOS 2.0 property names}
+  - {path: site_requirements, standard: ISO/IEC/IEEE 29148 concepts}
+  - {path: MaterialDefinition, standard: B2MML (ISA-95) MaterialDefinition}
+  - {path: TestSpecification, standard: B2MML (ISA-95) TestSpecification}
+  - {path: utilities_available, standard: pac; electrical values DEXPI 2.0 names}
+  - {path: operation, standard: pac}
+  - {path: batch, standard: pac}
+  - {path: scope, standard: pac}
+  - {path: standards, standard: CFIHOS 2.0 source standard}
+  - {path: constraints, standard: pac}
+  - {path: ProcessSteps, standard: DEXPI 2.0.1 Process}
+  - {path: storage_requirements, standard: pac}
+  - {path: cleaning, standard: pac}
+  - {path: product_families, standard: pac}
+  - {path: guarantees, standard: pac}
+  - {path: liquid_cooling, standard: pac}
+  - {path: gmp, standard: pac}
+  - {path: emission_limits, standard: pac}
+  - {path: batch_units, standard: pac}
+
+fields:
+  - {path: description, type: text, mode: value}
+  - {path: ProcessPlant, type: mapping, mode: value}
+  - {path: ProcessPlant.ProcessPlantName, standard: DEXPI 2.0 Plant/PlantStructure.ProcessPlant, type: text, mode: value}
+  - {path: ProcessPlant.ProcessPlantIdentificationCode, standard: DEXPI 2.0 Plant/PlantStructure.ProcessPlant, type: text, mode: value}
+  - {path: Site, type: mapping, mode: value}
+  - {path: Site.SiteName, standard: DEXPI 2.0 Plant/PlantStructure.Site, type: text, mode: value}
+  - {path: IfcSite, type: mapping, mode: value}
+  - {path: IfcSite.provenance, type: text, mode: value}
+  - {path: IfcSite.status, type: text, mode: value}
+  - {path: IfcSite.note, type: text, mode: value}
+  - {path: IfcSite.RefElevation, standard: IFC 4.3 IfcSite, type: quantity, dimension: length, mode: value}
+  - {path: IfcSite.RefLatitude, standard: IFC 4.3 IfcSite, type: list, mode: value}
+  - {path: 'IfcSite.RefLatitude[*]', type: number, mode: value}
+  - {path: IfcSite.RefLongitude, standard: IFC 4.3 IfcSite, type: list, mode: value}
+  - {path: 'IfcSite.RefLongitude[*]', type: number, mode: value}
+  - {path: IfcSite.TrueNorth, standard: IFC 4.3 IfcGeometricRepresentationContext.TrueNorth, type: list, mode: value, note: 'A direction [x, y] in the plant frame.'}
+  - {path: 'IfcSite.TrueNorth[*]', type: number, mode: value}
+  - {path: climate, type: mapping, mode: value}
+  - {path: climate.provenance, type: text, mode: value}
+  - {path: climate.status, type: text, mode: value}
+  - {path: climate.note, type: text, mode: value}
+  - {path: climate.'upper limit site ambient temperature', standard: CFIHOS 2.0 property name, type: quantity, dimension: temperature, mode: value}
+  - {path: climate.'lower limit site ambient temperature', standard: CFIHOS 2.0 property name, type: quantity, dimension: temperature, mode: value}
+  - {path: climate.'upper limit daily average ambient air temperature', standard: CFIHOS 2.0 property name, type: quantity, dimension: temperature, mode: value}
+  - {path: climate.'upper limit relative humidity', standard: CFIHOS 2.0 property name, type: quantity, dimension: dimensionless, mode: value}
+  - {path: climate.'lower limit site relative humidity', standard: CFIHOS 2.0 property name, type: quantity, dimension: dimensionless, mode: value}
+  - {path: climate.'average relative humidity', standard: CFIHOS 2.0 property name, type: quantity, dimension: dimensionless, mode: value}
+  - {path: climate.'average ambient operating pressure at equipment location', standard: CFIHOS 2.0 property name, type: quantity, dimension: pressure, mode: value}
+  - {path: climate.prevailing_wind, type: text, mode: value}
+  - {path: site_requirements, type: list, mode: value}
+  - {path: 'site_requirements[*]', type: mapping, mode: value}
+  - {path: 'site_requirements[*].id', type: text, mode: value}
+  - {path: 'site_requirements[*].text', type: text, mode: value}
+  - {path: 'site_requirements[*].provenance', type: text, mode: value}
+  - {path: 'site_requirements[*].source', type: text, mode: value}
+  - {path: 'site_requirements[*].verified_by', type: text, mode: value, note: 'How the requirement is verified (a check, test or review).'}
+  - {path: 'site_requirements[*].note', type: text, mode: value}
+  - {path: MaterialDefinition, type: list, mode: value}
+  - {path: 'MaterialDefinition[*]', type: mapping, mode: value}
+  - {path: 'MaterialDefinition[*].ID', standard: B2MML MaterialDefinition, type: text, mode: value}
+  - {path: 'MaterialDefinition[*].Description', standard: B2MML MaterialDefinition, type: text, mode: value}
+  - {path: 'MaterialDefinition[*].MaterialClassID', standard: B2MML MaterialDefinition, type: text, mode: value, note: 'e.g. raw_material, product, by_product, utility'}
+  - {path: 'MaterialDefinition[*].TestSpecificationID', standard: B2MML MaterialDefinition, type: text, mode: value}
+  - {path: 'MaterialDefinition[*].annual_demand', type: quantity, dimension: mass_flow, mode: value}
+  - {path: 'MaterialDefinition[*].annual', type: quantity, dimension: mass_flow, mode: value, note: A co-product's annual amount.}
+  - {path: 'MaterialDefinition[*].packaging', type: list, mode: value}
+  - {path: 'MaterialDefinition[*].packaging[*]', type: text, mode: value}
+  - {path: 'MaterialDefinition[*].supply', type: text, mode: value}
+  - {path: 'MaterialDefinition[*].flow', type: quantity, mode: value, note: 'The design rate, as mass, volume or molar flow (added in 0.8).'}
+  - {path: 'MaterialDefinition[*].composition', type: composition, mode: value, note: Added in 0.8.}
+  - {path: 'MaterialDefinition[*].delivery', type: mapping, mode: value, note: Added in 0.8.}
+  - {path: 'MaterialDefinition[*].delivery.pressure', type: quantity, dimension: pressure, mode: value}
+  - {path: 'MaterialDefinition[*].delivery.temperature', type: quantity, dimension: temperature, mode: value}
+  - {path: 'MaterialDefinition[*].delivery.battery_limit', type: text, mode: value, note: 'e.g. pipeline, road tanker, storage'}
+  - {path: TestSpecification, type: list, mode: value}
+  - {path: 'TestSpecification[*]', type: mapping, mode: value}
+  - {path: 'TestSpecification[*].ID', standard: B2MML TestSpecification, type: text, mode: value}
+  - {path: 'TestSpecification[*].Description', standard: B2MML TestSpecification, type: text, mode: value}
+  - {path: 'TestSpecification[*].TestSpecificationCriteria', standard: B2MML TestSpecification, type: list, mode: value}
+  - {path: 'TestSpecification[*].TestSpecificationCriteria[*]', type: mapping, mode: value}
+  - {path: 'TestSpecification[*].TestSpecificationCriteria[*].Sequence', standard: B2MML TestSpecificationCriteria, type: number, mode: value}
+  - {path: 'TestSpecification[*].TestSpecificationCriteria[*].Expression', standard: B2MML TestSpecificationCriteria, type: text, mode: value}
+  - {path: utilities_available, type: list, mode: value}
+  - {path: 'utilities_available[*]', type: mapping, mode: value}
+  - {path: 'utilities_available[*].id', type: text, mode: value}
+  - {path: 'utilities_available[*].name', type: text, mode: value}
+  - {path: 'utilities_available[*].fluid_code', type: text, mode: value}
+  - {path: 'utilities_available[*].pressure', type: quantity, dimension: pressure, mode: value}
+  - {path: 'utilities_available[*].supply_temperature', type: quantity, dimension: temperature, mode: value}
+  - {path: 'utilities_available[*].return_temperature', type: quantity, dimension: temperature, mode: value}
+  - {path: 'utilities_available[*].capacity_required', type: quantity, dimension: mass_flow, mode: value, note: What the site must deliver (a flow).}
+  - {path: 'utilities_available[*].duty_required', type: quantity, dimension: power, mode: value, note: What the site must carry (a heat).}
+  - {path: 'utilities_available[*].NominalVoltage', standard: DEXPI 2.0, type: quantity, dimension: voltage, mode: value}
+  - {path: 'utilities_available[*].AlternatingCurrentFrequency', standard: DEXPI 2.0, type: quantity, dimension: frequency, mode: value}
+  - {path: 'utilities_available[*].source', type: text, mode: value}
+  - {path: 'utilities_available[*].supply', type: text, mode: value, note: 'What the supply is beyond its values (TN-S, ...).'}
+  - {path: 'utilities_available[*].available', type: bool, mode: value}
+  - {path: 'utilities_available[*].description', type: text, mode: value}
+  - {path: operation, type: mapping, mode: value}
+  - {path: operation.provenance, type: text, mode: value}
+  - {path: operation.status, type: text, mode: value}
+  - {path: operation.note, type: text, mode: value}
+  - {path: operation.process_type, type: text, mode: value, note: 'continuous, batch, semi-batch or campaign'}
+  - {path: operation.days_per_week, type: number, mode: value}
+  - {path: operation.shifts_per_day, type: number, mode: value}
+  - {path: operation.hours_per_shift, type: quantity, dimension: time, mode: value}
+  - {path: operation.weeks_per_year, type: number, mode: value}
+  - {path: operation.availability, type: quantity, dimension: dimensionless, mode: value}
+  - {path: operation.operating_time, type: quantity, dimension: dimensionless, mode: value, note: 'Hours a year, e.g. {value: 8400, unit: h/a} (added in 0.8).'}
+  - {path: operation.turndown, type: quantity, dimension: dimensionless, mode: value, note: The lowest rate as a fraction of design (added in 0.8).}
+  - {path: batch, type: mapping, mode: value}
+  - {path: batch.provenance, type: text, mode: value}
+  - {path: batch.status, type: text, mode: value}
+  - {path: batch.note, type: text, mode: value}
+  - {path: batch.size_nominal, type: quantity, dimension: mass, mode: value}
+  - {path: batch.size_min, type: quantity, dimension: mass, mode: value}
+  - {path: batch.cycle_time_target, type: quantity, dimension: time, mode: value}
+  - {path: scope, type: list, mode: value}
+  - {path: 'scope[*]', type: mapping, mode: value}
+  - {path: 'scope[*].id', type: text, mode: value}
+  - {path: 'scope[*].text', type: text, mode: value}
+  - {path: 'scope[*].provenance', type: text, mode: value}
+  - {path: 'scope[*].source', type: text, mode: value}
+  - {path: 'scope[*].verified_by', type: text, mode: value, note: 'How the requirement is verified (a check, test or review).'}
+  - {path: 'scope[*].note', type: text, mode: value}
+  - {path: 'scope[*].system', type: text, mode: value}
+  - {path: 'scope[*].by', type: text, mode: value, note: 'Who designs or supplies it: here, owner, vendor, ...'}
+  - {path: standards, type: list, mode: value}
+  - {path: 'standards[*]', type: mapping, mode: value}
+  - {path: 'standards[*].id', type: text, mode: value}
+  - {path: 'standards[*].code', standard: CFIHOS 2.0 source standard, type: text, mode: value}
+  - {path: 'standards[*].title', standard: CFIHOS 2.0 source standard, type: text, mode: value}
+  - {path: constraints, type: mapping, mode: value}
+  - {path: constraints.provenance, type: text, mode: value}
+  - {path: constraints.status, type: text, mode: value}
+  - {path: constraints.note, type: text, mode: value}
+  - {path: constraints.headroom_min, type: quantity, dimension: length, mode: value}
+  - {path: constraints.general, type: list, mode: value}
+  - {path: 'constraints.general[*]', type: mapping, mode: value}
+  - {path: 'constraints.general[*].id', type: text, mode: value}
+  - {path: 'constraints.general[*].text', type: text, mode: value}
+  - {path: 'constraints.general[*].provenance', type: text, mode: value}
+  - {path: 'constraints.general[*].source', type: text, mode: value}
+  - {path: 'constraints.general[*].verified_by', type: text, mode: value, note: 'How the requirement is verified (a check, test or review).'}
+  - {path: 'constraints.general[*].note', type: text, mode: value}
+  - {path: ProcessSteps, mode: value, note: Not modelled in 0.8; accepted as written.}
+  - {path: storage_requirements, mode: value, note: Not modelled in 0.8; accepted as written.}
+  - {path: cleaning, mode: value, note: Not modelled in 0.8; accepted as written.}
+  - {path: product_families, mode: value, note: Not modelled in 0.8; accepted as written.}
+  - {path: guarantees, mode: value, note: Not modelled in 0.8; accepted as written.}
+  - {path: liquid_cooling, mode: value, note: Not modelled in 0.8; accepted as written.}
+  - {path: gmp, mode: value, note: Not modelled in 0.8; accepted as written.}
+  - {path: emission_limits, mode: value, note: Not modelled in 0.8; accepted as written.}
+  - {path: batch_units, mode: value, note: Not modelled in 0.8; accepted as written.}

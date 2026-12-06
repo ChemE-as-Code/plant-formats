@@ -132,7 +132,7 @@ bund: {ref: "building#structures.bunds[bd_tanks]"}
 
 `<alias>#<path>`. The alias names a document and is declared in the plant manifest. The path
 walks keys (`climate.wind`), quoted keys (`'upper limit ...'`), id selectors (`[bd_tanks]`, the
-list item with that `id`, or the mapping entry with that key) and filters (`[Fluid=steam]`, the
+list item with that `id` (or ISA-95's `ID`), or the mapping entry with that key) and filters (`[Fluid=steam]`, the
 one list item whose `Fluid` is `steam`). A reference names exactly one value.
 
 Rules (cross-file): the reference resolves; its target has the type the field declares; and it
@@ -144,7 +144,8 @@ safety).
 A format field states, once, in its model: the standard and clause it follows, its CFIHOS id where
 one exists, its dimension, and its **mode**: `value` (written in the file), `ref` (a reference),
 `value_or_ref`, or `derived` (computed from other files, never written in a source file; writing
-one is an error). The metadata appears in the JSON Schema as `x-pac`.
+one is an error). The metadata appears in the JSON Schema as `x-pac`, a quantity field's dimension as
+`x-dimension`, and Plant as Code's overlays (`overlays/`) are generated from the same models.
 
 ## Findings
 

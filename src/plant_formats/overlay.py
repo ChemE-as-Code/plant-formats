@@ -34,16 +34,13 @@ import yaml
 from pydantic import BaseModel
 from pydantic.fields import FieldInfo
 
-from .core import Composition, Quantity, Ref, _dimension_check
+from .core import Composition, Quantity, Ref, _Dimension
 from .documents import Document, formats
 
 OVERLAY_SCHEMA = "pac/format-overlay/0.1"
 HEADER = "# Generated from the plant-formats models by `plant-formats overlay`; do not edit.\n"
 
 _PLAIN_KEY = re.compile(r"^[A-Za-z0-9_\-]+$")
-# pydantic merges ``Field`` metadata shallowly, so ``x: quantity("pressure") = meta(...)`` keeps
-# meta's ``x-pac`` and drops the dimension; the dimension check's validator still carries it.
-_DIMENSION_CHECK = _dimension_check("dimensionless").__code__
 
 
 @dataclass(frozen=True)
@@ -58,14 +55,10 @@ class _Shape:
 
 
 def _dimension(extras: Sequence[Any]) -> str | None:
+    """The dimension ``quantity()`` attached to a type, if any."""
     for extra in extras:
-        if isinstance(extra, FieldInfo) and isinstance(extra.json_schema_extra, dict):
-            dimension = extra.json_schema_extra.get("x-pac", {}).get("dimension")
-            if dimension:
-                return dimension
-        func = getattr(extra, "func", None)
-        if getattr(func, "__code__", None) is _DIMENSION_CHECK:
-            return func.__closure__[_DIMENSION_CHECK.co_freevars.index("dimension")].cell_contents
+        if isinstance(extra, _Dimension):
+            return extra.name
     return None
 
 

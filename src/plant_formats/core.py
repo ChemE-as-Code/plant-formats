@@ -24,8 +24,11 @@ Status = Literal["draft", "checked", "released"]
 
 #: Where a value came from. ``specified``: a requirement or a design decision; ``given``: a fact
 #: from outside the design (measured, vendor, literature); ``assumed``: the author's estimate or
-#: rule of thumb; ``calculated``: computed by a tool from other values.
-Provenance = Literal["specified", "given", "assumed", "calculated"]
+#: rule of thumb; ``calculated``: computed by a tool from other values. ``estimated`` (Plant as
+#: Code 0.x) is read as a legacy spelling of ``assumed`` with origin ``estimate``, with a warning.
+Provenance = Literal["specified", "given", "assumed", "calculated", "estimated"]
+
+LEGACY_PROVENANCE = {"estimated": "assumed (origin: estimate)"}
 
 #: What kind of figure it is, refining the provenance (the pairs are in ``ORIGINS``).
 Origin = Literal["measured", "vendor", "literature", "design-rule", "estimate", "simulated", "correlation"]
@@ -35,6 +38,7 @@ ORIGINS: dict[str, frozenset[str]] = {
     "given": frozenset({"measured", "vendor", "literature"}),
     "assumed": frozenset({"design-rule", "estimate", "literature"}),
     "calculated": frozenset({"simulated", "correlation"}),
+    "estimated": frozenset({"estimate"}),
 }
 
 #: How a format field is filled (schema metadata, see ``meta``). A derived field is computed
@@ -195,11 +199,22 @@ def _dimension_check(dimension: str):
     return check
 
 
+class _Dimension:
+    """Writes a quantity field's dimension into its JSON Schema as ``x-dimension``. It sits on the
+    type, not the field, so a field's own ``meta()`` (its ``x-pac``) cannot overwrite it."""
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+
+    def __get_pydantic_json_schema__(self, core_schema: Any, handler: Any) -> dict[str, Any]:
+        return {**handler(core_schema), "x-dimension": self.name}
+
+
 def quantity(dimension: str) -> Any:
     """A ``Quantity`` type whose unit must belong to ``dimension`` (a key of ``units.DIMENSIONS``)."""
     if dimension not in units.DIMENSIONS:
         raise ValueError(f"unknown dimension {dimension!r}")
-    return Annotated[Quantity, AfterValidator(_dimension_check(dimension)), Field(json_schema_extra={"x-pac": {"dimension": dimension}})]
+    return Annotated[Quantity, AfterValidator(_dimension_check(dimension)), _Dimension(dimension)]
 
 
 #: Relative tolerance on a composition's sum.

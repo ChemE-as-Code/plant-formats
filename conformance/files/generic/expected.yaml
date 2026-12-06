@@ -1,0 +1,3 @@
+# The findings each file must produce (rule and line), and no others.
+not-yaml.yaml:
+  - {rule: pac.yaml-syntax, line: 6}
