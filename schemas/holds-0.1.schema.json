@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/holds-0.1.schema.json",
+  "title": "Holds",
+  "$defs": {
+    "Hold": {
+      "additionalProperties": false,
+      "description": "A value or decision on hold.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/Ref"
+            }
+          ],
+          "description": "The value on hold: <file> <path>, or a reference to it.",
+          "title": "Target",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "reason": {
+          "description": "What is awaited.",
+          "title": "Reason",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "since": {
+          "format": "date",
+          "title": "Since",
+          "type": "string"
+        },
+        "proposed_by": {
+          "title": "Proposed By",
+          "type": "string"
+        },
+        "assumed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the design assumes meanwhile.",
+          "title": "Assumed",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "gate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The stage gate it must be lifted before.",
+          "title": "Gate",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where it was raised: a review topic, a decision.",
+          "title": "Source",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "status": {
+          "default": "open",
+          "enum": [
+            "open",
+            "lifted"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "lifted": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When the answer came and the value was set.",
+          "title": "Lifted",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "lifted_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The decision or commit that lifts it.",
+          "title": "Lifted By",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "target",
+        "reason",
+        "since",
+        "proposed_by"
+      ],
+      "title": "Hold",
+      "type": "object"
+    },
+    "Ref": {
+      "additionalProperties": false,
+      "description": "A reference to a value in another document: ``{ref: \"<alias>#<path>\"}``.\n\nThe alias is declared in the plant manifest; the path walks keys (``climate.wind``), quoted\nkeys (``'upper limit site ambient temperature'``), id selectors (``bunds[bd_tanks]``) and\nfilters (``lines[Fluid=steam]``). See ``plant_formats.refs``.",
+      "properties": {
+        "ref": {
+          "pattern": "^[a-z][a-z0-9_-]*#.+$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "title": "Ref",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The plant's engineering holds (``holds.yaml``).",
+  "properties": {
+    "schema": {
+      "const": "pac/holds/0.1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "holds": {
+      "items": {
+        "$ref": "#/$defs/Hold"
+      },
+      "title": "Holds",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,4 @@
+schema: pac/holds/0.1
+holds:
+  - {id: hold_a, target: a.yaml x, reason: vendor data, since: 2026-10-01, proposed_by: lead}
+  - {id: hold_a, target: a.yaml y, reason: client decision, since: 2026-10-01, proposed_by: lead}

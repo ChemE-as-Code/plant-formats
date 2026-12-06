@@ -1,0 +1,19 @@
+# ASU-1's engineering hold on the main air compressor's discharge pressure, in pac/holds/0.1:
+# raised by D-088 (1) on review13#1, lifted the same day by D-089 / D-090.
+# From the ChemE-as-Code process library (processes/asu-1/DESIGN.md D-088 (1), D-090,
+# equipment/datasheets/K-1101.yaml, reviews/2026-10-24-layout-review15.md), CC BY 4.0.
+schema: pac/holds/0.1
+holds:
+  - id: hold_k1101_outlet_pressure
+    target: equipment/datasheets/K-1101.yaml outlet_pressure
+    reason: >-
+      The simulation owner's answer to D-080 (1): S2 about 6.02 bara (+~27 kW electric), or the
+      vessel nozzle losses taken inside the bed / F-2101 allowables. The routed DN700 lines leave the
+      front-end budget S3 -> S4 short: margin -0.055 kPa, -4.11 kPa at the bound.
+    assumed: K-1101 outlet 5.98 bara (D-079); the 9.0 MW motor holds either way (8,121 + 27 kW)
+    since: 2026-10-24
+    proposed_by: DESIGN.md D-088 (1)
+    source: 2026-10-24-layout-review13#1
+    status: lifted
+    lifted: 2026-10-24
+    lifted_by: 98218e4 (DESIGN.md D-089, D-090)

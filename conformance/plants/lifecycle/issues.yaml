@@ -1,0 +1,9 @@
+schema: pac/issues/0.1
+issues:
+  - {revision: A, date: 2026-10-15, status: IFR}
+  - revision: B
+    date: 2026-11-01
+    status: AFD
+    approved_by: owner
+    holds_accepted:
+      - {value: hold_motor, accepted_by: owner, date: 2026-11-01}

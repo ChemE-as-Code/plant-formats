@@ -1,0 +1,11 @@
+schema: pac/plant/0.1
+name: Lifecycle cross-file checks
+documents:
+  design_basis: design-basis.yaml
+  equipment: equipment.yaml
+  recipe: recipe.batchml.yaml
+  review: review.yaml
+  review_actions: review-actions.yaml
+  holds: holds.yaml
+  issues: issues.yaml
+order: [design_basis, equipment, recipe]

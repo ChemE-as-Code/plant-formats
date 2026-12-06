@@ -1,0 +1,6 @@
+schema: pac/bcf-review/0.2
+Stage: basic
+CreationAuthor: reviewer
+Topics:
+  - {ServerAssignedId: r#1, Title: A finding}
+  - {ServerAssignedId: r#1, Title: Another finding}

@@ -1,0 +1,4 @@
+schema: pac/issues/0.1
+issues:
+  - {revision: B, date: 2026-11-01, status: IFR}
+  - {revision: C, date: 2026-10-01, status: IFR}

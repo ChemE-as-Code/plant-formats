@@ -19,6 +19,10 @@ documents:
   hazop: hazop.yaml
   relief_cases: relief-cases.yaml
   hazardous_areas: hazardous-areas.yaml
+  review_layout14: review-layout14.yaml
+  review_actions: review-actions.yaml
+  holds: holds.yaml
+  deviations: deviations.yaml
 # Data flows downstream: a datasheet may refer to the equipment list and the design basis, never the reverse.
 order: [components, design_basis, tagging, simulation_basis, pipe_classes, equipment_list, line_list, instrument_list,
         ds_k1101, ds_c3101, ds_p4101a, ds_t4101, cause_effect, hazop, relief_cases, hazardous_areas]

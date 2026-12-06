@@ -1,0 +1,54 @@
+# ASU-1's accepted findings, in pac/deviations/0.4: a sample of the `accept:` entries of the
+# library's checks/checks.yaml (each `<file>#<rule>:<item>` id split into file, rule and target;
+# the rules are cheme-as-code's, as its validator names them), and its known open simulation
+# deviations as deferred.
+# From the ChemE-as-Code process library (processes/asu-1/checks/checks.yaml, DESIGN.md D-088),
+# CC BY 4.0.
+schema: pac/deviations/0.4
+deviations:
+  - id: dev_p04_gox4004_lox3001
+    rule: cheme.line-crossing
+    file: pid/P-04.xml
+    target: Line_GOX4004_S4_P2+Line_LOX3001_S1_P1
+    reason: >-
+      GOX-4004 and LOX-3001 cross at right angles on P-04: the off-page connector is kept on the
+      sheet edge, which costs this crossing (P&ID drawing pass)
+    status: accepted
+    accepted_by: plant owner
+    date: 2026-11-05
+  - id: dev_p01_air1004_wn1001
+    rule: cheme.line-crossing
+    file: pid/P-01.xml
+    target: Line_AIR1004_S1_P1+Line_WN1001_S1_P1
+    reason: >-
+      AIR-1004 and WN-1001 cross at right angles on P-01: the off-page connector is kept on the
+      sheet edge, which costs this crossing (P&ID drawing pass)
+    status: accepted
+    accepted_by: plant owner
+    date: 2026-11-05
+  # Four utility stubs drawn at their exchangers; temporary, to be routed to the sheet edge by
+  # hand (process-library#430). One entry covers the four.
+  - id: dev_p04_utility_stubs
+    rule: cheme.offpage-not-on-edge
+    file: pid/P-04.xml
+    target: OPC_CW*400?
+    covers: 4
+    reason: >-
+      Utility stubs drawn at their user by convention, beside E-4102 and E-4103 inside the
+      GOX-4001/GOX-4003 and GAN-4001/GAN-4004 loops; the lint's move onto the sheet edge takes P-04
+      from 7 to 14 line crossings and adds line-through-label, label-overlap and line-through-symbol
+      findings. Temporary: the plant owner's decision (2026-11-05) keeps off-page connectors on the
+      edge, so the four stubs are to be routed there by hand (process-library#430).
+    reason_kind: deferred
+    status: accepted
+    accepted_by: plant owner
+    date: 2026-11-05
+deferred:
+  - rule: cheme.process-sim-deviation
+    target: S1[01]
+    covers: 4
+    reason: >-
+      The simulation differs from the assumed temperatures and pressures of the liquid products S10
+      and S11; the streams are the simulation owner's, not edited on this branch (D-088 (2)).
+    until: the simulation owner's update of process/flowsheet.yaml
+    recorded_by: DESIGN.md D-088 (2)

@@ -1,0 +1,3 @@
+schema: pac/holds/0.1
+holds:
+  - {target: a.yaml x, reason: vendor data, since: 2026-10-01, proposed_by: lead, status: lifted}

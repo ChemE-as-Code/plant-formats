@@ -1,0 +1,22 @@
+# The findings each file must produce (rule and line), and no others.
+recipe-batch-size-not-amount.yaml:
+  - {rule: pac.value-invalid, line: 5}
+recipe-duplicate-element.yaml:
+  - {rule: pac.value-invalid, line: 3}
+recipe-general-valid.yaml: []
+recipe-master-valid.yaml: []
+recipe-material-on-parameter.yaml:
+  - {rule: pac.value-invalid, line: 7}
+recipe-missing-type.yaml:
+  - {rule: pac.field-missing, line: 6}
+recipe-no-provenance.yaml:
+  - {rule: pac.provenance-missing, line: 6}
+recipe-phase-holds-operation.yaml:
+  - {rule: pac.value-invalid, line: 9}
+recipe-two-recipes.yaml:
+  - {rule: pac.value-invalid, line: 1}
+recipe-valuestring.yaml:
+  - {rule: pac.field-missing, line: 5}
+  - {rule: pac.field-unknown, line: 5}
+  - {rule: pac.field-unknown, line: 5}
+  - {rule: pac.field-unknown, line: 5}

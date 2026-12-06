@@ -1,0 +1,11 @@
+schema: pac/review-actions/0.2
+date: 2026-10-25
+lead: lead engineer
+work_packages:
+  - {id: wp_strainers, order: 1, title: Suction strainers, size: S, closes: ["design-review#1"], status: open, gate: basic}
+  - {id: wp_relief, order: 2, title: Relief valves, depends_on: [wp_strainers], closes: ["design-review#3"], status: closed, closed_by: 1a2b3c4}
+not_in_a_package:
+  none: ["design-review#2"]
+  later:detail: ["design-review#4"]
+deferred_to_later_phases:
+  - {phase: detail, items: "design-review#4: vendor drawings"}

@@ -214,7 +214,9 @@ def validate_file(path: str | FsPath) -> list[Finding]:
     if not any(f.level == "error" for f in findings):
         data = yaml.safe_load(text)
         if isinstance(data, dict) and str(data.get("schema", "")).startswith("pac/plant/"):
+            from .deviations import apply_plant_deviations
             from .plant import Plant, validate_plant
 
-            findings += validate_plant(path, Plant.model_validate(data))
+            plant = Plant.model_validate(data)
+            findings = apply_plant_deviations(path, plant, findings + validate_plant(path, plant))
     return findings
