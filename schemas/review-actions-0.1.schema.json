@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/review-actions-0.1.schema.json",
+  "title": "ReviewActions",
+  "$defs": {
+    "Deferred": {
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phase"
+        },
+        "items": {
+          "title": "Items",
+          "type": "string"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "Deferred",
+      "type": "object"
+    },
+    "WorkPackage": {
+      "additionalProperties": false,
+      "description": "A change that closes one or more topics (an action item of the review).",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "order": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The order the packages are worked in.",
+          "title": "Order",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "change": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What changes, in which files.",
+          "title": "Change",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "depends_on": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "review_actions#work_packages[*]"
+            ]
+          }
+        },
+        "size": {
+          "anyOf": [
+            {
+              "enum": [
+                "S",
+                "M",
+                "L"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        },
+        "closes": {
+          "description": "The topics' ServerAssignedIds.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Closes",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "also_touches": {
+          "description": "Files or topics it touches without closing them.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Also Touches",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "open",
+                "in-progress",
+                "for-verification",
+                "closed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "An action tracker's status (added in 0.2).",
+          "title": "Status",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "gate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The stage gate it must be closed before (added in 0.2).",
+          "title": "Gate",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "closed_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The commit that closes it, verified (added in 0.2).",
+          "title": "Closed By",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "WorkPackage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The actions that answer a review (``review-actions.yaml``).",
+  "properties": {
+    "schema": {
+      "enum": [
+        "pac/review-actions/0.2",
+        "pac/review-actions/0.1"
+      ],
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Date"
+    },
+    "lead": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The author of the disposition comments.",
+      "title": "Lead",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "work_packages": {
+      "items": {
+        "$ref": "#/$defs/WorkPackage"
+      },
+      "title": "Work Packages",
+      "type": "array"
+    },
+    "not_in_a_package": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "description": "Topics no package closes, by work_package value: none, later:<phase>.",
+      "title": "Not In A Package",
+      "type": "object",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "deferred_to_later_phases": {
+      "items": {
+        "$ref": "#/$defs/Deferred"
+      },
+      "title": "Deferred To Later Phases",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}

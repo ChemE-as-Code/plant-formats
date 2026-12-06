@@ -1,0 +1,88 @@
+# The batch recipe of lactic-acid-1: the fermentation, as an ISA-88 master recipe under
+# BatchML's names (pac/batchml-recipe/0.2). Only the fermentation is batch: 16 fermenters
+# (R-201A to P) take batches in turn on a dedicated train (library ADR 0035), and everything from
+# the broth hold tank on runs continuously. One batch is the broth one fermenter harvests (S8).
+# From the ChemE-as-Code process library (processes/lactic-acid-1/process/recipe.yaml,
+# cheme/recipe/v1, and DESIGN.md D-003), CC BY 4.0.
+# - The fermentation time is the titer over the volumetric productivity of SRC-1 (130 g/L at
+#   0.89 g/(L h)): 146.07 h.
+# - The 12 h turnaround between batches is SRC-1's, split into filling, harvesting and cleaning
+#   in place (ASSUMED, D-003, D-031, D-033).
+schema: pac/batchml-recipe/0.2
+provenance: assumed
+MasterRecipe:
+  ID: rcp_lactic_fermentation
+  Description: Lactic acid fermentation in 16 batch fermenters
+  LifeCycleState: Draft
+  Header:
+    ProductID: int_broth
+    ProductName: Fermentation broth (stream S8)
+    BatchSize: {ref: "design_basis#batch.size_nominal"}
+  Formula:
+    Parameter:
+      - {ID: sterile_medium, ParameterType: ProcessInput, MaterialID: int_sterile_medium}
+      - {ID: inoculum, ParameterType: ProcessInput, MaterialID: int_inoculum, Description: transferred in the last 1.5 h of the fill (D-030)}
+      - {ID: milk_of_lime, ParameterType: ProcessInput, MaterialID: int_milk_of_lime, Description: dosed on pH to hold pH 5 to 6}
+      - {ID: broth, ParameterType: ProcessOutput, MaterialID: int_broth, Value: {ref: "design_basis#batch.size_nominal"}}
+      - {ID: temperature, ParameterType: ProcessParameter, Value: {value: 323, unit: K}}
+      - ID: titer
+        ParameterType: ProcessParameter
+        Value: {value: 130, unit: g/L, provenance: given, origin: literature, source: "SRC-1 `_units.py` CoFermentation: target_titer 130"}
+      - ID: productivity
+        ParameterType: ProcessParameter
+        Description: volumetric productivity
+        Value: {value: 0.89, unit: g/(L.h), provenance: given, origin: literature, source: "SRC-1 `_units.py` CoFermentation: productivity 0.89"}
+  RecipeElement:
+    - ID: fermentation
+      RecipeElementType: Procedure
+      RecipeElement:
+        - ID: fermenter_cycle
+          RecipeElementType: UnitProcedure
+          Description: Fill, ferment with lime at 323 K and pH 5 to 6, harvest to the broth tank, clean (R-201 A to P)
+          EquipmentRequirement:
+            - ID: er_fermenter
+              Description: one of the 16 production fermenters, which take the batches in turn (D-003)
+              EquipmentClassID: Vessel
+              EquipmentID: [eq_r201a, eq_r201b, eq_r201c, eq_r201d, eq_r201e, eq_r201f, eq_r201g, eq_r201h,
+                            eq_r201i, eq_r201j, eq_r201k, eq_r201l, eq_r201m, eq_r201n, eq_r201o, eq_r201p]
+          RecipeElement:
+            - ID: fill
+              RecipeElementType: Operation
+              Description: Fill with sterile medium; inoculum transfer in the last 1.5 h
+              Parameter:
+                - ID: duration
+                  Value:
+                    value: 4
+                    unit: h
+                    source: >-
+                      D-031, D-033: 1033 m3 at 258 m3/h; starts in the last 0.25 h of the SIP
+                      cool-down; the 1.5 h inoculum transfer of D-030 runs within it
+            - ID: ferment
+              RecipeElementType: Operation
+              Description: Ferment to 130 g/L with milk of lime dosed on pH
+              Parameter:
+                - ID: duration
+                  Value: {value: 146.07, unit: h, provenance: given, source: "D-003: 130 g/L / 0.89 g/(L h) (SRC-1)"}
+            - ID: harvest
+              RecipeElementType: Operation
+              Description: Harvest the broth to the broth tank and drain
+              Parameter:
+                - ID: duration
+                  Value: {value: 4, unit: h, source: "D-031: 3.7 h at 280 m3/h plus 0.3 h drain"}
+            - ID: cip
+              RecipeElementType: Operation
+              Description: Clean in place
+              Parameter:
+                - ID: duration
+                  Value: {value: 1.25, unit: h, source: "D-031, D-033: 1.5 h, its pre-rinse started in the last 0.25 h of the harvest drain"}
+            - ID: sip
+              RecipeElementType: Operation
+              Description: Sterilise in place and cool down under N2
+              Parameter:
+                - ID: duration
+                  Value:
+                    value: 2.75
+                    unit: h
+                    source: >-
+                      D-031, D-033: 3.0 h, the last 0.25 h of the cool-down overlapping the start of
+                      the fill; turnaround 4 + 4 + 1.25 + 2.75 = 12 h as SRC-1

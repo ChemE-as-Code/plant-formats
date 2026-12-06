@@ -1,0 +1,115 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: bcf-review
+documents: [bcf_review]
+schemas: [pac/bcf-review/0.1, pac/bcf-review/0.2]
+
+sections:
+  - {path: Stage, standard: BCF 3.0}
+  - {path: CreationAuthor, standard: BCF 3.0}
+  - {path: CreationDate, standard: BCF 3.0}
+  - {path: kind, standard: pac}
+  - {path: aspect, standard: pac}
+  - {path: piping_scope, standard: pac}
+  - {path: follows, standard: pac}
+  - {path: basis, standard: pac}
+  - {path: scope, standard: pac}
+  - {path: reviewer_kind, standard: pac}
+  - {path: approved_by, standard: pac}
+  - {path: sealed, standard: pac}
+  - {path: summary, standard: pac}
+  - {path: Extensions, standard: BCF 3.0 extensions.xml}
+  - {path: Topics, standard: BCF 3.0}
+
+fields:
+  - {path: Stage, type: text, mode: value, required: true, note: The gate the review is for.}
+  - {path: CreationAuthor, type: text, mode: value, required: true, note: 'The reviewer: every topic''s author.'}
+  - {path: CreationDate, type: text, mode: value}
+  - {path: kind, type: text, mode: value}
+  - {path: aspect, type: text, mode: value, note: 'e.g. hvac, routing, supports'}
+  - path: piping_scope
+    type: id
+    of: ['routing#scopes[*]']
+    mode: value
+  - {path: follows, type: text, mode: value, note: 'A delta review: the alias of the review it follows.'}
+  - {path: basis, type: text, mode: value, note: The commit reviewed.}
+  - {path: scope, type: list, mode: value, note: The files or directories reviewed (added in 0.2).}
+  - {path: 'scope[*]', type: text, mode: value}
+  - {path: reviewer_kind, type: text, mode: value, note: 'An independent person or agent, or the author''s own review (added in 0.2).'}
+  - {path: approved_by, type: text, mode: value, note: Who approved a self review (added in 0.2).}
+  - {path: sealed, type: mapping, mode: value}
+  - {path: sealed.sha256, type: text, mode: value}
+  - {path: sealed.date, type: text, mode: value}
+  - {path: summary, type: text, mode: value}
+  - {path: Extensions, type: mapping, mode: value, note: Added in 0.2.}
+  - {path: Extensions.TopicTypes, standard: BCF 3.0, type: list, mode: value}
+  - {path: 'Extensions.TopicTypes[*]', type: text, mode: value}
+  - {path: Extensions.TopicStatuses, standard: BCF 3.0, type: list, mode: value}
+  - {path: 'Extensions.TopicStatuses[*]', type: text, mode: value}
+  - {path: Extensions.Priorities, standard: BCF 3.0, type: list, mode: value}
+  - {path: 'Extensions.Priorities[*]', type: text, mode: value}
+  - {path: Extensions.Users, standard: BCF 3.0, type: list, mode: value}
+  - {path: 'Extensions.Users[*]', type: text, mode: value}
+  - {path: Extensions.Stages, standard: BCF 3.0, type: list, mode: value}
+  - {path: 'Extensions.Stages[*]', type: text, mode: value}
+  - {path: Topics, type: list, mode: value}
+  - {path: 'Topics[*]', type: mapping, mode: value}
+  - {path: 'Topics[*].ServerAssignedId', standard: BCF 3.0, type: text, mode: value, note: 'The finding''s id, unique across the plant, e.g. <review>#<n>.'}
+  - {path: 'Topics[*].Guid', standard: BCF 3.0, type: text, mode: derived, note: Derived from the review and ServerAssignedId (topic_guid).}
+  - {path: 'Topics[*].TopicType', standard: BCF 3.0, type: text, mode: value, note: 'Issue | Deviation, or the project''s extensions.'}
+  - {path: 'Topics[*].TopicStatus', standard: BCF 3.0, type: text, mode: value, note: 'Open | Accepted | Accepted simplified | Deferred | Rejected | Closed, or the project''s.'}
+  - {path: 'Topics[*].Title', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].Priority', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].Labels', standard: BCF 3.0, type: list, mode: value, note: The work packages that resolve it.}
+  - path: Topics[*].Labels[*]
+    type: id
+    of: ['review_actions#work_packages[*]']
+    mode: value
+  - {path: 'Topics[*].CreationDate', standard: BCF 3.0, type: text, mode: value, note: 'Default: the review''s.'}
+  - {path: 'Topics[*].CreationAuthor', standard: BCF 3.0, type: text, mode: value, note: 'Default: the review''s.'}
+  - {path: 'Topics[*].ModifiedDate', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].ModifiedAuthor', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].DueDate', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].AssignedTo', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].Stage', standard: BCF 3.0, type: text, mode: value, note: 'Default: the review''s.'}
+  - {path: 'Topics[*].Description', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].DocumentReferences', standard: BCF 3.0, type: list, mode: value}
+  - {path: 'Topics[*].DocumentReferences[*]', type: mapping, mode: value}
+  - {path: 'Topics[*].DocumentReferences[*].Url', standard: BCF 3.0, type: text, mode: value, note: 'A link, or a path in the plant repository.'}
+  - {path: 'Topics[*].DocumentReferences[*].DocumentGuid', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].DocumentReferences[*].Description', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].RelatedTopics', standard: BCF 3.0, type: list, mode: value, note: ServerAssignedIds of related topics.}
+  - {path: 'Topics[*].RelatedTopics[*]', type: text, mode: value}
+  - {path: 'Topics[*].ReferenceLinks', standard: BCF 3.0, type: list, mode: value}
+  - {path: 'Topics[*].ReferenceLinks[*]', type: text, mode: value}
+  - {path: 'Topics[*].Comments', standard: BCF 3.0, type: list, mode: value}
+  - {path: 'Topics[*].Comments[*]', type: mapping, mode: value}
+  - {path: 'Topics[*].Comments[*].Author', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].Comments[*].Comment', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].Comments[*].Date', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].Comments[*].disposition', type: text, mode: value}
+  - {path: 'Topics[*].Comments[*].action', type: text, mode: value, note: What is done about it.}
+  - {path: 'Topics[*].Comments[*].duplicates', type: list, mode: value, note: ServerAssignedIds of topics this one repeats.}
+  - {path: 'Topics[*].Comments[*].duplicates[*]', type: text, mode: value}
+  - {path: 'Topics[*].Comments[*].closed_by', type: text, mode: value, note: The commit or document that closes it.}
+  - {path: 'Topics[*].Comments[*].work_package', type: text, mode: value, note: 'Outside a work package: none, or later:<phase>.'}
+  - {path: 'Topics[*].Comments[*].phase', type: text, mode: value}
+  - {path: 'Topics[*].Comments[*].approved_by', type: text, mode: value}
+  - {path: 'Topics[*].Viewpoints', standard: BCF 3.0, type: list, mode: value}
+  - {path: 'Topics[*].Viewpoints[*]', type: mapping, mode: value}
+  - {path: 'Topics[*].Viewpoints[*].Guid', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].Viewpoints[*].Viewpoint', standard: BCF 3.0, type: text, mode: value, note: 'The .bcfv file, if any.'}
+  - {path: 'Topics[*].Viewpoints[*].Snapshot', standard: BCF 3.0, type: text, mode: value, note: 'An image file, e.g. a rendered crop of a sheet.'}
+  - {path: 'Topics[*].Viewpoints[*].Index', standard: BCF 3.0, type: number, mode: value}
+  - {path: 'Topics[*].Viewpoints[*].Components', standard: BCF 3.0, type: mapping, mode: value}
+  - {path: 'Topics[*].Viewpoints[*].Components.Selection', standard: BCF 3.0, type: list, mode: value}
+  - {path: 'Topics[*].Viewpoints[*].Components.Selection[*]', type: mapping, mode: value}
+  - {path: 'Topics[*].Viewpoints[*].Components.Selection[*].IfcGuid', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].Viewpoints[*].Components.Selection[*].OriginatingSystem', standard: BCF 3.0, type: text, mode: value}
+  - {path: 'Topics[*].Viewpoints[*].Components.Selection[*].AuthoringToolId', standard: BCF 3.0, type: text, mode: value, note: The object's id or tag.}
+  - {path: 'Topics[*].evidence', type: text, mode: value}
+  - {path: 'Topics[*].recommendation', type: text, mode: value}
+  - {path: 'Topics[*].deviation', type: mapping, mode: value}
+  - {path: 'Topics[*].deviation.rule', type: text, mode: value}
+  - {path: 'Topics[*].deviation.target', type: text, mode: value}
+  - {path: 'Topics[*].deviation.verdict', type: text, mode: value}

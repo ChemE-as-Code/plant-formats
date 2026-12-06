@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/deviations-0.3.schema.json",
+  "title": "Deviations",
+  "$defs": {
+    "DeferredDefect": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "description": "The finding's rule id, e.g. pac.unit-legacy or cheme.line-crossing; * and ? match any.",
+          "title": "Rule",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "An id or tag the finding names, or its data path (a.b.0); * and ? match any.",
+          "title": "Target",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The finding's file, relative to the plant (added in 0.4).",
+          "title": "File",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "key": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The finding's stable key (added in 0.4).",
+          "title": "Key",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "aspect": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aspect"
+        },
+        "covers": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How many findings the entry accepts; more or fewer is reported.",
+          "title": "Covers",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "reason": {
+          "description": "Why it is not fixed now.",
+          "title": "Reason",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The step, round or phase that fixes it.",
+          "title": "Until",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "recorded_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recorded By"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "<gate>/<finding id> of the review finding that grades it.",
+          "title": "Review",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "rule",
+        "reason"
+      ],
+      "title": "DeferredDefect",
+      "type": "object"
+    },
+    "Deviation": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "description": "The finding's rule id, e.g. pac.unit-legacy or cheme.line-crossing; * and ? match any.",
+          "title": "Rule",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "An id or tag the finding names, or its data path (a.b.0); * and ? match any.",
+          "title": "Target",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The finding's file, relative to the plant (added in 0.4).",
+          "title": "File",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "key": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The finding's stable key (added in 0.4).",
+          "title": "Key",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "aspect": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aspect"
+        },
+        "covers": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How many findings the entry accepts; more or fewer is reported.",
+          "title": "Covers",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Added in 0.4.",
+          "title": "Id",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "accepted",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "not_applicable",
+                "other_means",
+                "deferred"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Not applicable here, met by other means, or deferred to a later step.",
+          "title": "Reason Kind",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "accepted_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required once accepted.",
+          "title": "Accepted By",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it was accepted (added in 0.4).",
+          "title": "Date",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "review": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "<gate>/<ServerAssignedId> of the topic that grades it.",
+          "title": "Review",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        }
+      },
+      "required": [
+        "rule",
+        "reason",
+        "status"
+      ],
+      "title": "Deviation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The plant's accepted findings (``deviations.yaml``).",
+  "properties": {
+    "schema": {
+      "enum": [
+        "pac/deviations/0.4",
+        "pac/deviations/0.3"
+      ],
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "deviations": {
+      "items": {
+        "$ref": "#/$defs/Deviation"
+      },
+      "title": "Deviations",
+      "type": "array"
+    },
+    "deferred": {
+      "items": {
+        "$ref": "#/$defs/DeferredDefect"
+      },
+      "title": "Deferred",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,16 @@
+schema: pac/holds/0.1
+holds:
+  - id: hold_k101_outlet
+    target: {ref: "equipment#equipment[eq_k101].design_pressure"}
+    reason: compressor vendor's discharge pressure
+    assumed: 8 bar(g), the process simulation's
+    since: 2026-10-24
+    proposed_by: process lead
+    gate: basic
+  - target: equipment/datasheets/P-101.yaml npsh_required
+    reason: pump vendor's NPSH
+    since: 2026-10-01
+    proposed_by: process lead
+    status: lifted
+    lifted: 2026-10-20
+    lifted_by: vendor data sheet rev 1 (commit 1a2b3c4)

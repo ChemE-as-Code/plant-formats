@@ -1,0 +1,51 @@
+# lactic-acid-1 design basis, the parts the batch recipe uses, in pac/design-basis/0.8.
+# From the ChemE-as-Code process library (processes/lactic-acid-1/process/design-basis.yaml,
+# process/recipe.yaml, DESIGN.md D-002 to D-008), CC BY 4.0.
+#
+# The library marks most values ASSUMED (engineering choices of the concept study): they are
+# `assumed` here, the file's default.
+schema: pac/design-basis/0.8
+provenance: assumed
+description: >-
+  Lactic acid (88 wt%) by batch fermentation of glucose with lime, acidulation with sulfuric acid to
+  gypsum, multiple-effect evaporation and purification through ethyl lactate (esterification with
+  ethanol, ester distillation, hydrolysis). Only the fermentation is batch: 16 fermenters take
+  batches in turn on a dedicated train; everything from the broth hold tank on runs continuously.
+
+ProcessPlant: {ProcessPlantName: lactic-acid-1}
+
+MaterialDefinition:
+  - ID: rm_glucose_syrup
+    Description: Glucose syrup 70 wt% (dextrose), bought in (D-004)
+    MaterialClassID: raw_material
+    delivery: {temperature: {value: 323.15, unit: K}, pressure: {value: 300, unit: "kPa{a}"}}
+  - {ID: rm_corn_steep_liquor, Description: "Corn steep liquor, the fermentation's nutrients (D-005)", MaterialClassID: raw_material}
+  - {ID: rm_quicklime, Description: "Quicklime (CaO), slaked to a 20 wt% milk of lime (D-006)", MaterialClassID: raw_material}
+  - {ID: rm_sulfuric_acid, Description: Sulfuric acid 93 wt% (D-007), MaterialClassID: raw_material}
+  - {ID: rm_ethanol, Description: Ethanol make-up for the esterification (D-008), MaterialClassID: raw_material}
+  - {ID: rm_process_water, Description: "Process water for the medium and the slaking (D-005, D-006)", MaterialClassID: raw_material}
+  - ID: prd_lactic_acid_88
+    Description: Lactic acid 88 wt% in water, to product storage
+    MaterialClassID: product
+    flow: {value: 12500, unit: kg/h, description: "as 100 % lactic acid: 100 000 t/a over 8000 h/a (D-002)"}
+    delivery:
+      temperature: {value: 313.15, unit: K}
+      pressure: {value: 300, unit: "kPa{a}"}
+      battery_limit: product storage
+  # Intermediates of the fermentation, named by the batch recipe.
+  - {ID: int_sterile_medium, Description: "Sterile medium: glucose syrup, corn steep liquor and water after the continuous steriliser", MaterialClassID: intermediate}
+  - {ID: int_inoculum, Description: "Inoculum from the seed train (not modelled apart, limit L-3)", MaterialClassID: intermediate}
+  - {ID: int_milk_of_lime, Description: "Milk of lime 20 wt%, dosed on pH (D-006)", MaterialClassID: intermediate}
+  - {ID: int_broth, Description: "Fermentation broth harvested to the broth hold tank T-201 (stream S8)", MaterialClassID: intermediate}
+
+operation:
+  process_type: batch fermentation, continuous downstream
+  operating_time: {value: 8000, unit: h/a, description: D-002}
+
+batch:
+  size_nominal:
+    value: 1105.99
+    unit: t
+    description: >-
+      one fermenter's harvest: the broth S8 at its year-average 111.951 t/h times the cycle of
+      158.07 h / 16 fermenters = 9.879 h (D-003); about 1033 m3 at 1070 kg/m3 (D-005)

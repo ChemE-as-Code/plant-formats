@@ -1,0 +1,1587 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/batchml-recipe-0.2.schema.json",
+  "title": "BatchmlRecipe",
+  "$defs": {
+    "ConstraintData": {
+      "additionalProperties": false,
+      "properties": {
+        "ID": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "Condition": {
+          "description": "What the equipment must meet, as text or an expression.",
+          "title": "Condition",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        }
+      },
+      "required": [
+        "ID",
+        "Condition"
+      ],
+      "title": "ConstraintData",
+      "type": "object"
+    },
+    "EquipmentRequirementData": {
+      "additionalProperties": false,
+      "description": "The equipment a recipe element needs (BatchML EquipmentRequirement). ``EquipmentClassID``\nand ``EquipmentID`` (names from B2MML's equipment specification) say which: a class, and the\nitems of the plant's equipment list that meet it (any one of them, unless the constraint says\notherwise).",
+      "properties": {
+        "ID": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "Constraint": {
+          "items": {
+            "$ref": "#/$defs/ConstraintData"
+          },
+          "title": "Constraint",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "EquipmentClassID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. a DEXPI class.",
+          "title": "Equipmentclassid",
+          "x-pac": {
+            "mode": "value",
+            "standard": "B2MML EquipmentSpecification"
+          }
+        },
+        "EquipmentID": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Equipmentid",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "equipment#equipment[*]"
+            ],
+            "standard": "B2MML EquipmentSpecification"
+          }
+        }
+      },
+      "required": [
+        "ID"
+      ],
+      "title": "EquipmentRequirementData",
+      "type": "object"
+    },
+    "FormulaData": {
+      "additionalProperties": false,
+      "description": "A master recipe's formula (BatchML Formula): inputs, outputs and process parameters.",
+      "properties": {
+        "Parameter": {
+          "items": {
+            "$ref": "#/$defs/ParameterData"
+          },
+          "title": "Parameter",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        }
+      },
+      "title": "FormulaData",
+      "type": "object"
+    },
+    "GRecipeData": {
+      "additionalProperties": false,
+      "description": "A general recipe (BatchML GRecipe).",
+      "properties": {
+        "ID": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "GRecipeType": {
+          "anyOf": [
+            {
+              "enum": [
+                "General",
+                "Site",
+                "Other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grecipetype",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "LifeCycleState": {
+          "anyOf": [
+            {
+              "enum": [
+                "Draft",
+                "Approved",
+                "Released",
+                "Effective",
+                "Withdrawn",
+                "Other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lifecyclestate",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "Header": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HeaderData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "Formula": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GRecipeFormulaData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "ProcessProcedure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProcessElementData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The procedure, ProcessElementType Process.",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "ResourceConstraint": {
+          "items": {
+            "$ref": "#/$defs/ResourceConstraintData"
+          },
+          "title": "Resourceconstraint",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        }
+      },
+      "required": [
+        "ID"
+      ],
+      "title": "GRecipeData",
+      "type": "object"
+    },
+    "GRecipeFormulaData": {
+      "additionalProperties": false,
+      "properties": {
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "ProcessInputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialsData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "ProcessOutputs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialsData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "ProcessIntermediates": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialsData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "ProcessElementParameter": {
+          "items": {
+            "$ref": "#/$defs/ParameterData"
+          },
+          "title": "Processelementparameter",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        }
+      },
+      "title": "GRecipeFormulaData",
+      "type": "object"
+    },
+    "HeaderData": {
+      "additionalProperties": false,
+      "description": "What the recipe makes and in what batch (BatchML Header; Plant as Code adds ProductID and\nBatchSize to the general recipe's header). ``BatchSize`` is the nominal size, with BatchML's\nMin and Max as the quantity's ``range``.",
+      "properties": {
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "DerivedFromID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The recipe this one is derived from.",
+          "title": "Derivedfromid",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "ProductID": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Productid",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "design_basis#MaterialDefinition[*]"
+            ],
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "ProductName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Productname",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "BatchSize": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A mass, volume or amount, or a reference to the design basis's; Min and Max as range.",
+          "title": "Batchsize",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "EffectiveDate": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effectivedate",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "ExpirationDate": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expirationdate",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        }
+      },
+      "title": "HeaderData",
+      "type": "object"
+    },
+    "MasterRecipeData": {
+      "additionalProperties": false,
+      "description": "A master recipe (BatchML MasterRecipe): the procedure for the plant's own equipment.",
+      "properties": {
+        "ID": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "Version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "VersionDate": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Versiondate",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "LifeCycleState": {
+          "anyOf": [
+            {
+              "enum": [
+                "Draft",
+                "Approved",
+                "Released",
+                "Effective",
+                "Withdrawn",
+                "Other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "As the general recipe's.",
+          "title": "Lifecyclestate",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "Header": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HeaderData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "EquipmentRequirement": {
+          "items": {
+            "$ref": "#/$defs/EquipmentRequirementData"
+          },
+          "title": "Equipmentrequirement",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "Formula": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FormulaData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "RecipeElement": {
+          "description": "The procedure (RecipeElementType Procedure).",
+          "items": {
+            "$ref": "#/$defs/RecipeElementData"
+          },
+          "title": "Recipeelement",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        }
+      },
+      "required": [
+        "ID"
+      ],
+      "title": "MasterRecipeData",
+      "type": "object"
+    },
+    "MaterialsData": {
+      "additionalProperties": false,
+      "properties": {
+        "ID": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "MaterialsType": {
+          "anyOf": [
+            {
+              "enum": [
+                "Input",
+                "Output",
+                "Intermediate",
+                "Other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Materialstype",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "Material": {
+          "items": {
+            "$ref": "#/$defs/RecipeMaterialData"
+          },
+          "title": "Material",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        }
+      },
+      "title": "MaterialsData",
+      "type": "object"
+    },
+    "ParameterData": {
+      "additionalProperties": false,
+      "description": "A formula or element parameter: a set point, a duration, an amount (BatchML Parameter,\nProcessElementParameter). ``Value`` is a core quantity, or a reference to one upstream.",
+      "properties": {
+        "ID": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "ParameterType": {
+          "anyOf": [
+            {
+              "enum": [
+                "ProcessInput",
+                "ProcessOutput",
+                "ProcessParameter",
+                "Other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Master recipe formula: what the parameter is.",
+          "title": "Parametertype",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "MaterialID": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "pac: the material of a ProcessInput or ProcessOutput parameter.",
+          "title": "Materialid",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "design_basis#MaterialDefinition[*]"
+            ]
+          }
+        },
+        "Value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        }
+      },
+      "required": [
+        "ID"
+      ],
+      "title": "ParameterData",
+      "type": "object"
+    },
+    "ProcessElementData": {
+      "additionalProperties": false,
+      "description": "A step of the general recipe's procedure, equipment independent (ISA-88 process model).",
+      "properties": {
+        "ID": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "ProcessElementType": {
+          "enum": [
+            "Process",
+            "Process Stage",
+            "Process Operation",
+            "Process Action",
+            "Other"
+          ],
+          "title": "Processelementtype",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "LifeCycleState": {
+          "anyOf": [
+            {
+              "enum": [
+                "Draft",
+                "Approved",
+                "Released",
+                "Effective",
+                "Withdrawn",
+                "Other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lifecyclestate",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "ProcessElementParameter": {
+          "items": {
+            "$ref": "#/$defs/ParameterData"
+          },
+          "title": "Processelementparameter",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "ResourceConstraint": {
+          "items": {
+            "$ref": "#/$defs/ResourceConstraintData"
+          },
+          "title": "Resourceconstraint",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "ProcessElement": {
+          "description": "The children, in sequence.",
+          "items": {
+            "$ref": "#/$defs/ProcessElementData"
+          },
+          "title": "Processelement",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        }
+      },
+      "required": [
+        "ID",
+        "ProcessElementType"
+      ],
+      "title": "ProcessElementData",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A value with its unit and where it came from.\n\n``provenance`` and ``status`` may be left out when an enclosing object or the document\nstates them; the validator then applies the nearest one, and reports a quantity that has\nnone. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Limits that belong to the value (operating window, design envelope), in its unit.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "RecipeElementData": {
+      "additionalProperties": false,
+      "description": "A procedural element of the master recipe: procedure, unit procedure, operation or phase.",
+      "properties": {
+        "ID": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "Version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "RecipeElementType": {
+          "enum": [
+            "Procedure",
+            "UnitProcedure",
+            "Operation",
+            "Phase",
+            "UnitRecipe",
+            "Allocation",
+            "Begin",
+            "End",
+            "RecipeSegment",
+            "Other"
+          ],
+          "title": "Recipeelementtype",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "EquipmentRequirement": {
+          "items": {
+            "$ref": "#/$defs/EquipmentRequirementData"
+          },
+          "title": "Equipmentrequirement",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "Parameter": {
+          "items": {
+            "$ref": "#/$defs/ParameterData"
+          },
+          "title": "Parameter",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        },
+        "RecipeElement": {
+          "description": "The children, in sequence.",
+          "items": {
+            "$ref": "#/$defs/RecipeElementData"
+          },
+          "title": "Recipeelement",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-BatchInformation"
+          }
+        }
+      },
+      "required": [
+        "ID",
+        "RecipeElementType"
+      ],
+      "title": "RecipeElementData",
+      "type": "object"
+    },
+    "RecipeMaterialData": {
+      "additionalProperties": false,
+      "properties": {
+        "ID": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "MaterialID": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Materialid",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "design_basis#MaterialDefinition[*]"
+            ],
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "Order": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Order",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "Amount": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Per batch; a mass, volume or amount.",
+          "title": "Amount",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        }
+      },
+      "required": [
+        "ID",
+        "MaterialID"
+      ],
+      "title": "RecipeMaterialData",
+      "type": "object"
+    },
+    "Ref": {
+      "additionalProperties": false,
+      "description": "A reference to a value in another document: ``{ref: \"<alias>#<path>\"}``.\n\nThe alias is declared in the plant manifest; the path walks keys (``climate.wind``), quoted\nkeys (``'upper limit site ambient temperature'``), id selectors (``bunds[bd_tanks]``) and\nfilters (``lines[Fluid=steam]``). See ``plant_formats.refs``.",
+      "properties": {
+        "ref": {
+          "pattern": "^[a-z][a-z0-9_-]*#.+$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "title": "Ref",
+      "type": "object"
+    },
+    "ResourceConstraintData": {
+      "additionalProperties": false,
+      "description": "A constraint on the resources a general recipe needs (BatchML ResourceConstraint):\n``Range`` holds the values it allows.",
+      "properties": {
+        "ConstraintID": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Constraintid",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "ConstraintType": {
+          "description": "e.g. Required",
+          "items": {
+            "type": "string"
+          },
+          "title": "Constrainttype",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "LifeCycleState": {
+          "anyOf": [
+            {
+              "enum": [
+                "Draft",
+                "Approved",
+                "Released",
+                "Effective",
+                "Withdrawn",
+                "Other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lifecyclestate",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        },
+        "Range": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Quantity"
+              },
+              {
+                "$ref": "#/$defs/Ref"
+              }
+            ]
+          },
+          "title": "Range",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BatchML V0700 BatchML-GeneralRecipe"
+          }
+        }
+      },
+      "required": [
+        "ConstraintID"
+      ],
+      "title": "ResourceConstraintData",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
+      "properties": {
+        "distribution": {
+          "enum": [
+            "normal",
+            "lognormal",
+            "uniform",
+            "triangular"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "relative": {
+          "default": true,
+          "title": "Relative",
+          "type": "boolean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "gsd2": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gsd2"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the uncertainty comes from (evidence, pedigree, source).",
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One recipe (``<recipe>.batchml.yaml``): a general recipe or a master recipe.",
+  "properties": {
+    "schema": {
+      "const": "pac/batchml-recipe/0.2",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "GRecipe": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GRecipeData"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "x-pac": {
+        "mode": "value",
+        "standard": "BatchML V0700 BatchML-GeneralRecipe"
+      }
+    },
+    "MasterRecipe": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MasterRecipeData"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "x-pac": {
+        "mode": "value",
+        "standard": "BatchML V0700 BatchML-BatchInformation"
+      }
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}

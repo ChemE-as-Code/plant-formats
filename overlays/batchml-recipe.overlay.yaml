@@ -1,0 +1,199 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: batchml-recipe
+documents: [batchml_recipe]
+schemas: [pac/batchml-recipe/0.2]
+
+sections:
+  - {path: GRecipe, standard: BatchML V0700 BatchML-GeneralRecipe}
+  - {path: MasterRecipe, standard: BatchML V0700 BatchML-BatchInformation}
+
+fields:
+  - {path: GRecipe, type: mapping, mode: value}
+  - {path: GRecipe.ID, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.Description, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.GRecipeType, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.LifeCycleState, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.Header, standard: BatchML V0700 BatchML-GeneralRecipe, type: mapping, mode: value}
+  - {path: GRecipe.Header.Description, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.Header.DerivedFromID, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value, note: The recipe this one is derived from.}
+  - path: GRecipe.Header.ProductID
+    standard: BatchML V0700 BatchML-BatchInformation
+    type: id
+    of: ['design_basis#MaterialDefinition[*]']
+    mode: value
+  - {path: GRecipe.Header.ProductName, standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: GRecipe.Header.BatchSize, standard: BatchML V0700 BatchML-BatchInformation, type: quantity, mode: value_or_ref, note: 'A mass, volume or amount, or a reference to the design basis''s; Min and Max as range.'}
+  - {path: GRecipe.Header.EffectiveDate, standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: GRecipe.Header.ExpirationDate, standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: GRecipe.Formula, standard: BatchML V0700 BatchML-GeneralRecipe, type: mapping, mode: value}
+  - {path: GRecipe.Formula.Description, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.Formula.ProcessInputs, standard: BatchML V0700 BatchML-GeneralRecipe, type: mapping, mode: value}
+  - {path: GRecipe.Formula.ProcessInputs.ID, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.Formula.ProcessInputs.Description, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.Formula.ProcessInputs.MaterialsType, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.Formula.ProcessInputs.Material, standard: BatchML V0700 BatchML-GeneralRecipe, type: list, mode: value}
+  - {path: 'GRecipe.Formula.ProcessInputs.Material[*]', type: mapping, mode: value}
+  - {path: 'GRecipe.Formula.ProcessInputs.Material[*].ID', standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: 'GRecipe.Formula.ProcessInputs.Material[*].Description', standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - path: GRecipe.Formula.ProcessInputs.Material[*].MaterialID
+    standard: BatchML V0700 BatchML-GeneralRecipe
+    type: id
+    of: ['design_basis#MaterialDefinition[*]']
+    mode: value
+  - {path: 'GRecipe.Formula.ProcessInputs.Material[*].Order', standard: BatchML V0700 BatchML-GeneralRecipe, type: number, mode: value}
+  - {path: 'GRecipe.Formula.ProcessInputs.Material[*].Amount', standard: BatchML V0700 BatchML-GeneralRecipe, type: quantity, mode: value_or_ref, note: 'Per batch; a mass, volume or amount.'}
+  - {path: GRecipe.Formula.ProcessOutputs, standard: BatchML V0700 BatchML-GeneralRecipe, type: mapping, mode: value}
+  - {path: GRecipe.Formula.ProcessOutputs.ID, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.Formula.ProcessOutputs.Description, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.Formula.ProcessOutputs.MaterialsType, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.Formula.ProcessOutputs.Material, standard: BatchML V0700 BatchML-GeneralRecipe, type: list, mode: value}
+  - {path: 'GRecipe.Formula.ProcessOutputs.Material[*]', type: mapping, mode: value}
+  - {path: 'GRecipe.Formula.ProcessOutputs.Material[*].ID', standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: 'GRecipe.Formula.ProcessOutputs.Material[*].Description', standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - path: GRecipe.Formula.ProcessOutputs.Material[*].MaterialID
+    standard: BatchML V0700 BatchML-GeneralRecipe
+    type: id
+    of: ['design_basis#MaterialDefinition[*]']
+    mode: value
+  - {path: 'GRecipe.Formula.ProcessOutputs.Material[*].Order', standard: BatchML V0700 BatchML-GeneralRecipe, type: number, mode: value}
+  - {path: 'GRecipe.Formula.ProcessOutputs.Material[*].Amount', standard: BatchML V0700 BatchML-GeneralRecipe, type: quantity, mode: value_or_ref, note: 'Per batch; a mass, volume or amount.'}
+  - {path: GRecipe.Formula.ProcessIntermediates, standard: BatchML V0700 BatchML-GeneralRecipe, type: mapping, mode: value}
+  - {path: GRecipe.Formula.ProcessIntermediates.ID, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.Formula.ProcessIntermediates.Description, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.Formula.ProcessIntermediates.MaterialsType, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.Formula.ProcessIntermediates.Material, standard: BatchML V0700 BatchML-GeneralRecipe, type: list, mode: value}
+  - {path: 'GRecipe.Formula.ProcessIntermediates.Material[*]', type: mapping, mode: value}
+  - {path: 'GRecipe.Formula.ProcessIntermediates.Material[*].ID', standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: 'GRecipe.Formula.ProcessIntermediates.Material[*].Description', standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - path: GRecipe.Formula.ProcessIntermediates.Material[*].MaterialID
+    standard: BatchML V0700 BatchML-GeneralRecipe
+    type: id
+    of: ['design_basis#MaterialDefinition[*]']
+    mode: value
+  - {path: 'GRecipe.Formula.ProcessIntermediates.Material[*].Order', standard: BatchML V0700 BatchML-GeneralRecipe, type: number, mode: value}
+  - {path: 'GRecipe.Formula.ProcessIntermediates.Material[*].Amount', standard: BatchML V0700 BatchML-GeneralRecipe, type: quantity, mode: value_or_ref, note: 'Per batch; a mass, volume or amount.'}
+  - {path: GRecipe.Formula.ProcessElementParameter, standard: BatchML V0700 BatchML-GeneralRecipe, type: list, mode: value}
+  - {path: 'GRecipe.Formula.ProcessElementParameter[*]', type: mapping, mode: value}
+  - {path: 'GRecipe.Formula.ProcessElementParameter[*].ID', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'GRecipe.Formula.ProcessElementParameter[*].Description', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'GRecipe.Formula.ProcessElementParameter[*].ParameterType', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value, note: 'Master recipe formula: what the parameter is.'}
+  - path: GRecipe.Formula.ProcessElementParameter[*].MaterialID
+    type: id
+    of: ['design_basis#MaterialDefinition[*]']
+    mode: value
+    note: 'pac: the material of a ProcessInput or ProcessOutput parameter.'
+  - {path: 'GRecipe.Formula.ProcessElementParameter[*].Value', standard: BatchML V0700 BatchML-BatchInformation, type: quantity, mode: value_or_ref}
+  - {path: GRecipe.ProcessProcedure, standard: BatchML V0700 BatchML-GeneralRecipe, type: mapping, mode: value, note: 'The procedure, ProcessElementType Process.'}
+  - {path: GRecipe.ProcessProcedure.ID, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.ProcessProcedure.Description, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.ProcessProcedure.ProcessElementType, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.ProcessProcedure.LifeCycleState, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: GRecipe.ProcessProcedure.ProcessElementParameter, standard: BatchML V0700 BatchML-GeneralRecipe, type: list, mode: value}
+  - {path: 'GRecipe.ProcessProcedure.ProcessElementParameter[*]', type: mapping, mode: value}
+  - {path: 'GRecipe.ProcessProcedure.ProcessElementParameter[*].ID', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'GRecipe.ProcessProcedure.ProcessElementParameter[*].Description', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'GRecipe.ProcessProcedure.ProcessElementParameter[*].ParameterType', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value, note: 'Master recipe formula: what the parameter is.'}
+  - path: GRecipe.ProcessProcedure.ProcessElementParameter[*].MaterialID
+    type: id
+    of: ['design_basis#MaterialDefinition[*]']
+    mode: value
+    note: 'pac: the material of a ProcessInput or ProcessOutput parameter.'
+  - {path: 'GRecipe.ProcessProcedure.ProcessElementParameter[*].Value', standard: BatchML V0700 BatchML-BatchInformation, type: quantity, mode: value_or_ref}
+  - {path: GRecipe.ProcessProcedure.ResourceConstraint, standard: BatchML V0700 BatchML-GeneralRecipe, type: list, mode: value}
+  - {path: 'GRecipe.ProcessProcedure.ResourceConstraint[*]', type: mapping, mode: value}
+  - {path: 'GRecipe.ProcessProcedure.ResourceConstraint[*].ConstraintID', standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: 'GRecipe.ProcessProcedure.ResourceConstraint[*].Description', standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: 'GRecipe.ProcessProcedure.ResourceConstraint[*].ConstraintType', standard: BatchML V0700 BatchML-GeneralRecipe, type: list, mode: value, note: e.g. Required}
+  - {path: 'GRecipe.ProcessProcedure.ResourceConstraint[*].ConstraintType[*]', type: text, mode: value}
+  - {path: 'GRecipe.ProcessProcedure.ResourceConstraint[*].LifeCycleState', standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: 'GRecipe.ProcessProcedure.ResourceConstraint[*].Range', standard: BatchML V0700 BatchML-GeneralRecipe, type: list, mode: value}
+  - {path: 'GRecipe.ProcessProcedure.ResourceConstraint[*].Range[*]', type: quantity, mode: value_or_ref}
+  - {path: GRecipe.ProcessProcedure.ProcessElement, standard: BatchML V0700 BatchML-GeneralRecipe, type: list, mode: value, note: 'The children, in sequence.'}
+  - {path: 'GRecipe.ProcessProcedure.ProcessElement[*]', type: mapping, mode: value}
+  - {path: GRecipe.ResourceConstraint, standard: BatchML V0700 BatchML-GeneralRecipe, type: list, mode: value}
+  - {path: 'GRecipe.ResourceConstraint[*]', type: mapping, mode: value}
+  - {path: 'GRecipe.ResourceConstraint[*].ConstraintID', standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: 'GRecipe.ResourceConstraint[*].Description', standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: 'GRecipe.ResourceConstraint[*].ConstraintType', standard: BatchML V0700 BatchML-GeneralRecipe, type: list, mode: value, note: e.g. Required}
+  - {path: 'GRecipe.ResourceConstraint[*].ConstraintType[*]', type: text, mode: value}
+  - {path: 'GRecipe.ResourceConstraint[*].LifeCycleState', standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: 'GRecipe.ResourceConstraint[*].Range', standard: BatchML V0700 BatchML-GeneralRecipe, type: list, mode: value}
+  - {path: 'GRecipe.ResourceConstraint[*].Range[*]', type: quantity, mode: value_or_ref}
+  - {path: MasterRecipe, type: mapping, mode: value}
+  - {path: MasterRecipe.ID, standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: MasterRecipe.Version, standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: MasterRecipe.VersionDate, standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: MasterRecipe.Description, standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: MasterRecipe.LifeCycleState, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value, note: As the general recipe's.}
+  - {path: MasterRecipe.Header, standard: BatchML V0700 BatchML-BatchInformation, type: mapping, mode: value}
+  - {path: MasterRecipe.Header.Description, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value}
+  - {path: MasterRecipe.Header.DerivedFromID, standard: BatchML V0700 BatchML-GeneralRecipe, type: text, mode: value, note: The recipe this one is derived from.}
+  - path: MasterRecipe.Header.ProductID
+    standard: BatchML V0700 BatchML-BatchInformation
+    type: id
+    of: ['design_basis#MaterialDefinition[*]']
+    mode: value
+  - {path: MasterRecipe.Header.ProductName, standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: MasterRecipe.Header.BatchSize, standard: BatchML V0700 BatchML-BatchInformation, type: quantity, mode: value_or_ref, note: 'A mass, volume or amount, or a reference to the design basis''s; Min and Max as range.'}
+  - {path: MasterRecipe.Header.EffectiveDate, standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: MasterRecipe.Header.ExpirationDate, standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: MasterRecipe.EquipmentRequirement, standard: BatchML V0700 BatchML-BatchInformation, type: list, mode: value}
+  - {path: 'MasterRecipe.EquipmentRequirement[*]', type: mapping, mode: value}
+  - {path: 'MasterRecipe.EquipmentRequirement[*].ID', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.EquipmentRequirement[*].Description', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.EquipmentRequirement[*].Constraint', standard: BatchML V0700 BatchML-BatchInformation, type: list, mode: value}
+  - {path: 'MasterRecipe.EquipmentRequirement[*].Constraint[*]', type: mapping, mode: value}
+  - {path: 'MasterRecipe.EquipmentRequirement[*].Constraint[*].ID', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.EquipmentRequirement[*].Constraint[*].Condition', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value, note: 'What the equipment must meet, as text or an expression.'}
+  - {path: 'MasterRecipe.EquipmentRequirement[*].EquipmentClassID', standard: B2MML EquipmentSpecification, type: text, mode: value, note: e.g. a DEXPI class.}
+  - {path: 'MasterRecipe.EquipmentRequirement[*].EquipmentID', standard: B2MML EquipmentSpecification, type: list, mode: value}
+  - path: MasterRecipe.EquipmentRequirement[*].EquipmentID[*]
+    type: id
+    of: ['equipment#equipment[*]']
+    mode: value
+  - {path: MasterRecipe.Formula, standard: BatchML V0700 BatchML-BatchInformation, type: mapping, mode: value}
+  - {path: MasterRecipe.Formula.Parameter, standard: BatchML V0700 BatchML-BatchInformation, type: list, mode: value}
+  - {path: 'MasterRecipe.Formula.Parameter[*]', type: mapping, mode: value}
+  - {path: 'MasterRecipe.Formula.Parameter[*].ID', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.Formula.Parameter[*].Description', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.Formula.Parameter[*].ParameterType', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value, note: 'Master recipe formula: what the parameter is.'}
+  - path: MasterRecipe.Formula.Parameter[*].MaterialID
+    type: id
+    of: ['design_basis#MaterialDefinition[*]']
+    mode: value
+    note: 'pac: the material of a ProcessInput or ProcessOutput parameter.'
+  - {path: 'MasterRecipe.Formula.Parameter[*].Value', standard: BatchML V0700 BatchML-BatchInformation, type: quantity, mode: value_or_ref}
+  - {path: MasterRecipe.RecipeElement, standard: BatchML V0700 BatchML-BatchInformation, type: list, mode: value, note: The procedure (RecipeElementType Procedure).}
+  - {path: 'MasterRecipe.RecipeElement[*]', type: mapping, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].ID', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].Version', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].Description', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].RecipeElementType', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].EquipmentRequirement', standard: BatchML V0700 BatchML-BatchInformation, type: list, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].EquipmentRequirement[*]', type: mapping, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].EquipmentRequirement[*].ID', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].EquipmentRequirement[*].Description', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].EquipmentRequirement[*].Constraint', standard: BatchML V0700 BatchML-BatchInformation, type: list, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].EquipmentRequirement[*].Constraint[*]', type: mapping, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].EquipmentRequirement[*].Constraint[*].ID', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].EquipmentRequirement[*].Constraint[*].Condition', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value, note: 'What the equipment must meet, as text or an expression.'}
+  - {path: 'MasterRecipe.RecipeElement[*].EquipmentRequirement[*].EquipmentClassID', standard: B2MML EquipmentSpecification, type: text, mode: value, note: e.g. a DEXPI class.}
+  - {path: 'MasterRecipe.RecipeElement[*].EquipmentRequirement[*].EquipmentID', standard: B2MML EquipmentSpecification, type: list, mode: value}
+  - path: MasterRecipe.RecipeElement[*].EquipmentRequirement[*].EquipmentID[*]
+    type: id
+    of: ['equipment#equipment[*]']
+    mode: value
+  - {path: 'MasterRecipe.RecipeElement[*].Parameter', standard: BatchML V0700 BatchML-BatchInformation, type: list, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].Parameter[*]', type: mapping, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].Parameter[*].ID', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].Parameter[*].Description', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value}
+  - {path: 'MasterRecipe.RecipeElement[*].Parameter[*].ParameterType', standard: BatchML V0700 BatchML-BatchInformation, type: text, mode: value, note: 'Master recipe formula: what the parameter is.'}
+  - path: MasterRecipe.RecipeElement[*].Parameter[*].MaterialID
+    type: id
+    of: ['design_basis#MaterialDefinition[*]']
+    mode: value
+    note: 'pac: the material of a ProcessInput or ProcessOutput parameter.'
+  - {path: 'MasterRecipe.RecipeElement[*].Parameter[*].Value', standard: BatchML V0700 BatchML-BatchInformation, type: quantity, mode: value_or_ref}
+  - {path: 'MasterRecipe.RecipeElement[*].RecipeElement', standard: BatchML V0700 BatchML-BatchInformation, type: list, mode: value, note: 'The children, in sequence.'}
+  - {path: 'MasterRecipe.RecipeElement[*].RecipeElement[*]', type: mapping, mode: value}

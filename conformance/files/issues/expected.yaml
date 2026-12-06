@@ -1,0 +1,12 @@
+# The findings each file must produce (rule and line), and no others.
+issues-afc-not-approved.yaml:
+  - {rule: pac.value-invalid, line: 3}
+issues-bad-status.yaml:
+  - {rule: pac.value-invalid, line: 3}
+issues-duplicate-revision.yaml:
+  - {rule: pac.value-invalid, line: 1}
+issues-no-date.yaml:
+  - {rule: pac.field-missing, line: 3}
+issues-out-of-order.yaml:
+  - {rule: pac.value-invalid, line: 1}
+issues-valid.yaml: []

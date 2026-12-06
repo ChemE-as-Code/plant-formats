@@ -1,0 +1,4 @@
+schema: pac/review-actions/0.2
+work_packages:
+  - {id: wp_jacket, title: Draw the jacket, closes: ["r#1"]}
+  - {id: wp_other, title: Something else, closes: ["r#9"]}

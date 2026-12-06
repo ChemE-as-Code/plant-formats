@@ -1,0 +1,26 @@
+schema: pac/batchml-recipe/0.2
+provenance: specified
+GRecipe:
+  ID: rcp_general
+  GRecipeType: General
+  LifeCycleState: Draft
+  Header: {ProductID: prd_x, BatchSize: {value: 1000, unit: kg}}
+  Formula:
+    ProcessInputs:
+      MaterialsType: Input
+      Material:
+        - {ID: in_a, MaterialID: rm_a, Amount: {value: 1100, unit: kg}}
+    ProcessOutputs:
+      MaterialsType: Output
+      Material:
+        - {ID: out_x, MaterialID: prd_x, Amount: {value: 1000, unit: kg}}
+  ProcessProcedure:
+    ID: proc
+    ProcessElementType: Process
+    ProcessElement:
+      - ID: react
+        ProcessElementType: Process Operation
+        ProcessElementParameter:
+          - {ID: duration, Value: {value: 2, unit: h}}
+  ResourceConstraint:
+    - {ConstraintID: units, ConstraintType: [Required], Range: [{value: 2, unit: "1"}]}

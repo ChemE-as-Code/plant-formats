@@ -1,0 +1,10 @@
+schema: pac/issues/0.1
+issues:
+  - {revision: A, date: 2026-10-01, status: IFR, description: Issued for review, documents: [design_basis, equipment]}
+  - revision: B
+    date: 2026-11-01
+    status: AFD
+    approved_by: plant owner
+    documents: [design_basis, equipment]
+    holds_accepted:
+      - {value: hold_k101_outlet, accepted_by: plant owner, date: 2026-11-01, proposed_by: process lead}

@@ -1,0 +1,40 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: deviations
+documents: [deviations]
+schemas: [pac/deviations/0.3, pac/deviations/0.4]
+
+sections:
+  - {path: deviations, standard: pac}
+  - {path: deferred, standard: pac}
+
+fields:
+  - {path: deviations, type: list, mode: value}
+  - {path: 'deviations[*]', type: mapping, mode: value}
+  - {path: 'deviations[*].rule', type: text, mode: value, note: 'The finding''s rule id, e.g. pac.unit-legacy or cheme.line-crossing; * and ? match any.'}
+  - {path: 'deviations[*].target', type: text, mode: value, note: 'An id or tag the finding names, or its data path (a.b.0); * and ? match any.'}
+  - {path: 'deviations[*].file', type: text, mode: value, note: 'The finding''s file, relative to the plant (added in 0.4).'}
+  - {path: 'deviations[*].key', type: text, mode: value, note: The finding's stable key (added in 0.4).}
+  - {path: 'deviations[*].aspect', type: text, mode: value}
+  - {path: 'deviations[*].covers', type: number, mode: value, note: How many findings the entry accepts; more or fewer is reported.}
+  - {path: 'deviations[*].id', type: text, mode: value, note: Added in 0.4.}
+  - {path: 'deviations[*].reason', type: text, mode: value}
+  - {path: 'deviations[*].status', type: text, mode: value}
+  - {path: 'deviations[*].reason_kind', type: text, mode: value, note: 'Not applicable here, met by other means, or deferred to a later step.'}
+  - {path: 'deviations[*].accepted_by', type: text, mode: value, note: Required once accepted.}
+  - {path: 'deviations[*].date', type: text, mode: value, note: When it was accepted (added in 0.4).}
+  - {path: 'deviations[*].review', type: text, mode: value, note: <gate>/<ServerAssignedId> of the topic that grades it.}
+  - {path: 'deviations[*].approved_by', type: text, mode: value}
+  - {path: 'deviations[*].scope', type: text, mode: value}
+  - {path: deferred, type: list, mode: value}
+  - {path: 'deferred[*]', type: mapping, mode: value}
+  - {path: 'deferred[*].rule', type: text, mode: value, note: 'The finding''s rule id, e.g. pac.unit-legacy or cheme.line-crossing; * and ? match any.'}
+  - {path: 'deferred[*].target', type: text, mode: value, note: 'An id or tag the finding names, or its data path (a.b.0); * and ? match any.'}
+  - {path: 'deferred[*].file', type: text, mode: value, note: 'The finding''s file, relative to the plant (added in 0.4).'}
+  - {path: 'deferred[*].key', type: text, mode: value, note: The finding's stable key (added in 0.4).}
+  - {path: 'deferred[*].aspect', type: text, mode: value}
+  - {path: 'deferred[*].covers', type: number, mode: value, note: How many findings the entry accepts; more or fewer is reported.}
+  - {path: 'deferred[*].reason', type: text, mode: value, note: Why it is not fixed now.}
+  - {path: 'deferred[*].until', type: text, mode: value, note: 'The step, round or phase that fixes it.'}
+  - {path: 'deferred[*].recorded_by', type: text, mode: value}
+  - {path: 'deferred[*].review', type: text, mode: value, note: <gate>/<finding id> of the review finding that grades it.}

@@ -1,0 +1,23 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: holds
+documents: [holds]
+schemas: [pac/holds/0.1]
+
+sections:
+  - {path: holds, standard: pac}
+
+fields:
+  - {path: holds, type: list, mode: value}
+  - {path: 'holds[*]', type: mapping, mode: value}
+  - {path: 'holds[*].id', type: text, mode: value}
+  - {path: 'holds[*].target', type: text, mode: value_or_ref, note: 'The value on hold: <file> <path>, or a reference to it.'}
+  - {path: 'holds[*].reason', type: text, mode: value, note: What is awaited.}
+  - {path: 'holds[*].since', type: text, mode: value}
+  - {path: 'holds[*].proposed_by', type: text, mode: value}
+  - {path: 'holds[*].assumed', type: text, mode: value, note: What the design assumes meanwhile.}
+  - {path: 'holds[*].gate', type: text, mode: value, note: The stage gate it must be lifted before.}
+  - {path: 'holds[*].source', type: text, mode: value, note: 'Where it was raised: a review topic, a decision.'}
+  - {path: 'holds[*].status', type: text, mode: value}
+  - {path: 'holds[*].lifted', type: text, mode: value, note: When the answer came and the value was set.}
+  - {path: 'holds[*].lifted_by', type: text, mode: value, note: The decision or commit that lifts it.}

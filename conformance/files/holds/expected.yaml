@@ -1,0 +1,12 @@
+# The findings each file must produce (rule and line), and no others.
+holds-duplicate-id.yaml:
+  - {rule: pac.value-invalid, line: 1}
+holds-lifted-before-raised.yaml:
+  - {rule: pac.value-invalid, line: 3}
+holds-lifted-without-date.yaml:
+  - {rule: pac.value-invalid, line: 3}
+holds-no-reason.yaml:
+  - {rule: pac.field-missing, line: 3}
+holds-open-with-lifted.yaml:
+  - {rule: pac.value-invalid, line: 3}
+holds-valid.yaml: []

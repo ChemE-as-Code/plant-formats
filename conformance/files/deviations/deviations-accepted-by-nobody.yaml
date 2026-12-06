@@ -1,0 +1,3 @@
+schema: pac/deviations/0.4
+deviations:
+  - {rule: cheme.line-crossing, target: Line_A+Line_B, reason: unavoidable, status: accepted}

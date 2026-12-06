@@ -1,0 +1,6 @@
+schema: pac/batchml-recipe/0.2
+MasterRecipe:
+  ID: rcp_demo
+  Formula:
+    Parameter:
+      - {ID: temperature, Value: {value: 60, unit: Cel}}

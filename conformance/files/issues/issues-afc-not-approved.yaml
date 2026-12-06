@@ -1,0 +1,3 @@
+schema: pac/issues/0.1
+issues:
+  - {revision: "0", date: 2026-12-01, status: AFC}

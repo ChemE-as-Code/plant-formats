@@ -1,0 +1,2 @@
+equipment:
+  - {id: eq_r101, tag: R-101, class: Vessel}

@@ -1,0 +1,4 @@
+schema: pac/holds/0.1
+holds:
+  - {id: hold_seal, target: equipment.yaml seal, reason: vendor data, since: 2026-10-01, proposed_by: lead}
+  - {id: hold_motor, target: equipment.yaml motor, reason: vendor data, since: 2026-10-01, proposed_by: lead}

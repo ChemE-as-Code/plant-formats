@@ -1,0 +1,17 @@
+schema: pac/deviations/0.4
+deviations:
+  - id: dev_crossing
+    rule: cheme.line-crossing
+    file: pid/P-04.xml
+    target: Line_A+Line_B
+    reason: the off-page connector stays on the sheet edge
+    status: accepted
+    accepted_by: plant owner
+    date: 2026-11-05
+  - rule: pac.unit-legacy
+    key: 0123456789ab
+    reason: the vendor's datasheet is quoted as written
+    reason_kind: not_applicable
+    status: proposed
+deferred:
+  - {rule: cheme.process-sim-deviation, target: "S1?", covers: 2, reason: the simulation owner's streams, until: next simulation run}

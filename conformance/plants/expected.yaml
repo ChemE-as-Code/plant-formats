@@ -8,3 +8,10 @@ broken-refs:
   - {file: equipment.yaml, rule: pac.ref-unresolved, line: 8}
 unknown-component:
   - {file: design-basis.yaml, rule: pac.component-unknown, line: 7}
+lifecycle:
+  - {file: recipe.batchml.yaml, rule: pac.id-unresolved, line: 8}
+  - {file: recipe.batchml.yaml, rule: pac.id-unresolved, line: 16}
+  - {file: review.yaml, rule: pac.id-unresolved, line: 12}
+  - {file: review.yaml, rule: pac.object-unresolved, line: 13}
+  - {file: review-actions.yaml, rule: pac.topic-unresolved, line: 4}
+  - {file: issues.yaml, rule: pac.hold-open, line: 4}

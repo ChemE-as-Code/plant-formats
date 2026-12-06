@@ -1,0 +1,10 @@
+schema: pac/batchml-recipe/0.2
+provenance: specified
+MasterRecipe:
+  ID: rcp_demo
+  RecipeElement:
+    - ID: procedure
+      RecipeElementType: Procedure
+      RecipeElement:
+        - {ID: react, RecipeElementType: UnitProcedure}
+        - {ID: procedure, RecipeElementType: UnitProcedure}

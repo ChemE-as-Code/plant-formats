@@ -1,0 +1,75 @@
+# ASU-1 layout review 14 (independent, after review 13 and D-088), as BCF 3.0 topics in
+# pac/bcf-review/0.2.
+# From the ChemE-as-Code process library (processes/asu-1/reviews/2026-10-24-layout-review14.md),
+# CC BY 4.0: the front matter is the review's header, each row of its findings table a topic
+# (severity as Priority, proposed action as recommendation, the item's tags as the viewpoint's
+# selected objects). The previous-findings table is the earlier reviews' topics, not repeated here.
+schema: pac/bcf-review/0.2
+Stage: basic
+CreationAuthor: Claude (independent review agent; did not author D-088, the layout files, the datasheets or the P&ID changes)
+CreationDate: 2026-10-24
+reviewer_kind: agent
+kind: delta
+follows: 2026-10-24-layout-review13
+aspect: layout
+basis: e1ff49f50439bce98be62ef42aa05b1e1ebdbf51
+scope: [layout/site-plan.yaml, layout/building.yaml, layout/equipment-placement.yaml, layout/structures.yaml,
+        layout/zones.yaml, layout/hvac.yaml, layout/plant-model.yaml, layout/lifting-study.md, piping/routing.yaml,
+        piping/pipe-specs.yaml, piping/special-items.yaml, piping/line-list.yaml, electrical/electrical-list.yaml,
+        electrical/tray-rules.yaml, equipment/datasheets, checks/checks.yaml, control/cause-effect.yaml,
+        pid/P-01.xml, pid/P-02.xml, pid/P-03.xml]
+summary: >-
+  No critical, high or medium finding is open. Review13 #2, #4 and #5 are closed with evidence.
+  Review13#1 is superseded by #2 (the hold is recorded; only the simulation owner's S2 answer
+  remains). Review13#3 stays open with the simulation owner. One new low finding (#1).
+# The library's severities.
+Extensions:
+  Priorities: [critical, high, medium, low]
+Topics:
+  - ServerAssignedId: 2026-10-24-layout-review14#1
+    TopicType: Issue
+    TopicStatus: Open
+    Priority: low
+    Title: LV-1114 2 x normal capacity limit and N7 vortex breaker not on the entries the suppliers read
+    Labels: [wp_i03_supplier_entries]
+    Description: >-
+      D-088 (4) rests the 144 s process safety time on two supplier requirements: LV-1114 fully open
+      passes at most 2 x the normal 34.5 m3/h (69 m3/h), and a vortex breaker in N7 (seal loss at the
+      bore top + 0.05 m). Both are written only in the C-1101 `chimney_tray_sif_basis`, the I-03
+      notes and DESIGN.md. The LIC-1114 instrument-list entry (the only list entry for LV-1114) still
+      says only "acts on LV-1114 (fail closed)", and the C-1101 nozzle N7 entry names no vortex
+      breaker. The valve and packing enquiries are read from those entries, so a valve sized larger
+      (a usual rangeability margin gives more than 2 x normal) halves the time without anyone seeing
+      the SIF basis.
+    recommendation: >-
+      Put the 69 m3/h maximum fully-open capacity (D-088 (4)) on the LIC-1114 / LV-1114 entry, and
+      the vortex breaker on the C-1101 N7 nozzle entry (or its notes).
+    DocumentReferences:
+      - {Url: equipment/datasheets/C-1101.yaml, Description: C-1101 datasheet}
+      - {Url: control/instrument-list.yaml, Description: instrument list}
+    Viewpoints:
+      - Components:
+          Selection: [{AuthoringToolId: LIC-1114}, {AuthoringToolId: LV-1114}, {AuthoringToolId: C-1101}]
+  - ServerAssignedId: 2026-10-24-layout-review14#2
+    TopicType: Issue
+    TopicStatus: Open
+    Priority: low
+    Title: Front-end budget S3 -> S4 short, D-080 (1) unanswered, K-1101 on hold
+    Labels: [wp_front_end_budget]
+    RelatedTopics: [2026-10-24-layout-review13#1]
+    Description: >-
+      Remainder of review13#1. The hold is now recorded (K-1101 `outlet_pressure`, D-088 (1), D-079
+      correction note). The budget itself is still short: computed at e1ff49f, section 10, lines
+      17.1 kPa + bed 8 + F-2101 3 = 28.1 kPa against 28 kPa, margin -0.055 kPa; at the bound 21.1 kPa,
+      margin -4.11 kPa. The D-080 (1) request (S2 ~6.02 bara, ~27 kW, motor 8,121 + 27 kW against
+      9,000 kW) is unanswered.
+    recommendation: >-
+      Simulation owner: answer D-080 (1), either S2 ~6.02 bara in flowsheet.yaml / simulation.yaml
+      and a rerun, or the vessel nozzle losses taken inside the bed / F-2101 allowables; then lift the
+      hold.
+    DocumentReferences:
+      - {Url: DESIGN.md, Description: "D-080 (1), D-088 (1)"}
+      - {Url: equipment/datasheets/K-1101.yaml, Description: K-1101 datasheet}
+    Viewpoints:
+      - Components:
+          Selection: [{AuthoringToolId: K-1101}]

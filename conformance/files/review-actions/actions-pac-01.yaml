@@ -1,0 +1,3 @@
+schema: pac/review-actions/0.1
+work_packages:
+  - {id: wp_a, order: 1, title: First, closes: ["r#1"]}

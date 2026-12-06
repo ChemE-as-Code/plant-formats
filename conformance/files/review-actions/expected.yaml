@@ -1,0 +1,15 @@
+# The findings each file must produce (rule and line), and no others.
+actions-bad-key.yaml:
+  - {rule: pac.value-invalid, line: 1}
+actions-closed-twice.yaml:
+  - {rule: pac.value-invalid, line: 1}
+actions-closed-without-commit.yaml:
+  - {rule: pac.value-invalid, line: 3}
+actions-cycle.yaml:
+  - {rule: pac.value-invalid, line: 1}
+actions-depends-unknown.yaml:
+  - {rule: pac.value-invalid, line: 1}
+actions-no-title.yaml:
+  - {rule: pac.field-missing, line: 3}
+actions-pac-01.yaml: []
+actions-valid.yaml: []

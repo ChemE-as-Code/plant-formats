@@ -1,0 +1,5 @@
+schema: pac/bcf-review/0.2
+Stage: basic
+CreationAuthor: reviewer
+Topics:
+  - {ServerAssignedId: r#1, TopicStatus: Open}

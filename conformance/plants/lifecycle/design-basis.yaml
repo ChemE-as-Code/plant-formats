@@ -1,0 +1,5 @@
+schema: pac/design-basis/0.8
+provenance: specified
+MaterialDefinition:
+  - {ID: rm_a, Description: Raw material A, MaterialClassID: raw_material}
+  - {ID: prd_x, Description: Product X, MaterialClassID: product}
