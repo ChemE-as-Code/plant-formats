@@ -1,0 +1,9 @@
+schema: pac/cause-effect/0.4
+causes:
+  C-1101: {title: Level low-low, initiators: [{tag: LSLL-1101, condition: LSLL}]}
+  C-1102: {title: Temperature high-high, initiators: [{tag: TSHH-1102, condition: TSHH}]}
+effects:
+  E-K1101: {final_elements: [K-1101], action: trip}
+functions:
+  I-1: {title: Level low-low trips K-1101, class: sif, causes: [C-1101], effects: {E-K1101: {}}}
+  I-2: {title: Temperature high-high trips K-1101, class: equipment, causes: [C-1102], effects: {E-K1101: {}}}

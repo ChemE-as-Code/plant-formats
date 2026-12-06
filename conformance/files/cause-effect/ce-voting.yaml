@@ -1,0 +1,25 @@
+schema: pac/cause-effect/0.4
+provenance: assumed
+causes:
+  C-1011: {title: Tank high-high level, initiators: [{tag: LSHH-1011, condition: LSHH, trip_point: {above: {value: 95, unit: "%"}}}]}
+  C-2101:
+    title: Reactor pressure high-high, 2oo3
+    initiators: [{tag: PT-2101A}, {tag: PT-2101B}, {tag: PT-2101C}]
+    voting: 3oo2
+    on_detected_fault: 2oo2
+    delay: {value: 2, unit: s}
+effects:
+  E-XV1011: {final_elements: [XV-1011], action: close}
+  E-P101: {final_elements: [P-101A, P-101B], action: stop}
+functions:
+  I-01:
+    title: Tank high-high closes the inlet and stops the pumps
+    class: sif
+    causes: [C-1011]
+    effects: {E-XV1011: {}, E-P101: {delayed: {value: 5, unit: s}}}
+    reset: {mode: manual, from: field}
+    bypass: {kind: maintenance_bypass, max_duration: {value: 8, unit: h}}
+    response_time: {value: 10, unit: s}
+    proof_test_interval: {value: 1, unit: a}
+    demand_mode: low
+  I-02: {title: Reactor pressure high-high stops the pumps, class: bpcs_protection_layer, causes: [C-2101], effects: {E-P101: }}

@@ -1,0 +1,301 @@
+# ASU-1 hazard study H-03 (cold box), a part of it, in pac/hazop/0.3: the linked scenario model
+# from which the HAZOP worksheet, the LOPA table and the bow-ties are generated. Four of its twelve
+# nodes, seven scenarios, the plant's proposed risk matrix and the screening LOPA of the three SIL 2
+# functions on this sheet.
+# From the ChemE-as-Code process library (processes/asu-1: safety/hazop/H-03/study.yaml,
+# safety/risk-matrix.yaml, DESIGN.md D-111 and D-114), CC BY 4.0.
+#
+# Every entry is a proposal by an agent at basic engineering (ASSUMED in the library): the HAZOP
+# team has not met, the matrix is not accepted and the LOPA is a screening for the team's LOPA /
+# SIL session. Bands and mitigated frequencies are derived, never written.
+schema: pac/hazop/0.3
+provenance: assumed
+status: draft
+title: Cold box
+scope: >-
+  Sheet P-03 as drawn: the cold box with the main heat exchanger E-3101, the HP column C-3101, the
+  LP column C-3102 and the main condenser-reboiler E-3103, the expander-braked booster K-3101 with
+  E-3104 and the chilled-water trim cooler E-3105, and the expansion turbine KT-3101. Not covered:
+  the compander's machine protection internals (supplier) and the GOX and GAN compressors (H-04).
+
+risk_matrix:
+  title: ASU-1 5x5 risk matrix (proposed)
+  source: Proposed for ASU-1 at basic engineering in the usual 5x5 form; the owner's team accepts or replaces it.
+  categories:
+    - {id: people, title: People (workers and public)}
+    - {id: environment, title: Environment}
+    - {id: asset, title: Asset and production loss}
+  severity:  # least severe first
+    - code: 1
+      title: Negligible
+      descriptions: {people: First aid case at most., asset: "Damage below about 10 kEUR, or a loss the LOX/LIN backup covers."}
+    - code: 2
+      title: Minor
+      descriptions: {people: Medical treatment or restricted work case., asset: "Damage about 10 to 100 kEUR, or up to a day down."}
+    - code: 3
+      title: Serious
+      descriptions: {people: Lost-time injury or reversible health effect., asset: "Damage about 100 kEUR to 1 MEUR, or days down."}
+    - code: 4
+      title: Major
+      descriptions: {people: One fatality or a permanent disability., asset: "Damage about 1 to 10 MEUR, or weeks down."}
+    - code: 5
+      title: Catastrophic
+      descriptions: {people: "Several fatalities, or harm to the public off site.", asset: Loss of the cold box or the plant; months down.}
+  likelihood:  # least likely first
+    - {code: A, title: Remote, frequency: {max: {value: 1.0e-4, unit: /a}}}
+    - {code: B, title: Unlikely, frequency: {min: {value: 1.0e-4, unit: /a}, max: {value: 1.0e-3, unit: /a}}}
+    - {code: C, title: Possible, frequency: {min: {value: 1.0e-3, unit: /a}, max: {value: 1.0e-2, unit: /a}}}
+    - {code: D, title: Likely, frequency: {min: {value: 1.0e-2, unit: /a}, max: {value: 0.1, unit: /a}}}
+    - {code: E, title: Frequent, frequency: {min: {value: 0.1, unit: /a}}}
+  bands:  # lowest risk first
+    - {code: low, title: Low, description: Broadly acceptable.}
+    - {code: medium, title: Medium, description: Tolerable if as low as reasonably practicable; the team records why.}
+    - {code: high, title: High, description: Not tolerable as it stands; an action is required., requires_action: true}
+    - {code: very-high, title: Very high, description: Intolerable; an action is required before start-up., requires_action: true}
+  cells:  # severity -> likelihood -> band, shared by all categories
+    1: {A: low, B: low, C: low, D: low, E: medium}
+    2: {A: low, B: low, C: low, D: medium, E: medium}
+    3: {A: low, B: low, C: medium, D: high, E: high}
+    4: {A: low, B: medium, C: high, D: high, E: very-high}
+    5: {A: medium, B: high, C: high, D: very-high, E: very-high}
+
+# The owner's criteria are not given: these are the screening's (D-111 (5)).
+tolerable_frequency:
+  people:
+    3: {value: 1.0e-3, unit: /a}
+    4: {value: 1.0e-4, unit: /a}
+    5: {value: 1.0e-5, unit: /a}
+  asset:
+    3: {value: 0.1, unit: /a}
+    4: {value: 1.0e-2, unit: /a}
+    5: {value: 1.0e-3, unit: /a}
+
+modes:
+  - {id: normal, title: Normal operation}
+  - {id: startup, title: Start-up and cooldown}
+  - {id: shutdown, title: Shutdown and trip}
+  - {id: regen_switch, title: TSA switching}
+  - {id: power_fail, title: Power failure}
+
+nodes:
+  - id: h03_n1
+    title: Booster K-3101 with its anti-surge recycle and discharge to E-3104
+    design_intent: >-
+      Compress 11,500 Nm3/h dry air from AIR-3005 (5.6 bara) to 8.45 bara on the expander's power,
+      keep the booster out of surge by recycling cooled air through UV-3120 (UIC-3120, fail open),
+      and send the air through E-3104 and E-3105 into AIR-3002; PSV-3119 and the check valve on
+      AIR-3002 protect the discharge (D-003).
+    equipment: [K-3101, UIC-3120, UV-3120, PSV-3119]
+    lines: [AIR-3005, AIR-3006, AIR-3002]
+    modes: [normal, startup, shutdown, regen_switch, power_fail]
+  - id: h03_n2
+    title: Booster aftercooler E-3104 and chilled-water trim cooler E-3105
+    design_intent: >-
+      Cool the boosted air from 59.9 C to 30 C in E-3104 on cooling water and to 15 C in E-3105 on
+      chilled water (TICA-3124 set point 15 C, high alarm 18.5 C); I-04 closes TV-3124 on a
+      compander trip (D-067, D-069, D-077).
+    equipment: [E-3104, E-3105, TV-3124, TICA-3124]
+    lines: [CW-3001, CWR-3001, CHW-3001, CHWR-3001]
+    modes: [normal, startup, shutdown, power_fail]
+  - id: h03_n4
+    title: Expansion turbine KT-3101 from AIR-3003 to the LP column (AIR-3004)
+    design_intent: >-
+      Expand 11,500 Nm3/h boosted air from 8.25 bara to 1.35 bara (198 kW refrigeration) and feed it
+      as Lachmann air to C-3102; speed by SIC-3108 on the inlet nozzles, overspeed trip SSHH-3108
+      (2oo3) closing XV-3117, oil-bearing compander with N2 seal gas and the PDSLL-3115 permissive
+      and trip (D-003, D-012, D-061).
+    equipment: [KT-3101, XV-3117, SIC-3108, SSHH-3108, PDSLL-3115, TIC-3109]
+    lines: [AIR-3003, AIR-3004]
+    modes: [normal, startup, shutdown, power_fail]
+  - id: h03_n8
+    title: LP column sump and main condenser-reboiler E-3103 (oxygen side), GOX draw
+    design_intent: >-
+      Boil LOX in the LP sump on the condensing HP N2 in the bath-type E-3103, kept fully submerged
+      (LICA-3102 low alarm; the independent low-low LSLL-3125 stops the air and K-4101, I-14), draw
+      GOX from the vapour space, and keep hydrocarbons and N2O below their limits by the continuous
+      LOX purge and the sump analyser AIA-3103 (D-010).
+    equipment: [C-3102, E-3103, LICA-3102, LSLL-3125, AIA-3103]
+    lines: [GOX-3001]
+    modes: [normal, startup, shutdown, power_fail]
+
+deviations:
+  - {id: h03_n1_hp, node: h03_n1, guide_word: more, parameter: pressure}
+  - {id: h03_n1_rf, node: h03_n1, guide_word: reverse, parameter: flow}
+  - {id: h03_n2_ncw, node: h03_n2, guide_word: "no", parameter: flow, description: No cooling water to E-3104.}
+  - id: h03_n2_mchw
+    node: h03_n2
+    guide_word: more
+    parameter: flow
+    description: More chilled water (TV-3124 fails open).
+    not_credible: >-
+      No hazard: the chilled water is at 10 C, so the air cannot freeze in E-3105; the air leaves
+      slightly colder than 15 C.
+  - {id: h03_n4_hs, node: h03_n4, guide_word: more, parameter: speed}
+  - {id: h03_n4_aw, node: h03_n4, guide_word: as-well-as, parameter: composition, description: Lube oil with the Lachmann air.}
+  - {id: h03_n8_ll, node: h03_n8, guide_word: less, parameter: level}
+
+scenarios:
+  - id: h03_s3
+    deviation: h03_n1_hp
+    cause: XV-3117 closes (trip or spurious) while K-3101 runs down, or the booster discharge is otherwise blocked.
+    consequence: AIR-3002, E-3104 and E-3105 blocked in at the booster shut-off pressure; overpressure, rupture with flying parts.
+    plant: [XV-3117, K-3101, E-3104, E-3105, AIR-3002]
+    modes: [normal, shutdown]
+    safeguards: [h03_sg1, h03_sg2]
+    risk:
+      initial:
+        - {category: people, severity: 3, likelihood: C, basis: "Shut-off head above the 11 barg design is possible, not established (supplier curve)."}
+        - {category: asset, severity: 3, likelihood: C, basis: Cooler or line damage 0.1 to 1 MEUR.}
+      residual:
+        - {category: people, severity: 3, likelihood: A, basis: "PSV-3119 (governing case: XV-3117 closed) and the anti-surge recycle credited."}
+        - {category: asset, severity: 3, likelihood: A, basis: As people.}
+  - id: h03_s4
+    deviation: h03_n1_rf
+    cause: "Compander trip: the air in E-3101 and AIR-3003 (about 8.25 bara) flows back through AIR-3002 to the stopped booster."
+    consequence: Reverse rotation of the compander on its oil bearings; bearing damage.
+    plant: [K-3101, AIR-3002, E-3101]
+    modes: [shutdown, power_fail]
+    safeguards: [h03_sg3]
+    risk:
+      initial: [{category: asset, severity: 2, likelihood: D, basis: "Bearing damage 10 to 100 kEUR; every compander trip."}]
+      residual: [{category: asset, severity: 2, likelihood: C, basis: Check valve on AIR-3002 credited one order.}]
+  - id: h03_s6
+    deviation: h03_n2_ncw
+    cause: Cooling water to E-3104 lost or throttled (CW-3001 at the battery limit, CW supply trip).
+    consequence: >-
+      Air at about 60 C reaches E-3105, which cannot trim it to 15 C: warm air into the E-3101 warm
+      end, thermal stress in the brazed aluminium core, refrigeration deficit.
+    plant: [CW-3001, E-3104, E-3105, E-3101]
+    modes: [normal]
+    safeguards: [h03_sg4]
+    recommendations: [h03_a10]
+    risk:
+      initial: [{category: asset, severity: 3, likelihood: D, basis: Days of reduced liquid make and possible E-3101 stress damage; utility upset.}]
+      residual: [{category: asset, severity: 3, likelihood: C, basis: TICA-3124 high alarm with the operator turning down liquid production credited.}]
+  - id: h03_s16
+    deviation: h03_n4_hs
+    cause: Brake load lost (booster flow collapses, UV-3120 or UIC-3120 fault) or SIC-3108 nozzle control fails open.
+    consequence: "Compander overspeed: wheel burst, fragments through the casing into the cold box piping; cold release and injury."
+    plant: [KT-3101, K-3101, SIC-3108, UV-3120]
+    modes: [normal, startup, regen_switch]
+    safeguards: [h03_sg8]
+    recommendations: [h03_a2]
+    risk:
+      initial:
+        - {category: people, severity: 4, likelihood: D, basis: One fatality from fragments or a cold release; a control loop or brake-load failure.}
+        - {category: asset, severity: 4, likelihood: D, basis: "Compander and cold box piping, weeks down."}
+      residual:
+        - {category: people, severity: 4, likelihood: C, basis: "I-11 credited one order while its SIL 2 is not confirmed; two once the LOPA and the SRS confirm it."}
+        - {category: asset, severity: 4, likelihood: C, basis: As people.}
+    category: people
+    severity: 4
+    initiating_event: {frequency: {value: 0.1, unit: /a, origin: literature, source: "D-111 row 7; CCPS 2001 generic value"}}
+    conditional_modifiers:
+      presence_in_fragment_zone: {value: 0.1, unit: "1", origin: estimate}
+    independent_protection_layers:
+      - {safeguard: h03_sg8, pfd: {value: 0.01, unit: "1", origin: design-rule}, basis: I-11 at the SIL 2 band's limit.}
+    sif: sif_i11
+  - id: h03_s18
+    deviation: h03_n4_aw
+    cause: N2 seal gas to the compander labyrinths lost or low while the lube oil pump runs.
+    consequence: "Oil passes into AIR-3004 and the LP column and collects in the LOX sump with E-3103: combustion or explosion of oil in oxygen."
+    plant: [PDSLL-3115, KT-3101, AIR-3004, C-3102, E-3103]
+    modes: [normal, startup]
+    safeguards: [h03_sg9]
+    recommendations: [h03_a2]
+    risk:
+      initial:
+        - {category: people, severity: 5, likelihood: C, basis: Main condenser explosion; seal gas loss with oil carry-over.}
+        - {category: asset, severity: 5, likelihood: C, basis: Loss of the cold box.}
+      residual:
+        - {category: people, severity: 5, likelihood: B, basis: I-12 credited one order while its SIL 2 is not confirmed.}
+        - {category: asset, severity: 5, likelihood: B, basis: As people.}
+    category: people
+    severity: 5
+    initiating_event:
+      frequency: {value: 1.0e-2, unit: /a, origin: literature, source: "D-111 row 8, D-114 (3): with a redundant seal-gas supply; 0.1 with a single one"}
+    conditional_modifiers:
+      oil_reaches_sump_undetected: {value: 0.1, unit: "1", origin: estimate}
+    independent_protection_layers:
+      - {safeguard: h03_sg9, pfd: {value: 0.01, unit: "1", origin: design-rule}, basis: I-12 at the SIL 2 band's limit.}
+    sif: sif_i12
+  - id: h03_s33
+    deviation: h03_n8_ll
+    cause: "FV-3111 fails open or FIC-3111 fails low: more LOX drawn than the column makes."
+    consequence: "E-3103 partly uncovered: dry boiling, hydrocarbons and N2O deposit and concentrate, ignition: main condenser explosion."
+    plant: [FV-3111, FIC-3111, LICA-3102, E-3103]
+    modes: [normal]
+    safeguards: [h03_sg17, h03_sg20, h03_sg27]
+    recommendations: [h03_a4, h03_a3]
+    risk:
+      initial:
+        - {category: people, severity: 5, likelihood: C, basis: Main condenser explosion; loop failure leading to dry boiling with enough hydrocarbon present.}
+        - {category: asset, severity: 5, likelihood: C, basis: Loss of the cold box.}
+      residual:
+        - {category: people, severity: 5, likelihood: A, basis: "LICA-3102 low alarm (its own transmitter) one order; I-14 (SIL 2 proposed, not confirmed) one order."}
+        - {category: asset, severity: 5, likelihood: A, basis: As people.}
+    category: people
+    severity: 5
+    initiating_event:
+      cause: Over-draw of the sump or a refrigeration deficit (H03-S33, S34, H04-S75, S80).
+      frequency: {value: 0.1, unit: /a, origin: literature, source: "D-111 row 10, D-114 (3)"}
+    conditional_modifiers:  # no alarm credited: the control system may be the initiator (D-114)
+      hydrocarbons_concentrated: {value: 0.1, unit: "1", origin: estimate}
+      ignition: {value: 0.1, unit: "1", origin: estimate}
+    independent_protection_layers:
+      - {safeguard: h03_sg27, pfd: {value: 0.01, unit: "1", origin: design-rule}, basis: I-14 at the SIL 2 band's limit.}
+    sif: sif_i14
+  - id: h03_s34
+    deviation: h03_n8_ll
+    cause: "Refrigeration deficit on this sheet: compander trip or XV-3117 closure, E-3104 / E-3105 cooling lost."
+    consequence: "Liquid inventory falls while GOX is drawn: E-3103 uncovered, dry boiling and hydrocarbon deposition, main condenser explosion."
+    plant: [KT-3101, XV-3117, LICA-3102, E-3103]
+    modes: [normal, shutdown]
+    safeguards: [h03_sg17, h03_sg20, h03_sg27]
+    recommendations: [h03_a4]
+    risk:
+      initial:
+        - {category: people, severity: 5, likelihood: C, basis: "As S33; a compander trip is frequent, uncovering needs a sustained deficit."}
+      residual:
+        - {category: people, severity: 5, likelihood: A, basis: LICA-3102 low alarm and the bath-type design one order; I-14 one order.}
+
+safeguards:
+  - {id: h03_sg1, title: Booster anti-surge control UIC-3120 on UV-3120 (fail open), kind: control, plant: [UIC-3120, UV-3120]}
+  - {id: h03_sg2, title: PSV-3119 on AIR-3002 (booster discharge blocked), kind: relief, plant: [PSV-3119]}
+  - id: h03_sg3
+    title: Swing check valve on AIR-3002 downstream of the recycle tee (D-003)
+    kind: check_valve
+    plant: [AIR-3002]
+    notes: Untagged on P-03; a tag is for detail engineering.
+  - {id: h03_sg4, title: TICA-3124 on TV-3124 with high alarm 18.5 C (E-3105 outlet), kind: alarm, plant: [TICA-3124, TV-3124]}
+  - {id: h03_sg8, title: "I-11: overspeed trip SSHH-3108 (2oo3) closes XV-3117 and trips the compander", kind: sif, sif: sif_i11, plant: [SSHH-3108, XV-3117, K-3101]}
+  - {id: h03_sg9, title: "I-12: seal gas low-low PDSLL-3115 closes XV-3117 and trips the compander", kind: sif, sif: sif_i12, plant: [PDSLL-3115, XV-3117, K-3101]}
+  - {id: h03_sg17, title: LICA-3102 LP sump level low alarm, kind: alarm, plant: [LICA-3102]}
+  - {id: h03_sg20, title: Bath-type condenser E-3103 kept fully submerged (D-010), kind: mechanical, barrier: prevention, plant: [E-3103]}
+  - {id: h03_sg27, title: "I-14: LP sump level low-low LSLL-3125 stops the air and K-4101", kind: sif, sif: sif_i14, plant: [LSLL-3125, K-1101, K-4101]}
+
+sifs:
+  - {id: sif_i11, number: I-11, title: Expander overspeed (2oo3), function: {ref: "cause_effect#functions[I-11]"}, sil: 2, demand_mode: low}
+  - {id: sif_i12, number: I-12, title: Compander seal gas low-low, function: {ref: "cause_effect#functions[I-12]"}, sil: 2, demand_mode: low}
+  - {id: sif_i14, number: I-14, title: LP column sump level low-low, function: {ref: "cause_effect#functions[I-14]"}, sil: 2, demand_mode: low}
+
+recommendations:
+  - id: h03_a2
+    text: >-
+      Enter the compander machine trips (overspeed, seal gas, surge and vibration) in the cause and
+      effect; confirm with the supplier the trip response against the overspeed run-up on loss of
+      brake load, and set the SIL by LOPA.
+    owner: instrument and control engineer
+  - id: h03_a3
+    text: >-
+      LOPA for the main condenser hydrocarbon protection: decide whether AIA-3103 high-high and the
+      LP sump level need SIFs, and write the operator response to each AIA-3103 limit.
+    owner: process safety engineer
+  - id: h03_a4
+    text: >-
+      Set the LICA-3102 low alarm so the operator has time to act before E-3103 is uncovered, add a
+      high alarm, and consider an independent low-low level on the LP sump.
+    owner: process engineer
+  - id: h03_a10
+    text: Add warm-end temperature indication with low alarms on the E-3101 outlets and the warm and cold end temperature differences.
+    owner: process engineer

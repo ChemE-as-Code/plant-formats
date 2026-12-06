@@ -1,0 +1,96 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: relief-cases
+documents: [relief_cases]
+schemas: [pac/relief-cases/0.2]
+
+sections:
+  - {path: description, standard: pac}
+  - {path: devices, standard: API 520-1 / API 521 relieving scenarios; API 526 orifice letters}
+  - {path: thermal_relief, standard: pac}
+  - {path: emergency_vents, standard: pac}
+  - {path: vents, standard: API 2000 / ISO 28300 concepts (low-pressure tanks' breathing)}
+  - {path: header, standard: pac}
+  - {path: stack, standard: pac}
+
+fields:
+  - {path: description, type: text, mode: value}
+  - {path: devices, type: list, mode: value}
+  - {path: 'devices[*]', type: mapping, mode: value}
+  - {path: 'devices[*].id', type: text, mode: value}
+  - {path: 'devices[*].device', type: text, mode: value, note: The relief device's tag.}
+  - {path: 'devices[*].protects', type: list, mode: value, note: Tags of the equipment and lines it protects.}
+  - {path: 'devices[*].protects[*]', type: text, mode: value}
+  - {path: 'devices[*].type', standard: API 520-1 sizing concepts, type: text, mode: value}
+  - {path: 'devices[*].phase', standard: API 520-1 sizing concepts, type: text, mode: value}
+  - {path: 'devices[*].set', standard: API 520-1 sizing concepts, type: quantity, dimension: pressure, mode: value, note: Set pressure; the P&ID valve's where it has one.}
+  - {path: 'devices[*].mawp', standard: API 520-1 sizing concepts, type: quantity, dimension: pressure, mode: value_or_ref, note: The protected item's maximum allowable working pressure.}
+  - {path: 'devices[*].relieving_scenarios', type: list, mode: value}
+  - {path: 'devices[*].relieving_scenarios[*]', type: mapping, mode: value}
+  - {path: 'devices[*].relieving_scenarios[*].id', type: text, mode: value}
+  - {path: 'devices[*].relieving_scenarios[*].kind', standard: API 521 causes of overpressure (concepts), type: text, mode: value}
+  - {path: 'devices[*].relieving_scenarios[*].description', type: text, mode: value}
+  - {path: 'devices[*].relieving_scenarios[*].required_relieving_rate', standard: API 520-1 sizing concepts, type: quantity, dimension: mass_flow, mode: value}
+  - {path: 'devices[*].relieving_scenarios[*].relieving_pressure', standard: API 520-1 sizing concepts, type: quantity, dimension: pressure, mode: value}
+  - {path: 'devices[*].relieving_scenarios[*].relieving_temperature', standard: API 520-1 sizing concepts, type: quantity, dimension: temperature, mode: value}
+  - {path: 'devices[*].relieving_scenarios[*].credible', type: bool, mode: value, note: 'false: considered and not credible; say why in notes.'}
+  - {path: 'devices[*].relieving_scenarios[*].side', type: text, mode: value, note: A tank vent's case (API 2000 / ISO 28300 concepts).}
+  - {path: 'devices[*].relieving_scenarios[*].notes', type: text, mode: value}
+  - path: devices[*].governing_scenario
+    type: id
+    of: ['relief_cases#devices[*].relieving_scenarios[*]']
+    mode: value
+  - {path: 'devices[*].required_relieving_rate', standard: API 520-1 sizing concepts, type: quantity, dimension: mass_flow, mode: value, note: The governing scenario's rate.}
+  - {path: 'devices[*].accumulation', standard: API 520-1 sizing concepts, type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'devices[*].back_pressure', standard: API 520-1 sizing concepts, type: quantity, dimension: pressure, mode: value}
+  - {path: 'devices[*].required_effective_area', standard: API 520-1 sizing concepts, type: quantity, dimension: area, mode: value}
+  - {path: 'devices[*].orifice', standard: API 526 orifice letters, type: text, mode: value}
+  - {path: 'devices[*].profile', type: list, mode: value}
+  - {path: 'devices[*].profile[*]', type: mapping, mode: value}
+  - {path: 'devices[*].profile[*].at', type: text, mode: value}
+  - {path: 'devices[*].profile[*].dp', type: quantity, dimension: pressure_difference, mode: value, note: Pressure drop to this point.}
+  - {path: 'devices[*].discharge', type: text, mode: value, note: 'Where it discharges: atmosphere (and where), a header, a vent line.'}
+  - {path: 'devices[*].status', type: text, mode: value}
+  - {path: 'devices[*].notes', type: text, mode: value}
+  - {path: thermal_relief, type: list, mode: value}
+  - {path: 'thermal_relief[*]', type: mapping, mode: value}
+  - {path: 'thermal_relief[*].id', type: text, mode: value}
+  - {path: 'thermal_relief[*].device', type: text, mode: value, note: 'Its tag, where it has one yet.'}
+  - {path: 'thermal_relief[*].protects', type: list, mode: value}
+  - {path: 'thermal_relief[*].protects[*]', type: text, mode: value}
+  - {path: 'thermal_relief[*].relieving_scenario', standard: API 521 causes of overpressure (concepts), type: text, mode: value}
+  - {path: 'thermal_relief[*].discharge', type: text, mode: value}
+  - {path: 'thermal_relief[*].notes', type: text, mode: value}
+  - {path: emergency_vents, type: list, mode: value}
+  - {path: 'emergency_vents[*]', type: mapping, mode: value}
+  - {path: 'emergency_vents[*].id', type: text, mode: value}
+  - {path: 'emergency_vents[*].device', type: text, mode: value}
+  - {path: 'emergency_vents[*].protects', type: list, mode: value}
+  - {path: 'emergency_vents[*].protects[*]', type: text, mode: value}
+  - {path: 'emergency_vents[*].side', type: text, mode: value}
+  - {path: 'emergency_vents[*].required_relieving_rate', type: quantity, dimension: mass_flow, mode: value}
+  - {path: 'emergency_vents[*].notes', type: text, mode: value}
+  - {path: vents, type: list, mode: value}
+  - {path: 'vents[*]', type: mapping, mode: value}
+  - {path: 'vents[*].id', type: text, mode: value}
+  - {path: 'vents[*].device', type: text, mode: value}
+  - {path: 'vents[*].protects', type: list, mode: value}
+  - {path: 'vents[*].protects[*]', type: text, mode: value}
+  - {path: 'vents[*].relieving_scenarios', type: list, mode: value}
+  - {path: 'vents[*].relieving_scenarios[*]', type: mapping, mode: value}
+  - {path: 'vents[*].relieving_scenarios[*].id', type: text, mode: value}
+  - {path: 'vents[*].relieving_scenarios[*].kind', standard: API 521 causes of overpressure (concepts), type: text, mode: value}
+  - {path: 'vents[*].relieving_scenarios[*].description', type: text, mode: value}
+  - {path: 'vents[*].relieving_scenarios[*].required_relieving_rate', standard: API 520-1 sizing concepts, type: quantity, dimension: mass_flow, mode: value}
+  - {path: 'vents[*].relieving_scenarios[*].relieving_pressure', standard: API 520-1 sizing concepts, type: quantity, dimension: pressure, mode: value}
+  - {path: 'vents[*].relieving_scenarios[*].relieving_temperature', standard: API 520-1 sizing concepts, type: quantity, dimension: temperature, mode: value}
+  - {path: 'vents[*].relieving_scenarios[*].credible', type: bool, mode: value, note: 'false: considered and not credible; say why in notes.'}
+  - {path: 'vents[*].relieving_scenarios[*].side', type: text, mode: value, note: A tank vent's case (API 2000 / ISO 28300 concepts).}
+  - {path: 'vents[*].relieving_scenarios[*].notes', type: text, mode: value}
+  - {path: 'vents[*].notes', type: text, mode: value}
+  - {path: header, type: mapping, mode: value}
+  - {path: header.line, type: text, mode: value}
+  - {path: header.required_relieving_rate, type: quantity, dimension: mass_flow, mode: value}
+  - {path: stack, type: mapping, mode: value}
+  - {path: stack.height, type: quantity, dimension: length, mode: value}
+  - {path: stack.diameter, type: quantity, dimension: length, mode: value}

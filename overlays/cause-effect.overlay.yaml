@@ -1,0 +1,70 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: cause-effect
+documents: [cause_effect]
+schemas: [pac/cause-effect/0.3, pac/cause-effect/0.4]
+
+sections:
+  - {path: description, standard: pac}
+  - {path: causes, standard: IEC 62881 concepts (cause and effect matrix) rows; IEC 61511-1 concepts}
+  - {path: effects, standard: IEC 62881 concepts (cause and effect matrix) columns; IEC 61511-1 concepts final elements}
+  - {path: functions, standard: IEC 61511-1 concepts}
+
+fields:
+  - {path: description, type: text, mode: value}
+  - {path: causes, type: mapping, mode: value}
+  - {path: 'causes[*]', type: mapping, mode: value}
+  - {path: 'causes[*].title', type: text, mode: value}
+  - {path: 'causes[*].initiators', type: list, mode: value}
+  - {path: 'causes[*].initiators[*]', type: mapping, mode: value}
+  - {path: 'causes[*].initiators[*].function', type: text, mode: value, note: The P&ID model's ProcessInstrumentationFunction id (pif_<number>).}
+  - {path: 'causes[*].initiators[*].tag', type: text, mode: value, note: The initiating instrument's tag (added in 0.4).}
+  - {path: 'causes[*].initiators[*].condition', type: text, mode: value, note: 'ISA-5.1 letters or words, e.g. LSLL, HH (added in 0.4).'}
+  - {path: 'causes[*].initiators[*].trip_point', standard: IEC 61511-1 concepts, type: mapping, mode: value}
+  - {path: 'causes[*].initiators[*].trip_point.above', type: quantity, mode: value}
+  - {path: 'causes[*].initiators[*].trip_point.at_or_above', type: quantity, mode: value}
+  - {path: 'causes[*].initiators[*].trip_point.below', type: quantity, mode: value}
+  - {path: 'causes[*].initiators[*].trip_point.at_or_below', type: quantity, mode: value}
+  - {path: 'causes[*].initiators[*].healthy', type: mapping, mode: value, note: 'The healthy state, as a limit or in words.'}
+  - {path: 'causes[*].initiators[*].healthy.above', type: quantity, mode: value}
+  - {path: 'causes[*].initiators[*].healthy.at_or_above', type: quantity, mode: value}
+  - {path: 'causes[*].initiators[*].healthy.below', type: quantity, mode: value}
+  - {path: 'causes[*].initiators[*].healthy.at_or_below', type: quantity, mode: value}
+  - {path: 'causes[*].voting', standard: IEC 61511-1 concepts, type: text, mode: value, note: 'MooN, e.g. 2oo3.'}
+  - {path: 'causes[*].on_detected_fault', standard: IEC 61511-1 concepts, type: text, mode: value, note: 'trip, alarm or MooN (degraded voting).'}
+  - {path: 'causes[*].delay', type: quantity, dimension: time, mode: value}
+  - {path: 'causes[*].logic', type: text, mode: value}
+  - {path: 'causes[*].notes', type: text, mode: value}
+  - {path: effects, type: mapping, mode: value}
+  - {path: 'effects[*]', type: mapping, mode: value}
+  - {path: 'effects[*].final_elements', type: list, mode: value, note: 'Tags of the valves and equipment, or a package signal''s number.'}
+  - {path: 'effects[*].final_elements[*]', type: text, mode: value}
+  - {path: 'effects[*].action', type: text, mode: value, note: 'close, open, hold (a valve); trip, stop, start, hold (equipment); a package''s command.'}
+  - {path: 'effects[*].dcs_operated', type: bool, mode: value}
+  - {path: 'effects[*].notes', type: text, mode: value}
+  - {path: functions, type: mapping, mode: value}
+  - {path: 'functions[*]', type: mapping, mode: value}
+  - {path: 'functions[*].title', type: text, mode: value}
+  - {path: 'functions[*].class', type: text, mode: value, note: What the function is.}
+  - {path: 'functions[*].causes', type: list, mode: value}
+  - path: functions[*].causes[*]
+    type: id
+    of: ['cause_effect#causes[*]']
+    mode: value
+  - {path: 'functions[*].effects', type: mapping, mode: value, note: 'Effect key -> its delay, if any.'}
+  - {path: 'functions[*].effects[*]', type: mapping, mode: value}
+  - {path: 'functions[*].effects[*].delayed', type: quantity, dimension: time, mode: value}
+  - {path: 'functions[*].logic', type: text, mode: value}
+  - {path: 'functions[*].reset', standard: IEC 61511-1 concepts, type: mapping, mode: value}
+  - {path: 'functions[*].reset.mode', type: text, mode: value}
+  - {path: 'functions[*].reset.from', type: text, mode: value}
+  - {path: 'functions[*].bypass', standard: IEC 61511-1 concepts, type: mapping, mode: value}
+  - {path: 'functions[*].bypass.kind', type: text, mode: value}
+  - {path: 'functions[*].bypass.max_duration', type: quantity, dimension: time, mode: value}
+  - {path: 'functions[*].bypass.description', type: text, mode: value}
+  - {path: 'functions[*].response_time', standard: IEC 61511-1 concepts, type: quantity, dimension: time, mode: value}
+  - {path: 'functions[*].proof_test_interval', standard: IEC 61511-1 concepts, type: quantity, dimension: time, mode: value}
+  - {path: 'functions[*].demand_mode', standard: IEC 61511-1 concepts, type: text, mode: value}
+  - {path: 'functions[*].sheet', type: text, mode: value, note: The P&ID sheet that shows it.}
+  - {path: 'functions[*].sil', type: number, mode: derived, note: 'The hazard study''s sifs[*].sil (pac/hazop): never written here.'}
+  - {path: 'functions[*].notes', type: text, mode: value}

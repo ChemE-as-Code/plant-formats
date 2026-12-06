@@ -1,0 +1,8 @@
+schema: pac/plant/0.1
+documents:
+  components: components.yaml
+  tagging: tagging.yaml
+  cause_effect: cause-effect.yaml
+  hazop: hazop.yaml
+  hazardous_areas: hazardous-areas.yaml
+order: [components, tagging, cause_effect, hazop, hazardous_areas]

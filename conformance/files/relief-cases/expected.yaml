@@ -1,0 +1,20 @@
+# The findings each file must produce (rule and line), and no others.
+relief-duplicate-id.yaml:
+  - {rule: pac.value-invalid, line: 1}
+relief-governing-not-credible.yaml:
+  - {rule: pac.value-invalid, line: 5}
+relief-governing-unknown.yaml:
+  - {rule: pac.value-invalid, line: 5}
+relief-orifice.yaml:
+  - {rule: pac.value-invalid, line: 21}
+relief-rate-mismatch.yaml:
+  - {rule: pac.value-invalid, line: 5}
+relief-rate-not-mass-flow.yaml:
+  - {rule: pac.value-invalid, line: 14}
+relief-set-without-reference.yaml:
+  - {rule: pac.value-invalid, line: 10}
+relief-tbd-checked.yaml:
+  - {rule: pac.tbd-not-draft, line: 20}
+relief-valid.yaml: []
+relief-vent-no-side.yaml:
+  - {rule: pac.value-invalid, line: 26}

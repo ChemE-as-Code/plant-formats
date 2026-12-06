@@ -8,3 +8,8 @@ broken-refs:
   - {file: equipment.yaml, rule: pac.ref-unresolved, line: 8}
 unknown-component:
   - {file: design-basis.yaml, rule: pac.component-unknown, line: 7}
+safety-links:
+  - {file: hazop.yaml, rule: pac.tag-invalid, line: 3}
+  - {file: hazop.yaml, rule: pac.sif-mismatch, line: 5}
+  - {file: hazop.yaml, rule: pac.sif-mismatch, line: 9}
+  - {file: hazardous-areas.yaml, rule: pac.component-unknown, line: 4}

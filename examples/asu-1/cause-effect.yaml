@@ -1,0 +1,103 @@
+# ASU-1 cause and effect, six of its interlocks (the SIFs the hazard study credits, and I-04), in
+# pac/cause-effect/0.4: causes (rows) by initiating instrument tag, effects (columns) by final
+# element tag, functions joining them. From the ChemE-as-Code process library
+# (processes/asu-1/control/cause-effect.yaml, DESIGN.md D-076, D-083, D-111, D-114), CC BY 4.0.
+# Set points, delays and test intervals are ASSUMED in the library (screening, for the SRS).
+# A function's SIL is not written here: it is the hazard study's (hazop.yaml sifs).
+schema: pac/cause-effect/0.4
+provenance: assumed
+status: draft
+
+causes:
+  C-1115:
+    title: DCAC chimney tray level low-low (air blow-by to C-1102)
+    initiators: [{tag: LSLL-1115, condition: LSLL, trip_point: {below: {value: 13.35, unit: m, origin: design-rule}}}]
+    notes: Own tapping, independent of LIC-1114 / LV-1114 (D-076); seal loss at 13.20 m (D-088).
+  C-2102:
+    title: TSA outlet CO2 high-high (breakthrough to the cold box)
+    initiators: [{tag: AIA-2102, condition: CO2 HH, trip_point: {above: {value: 2, unit: "[ppm]", origin: estimate}}}]
+    delay: {value: 30, unit: s}
+  C-3101:
+    title: Compander trip (compander machine protection, D-012)
+    initiators: [{tag: K-3101, condition: trip}]
+  C-3108:
+    title: Expander overspeed, probes A, B and C
+    initiators: [{tag: SSHH-3108, condition: SSHH}]
+    voting: 2oo3
+  C-3115:
+    title: Compander seal gas low-low (oil into the Lachmann air)
+    initiators: [{tag: PDSLL-3115, condition: PDSLL}]
+    delay: {value: 5, unit: s}
+  C-3125:
+    title: LP column sump level low-low (E-3103 submergence)
+    initiators: [{tag: LSLL-3125, condition: LSLL}]
+    notes: Own tapping I4, impulse lines and transmitter; trip above the top of E-3103 by the supplier's margin (#103).
+
+effects:
+  E-XV1115: {final_elements: [XV-1115], action: close}
+  E-K1101: {final_elements: [K-1101], action: trip, notes: The MAC unloads and blows off through UV-1102.}
+  E-UV1102: {final_elements: [UV-1102], action: open}
+  E-P1101: {final_elements: [P-1101A, P-1101B], action: trip}
+  E-P1102: {final_elements: [P-1102A, P-1102B], action: trip}
+  E-TV3124: {final_elements: [TV-3124], action: close}
+  E-XV3117: {final_elements: [XV-3117], action: close}
+  E-K3101: {final_elements: [K-3101], action: trip}
+  E-K4101: {final_elements: [K-4101], action: trip}
+  E-XV4117: {final_elements: [XV-4117], action: close}
+  E-XV4118: {final_elements: [XV-4118], action: close}
+  E-XV4116: {final_elements: [XV-4116], action: open}
+
+functions:
+  I-03:
+    title: DCAC chimney tray level low-low closes XV-1115
+    class: sif
+    causes: [C-1115]
+    effects: {E-XV1115: {}}
+    reset: {mode: manual}
+    response_time: {value: 15, unit: s, description: "SIF response at most; XV-1115 closes in 5 to 10 s, process safety time 144 s"}
+    proof_test_interval: {value: 1, unit: a}
+    demand_mode: low
+    sheet: P-01
+  I-04:
+    title: Compander trip shuts the chilled water to E-3105
+    class: equipment
+    causes: [C-3101]
+    effects: {E-TV3124: {}}
+    sheet: P-03
+    notes: Not a SIF; TV-3124 is a control valve, not tight shut (D-077, D-112).
+  I-07:
+    title: TSA outlet CO2 high-high trips the MAC set
+    class: sif
+    causes: [C-2102]
+    effects: {E-K1101: {}, E-UV1102: {}, E-P1101: {}, E-P1102: {}}
+    reset: {mode: manual}
+    bypass: {kind: maintenance_bypass, description: "Calibration of AIA-2102 only, with an hourly laboratory CO2 check and a permit."}
+    demand_mode: low
+    sheet: P-02
+  I-11:
+    title: Expander overspeed (2oo3) closes XV-3117 and trips the compander
+    class: sif
+    causes: [C-3108]
+    effects: {E-XV3117: {}, E-K3101: {}}
+    reset: {mode: manual}
+    proof_test_interval: {value: 1, unit: a}
+    demand_mode: low
+    sheet: P-03
+  I-12:
+    title: Compander seal gas low-low closes XV-3117 and trips the compander
+    class: sif
+    causes: [C-3115]
+    effects: {E-XV3117: {}, E-K3101: {}}
+    reset: {mode: manual}
+    demand_mode: low
+    sheet: P-03
+  I-14:
+    title: LP sump level low-low stops the air (the MAC set) and K-4101
+    class: sif
+    causes: [C-3125]
+    effects: {E-K1101: {}, E-UV1102: {}, E-P1101: {}, E-P1102: {}, E-K4101: {}, E-XV4117: {}, E-XV4118: {}, E-XV4116: {}}
+    reset: {mode: manual}
+    bypass: {kind: startup_override, description: "Cool-down only, until the sump level is above the trip; timed, with a permit; never with K-4101 running."}
+    proof_test_interval: {value: 0.5, unit: a}
+    demand_mode: low
+    sheet: P-03

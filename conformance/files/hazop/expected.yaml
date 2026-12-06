@@ -1,0 +1,26 @@
+# The findings each file must produce (rule and line), and no others.
+hazop-band-written.yaml:
+  - {rule: pac.value-invalid, line: 20}
+hazop-frequency-unit.yaml:
+  - {rule: pac.value-invalid, line: 23}
+hazop-guide-word.yaml:
+  - {rule: pac.value-invalid, line: 12}
+hazop-ipl-beyond-sil.yaml:
+  - {rule: pac.value-invalid, line: 1}
+hazop-lopa-without-event.yaml:
+  - {rule: pac.value-invalid, line: 15}
+hazop-matrix-incomplete.yaml:
+  - {rule: pac.value-invalid, line: 3}
+hazop-modifier-not-probability.yaml:
+  - {rule: pac.value-invalid, line: 15}
+hazop-no-target.yaml:
+  - {rule: pac.value-invalid, line: 1}
+hazop-result-written.yaml:
+  - {rule: pac.value-invalid, line: 15}
+hazop-sif-safeguard-without-sif.yaml:
+  - {rule: pac.value-invalid, line: 32}
+hazop-unknown-node.yaml:
+  - {rule: pac.value-invalid, line: 1}
+hazop-unknown-safeguard.yaml:
+  - {rule: pac.value-invalid, line: 1}
+hazop-valid.yaml: []
