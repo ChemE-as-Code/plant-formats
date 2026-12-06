@@ -7,6 +7,14 @@ documents:
   design_basis: design-basis.yaml
   tagging: tagging.yaml
   simulation_basis: simulation-basis.yaml
-  equipment: equipment.yaml
-# Data flows downstream: the equipment list may refer to the design basis, never the reverse.
-order: [components, design_basis, tagging, simulation_basis, equipment]
+  pipe_classes: pipe-classes.yaml
+  equipment_list: equipment-list.yaml
+  line_list: line-list.yaml
+  instrument_list: instrument-list.yaml
+  ds_k1101: datasheets/eq_k1101.yaml
+  ds_c3101: datasheets/eq_c3101.yaml
+  ds_p4101a: datasheets/eq_p4101a.yaml
+  ds_t4101: datasheets/eq_t4101.yaml
+# Data flows downstream: a datasheet may refer to the equipment list and the design basis, never the reverse.
+order: [components, design_basis, tagging, simulation_basis, pipe_classes, equipment_list, line_list, instrument_list,
+        ds_k1101, ds_c3101, ds_p4101a, ds_t4101]

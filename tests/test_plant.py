@@ -24,8 +24,8 @@ def test_asu_example_is_clean() -> None:
 
 def test_asu_tags_follow_its_tagging_and_classes() -> None:
     tagging = Tagging.model_validate(yaml.safe_load((ASU / "tagging.yaml").read_text(encoding="utf-8")))
-    for item in yaml.safe_load((ASU / "equipment.yaml").read_text(encoding="utf-8"))["equipment"]:
-        assert item["class"] in dexpi_classes(item["tag"], tagging), item["tag"]
+    for item in yaml.safe_load((ASU / "equipment-list.yaml").read_text(encoding="utf-8"))["equipment"]:
+        assert item["type"] in dexpi_classes(item["TagName"], tagging), item["TagName"]
     assert match_tag("LSHH-1106", tagging, "instrument")["loop"] == "1106"
     assert match_tag("CHWR-3001", tagging, "line")["fluid"] in (tagging.fluid_codes or {})
 

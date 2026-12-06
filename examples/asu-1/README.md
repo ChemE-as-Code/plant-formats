@@ -11,7 +11,9 @@ double-column process without an argon column, with liquid backup storage.
 | `design-basis.yaml` | Quantities with UCUM units (`bar{g}`, `m3{normal}/h`, `t/d`), provenance inherited from the file, a mole composition. No shared design-basis format exists yet, so the file has no header; its quantities are still checked |
 | `components.yaml` | `pac/components/0.1`: the five components (DEXPI material components with CAS, ChEBI, formula, molar mass) that every composition is keyed by |
 | `simulation-basis.yaml` | `pac/simulation-basis/0.2`, profile `pac-process`: the DWSIM simulation's method (Peng-Robinson, the fitted Ar/O2 kij), its case, tear streams, convergence and the specifications of 19 process steps, keyed by the process model's ids, every value with a UCUM unit |
-| `equipment.yaml` | Five items with tags, DEXPI classes, quantities, and `{ref}` values that point upstream into the design basis |
+| `pipe-classes.yaml` | `pac/pipe-classes/0.3`: 7 pipe classes and 3 insulation types, every value a quantity |
+| `equipment-list.yaml`, `line-list.yaml`, `instrument-list.yaml` | `pac/equipment-list`, `pac/line-list`, `pac/instrument-list` 0.1: 13 items, 15 lines, 12 instruments under DEXPI 2.0.1 attribute names; checked against `tagging.yaml`. They become derived from the P&ID once it is DEXPI YAML |
+| `datasheets/` | `pac/datasheet/0.3`: K-1101, C-3101, P-4101A and T-4101 under CFIHOS 2.0 property names; design conditions refer to the equipment list, ambient values to the design basis |
 
 ```sh
 plant-formats validate examples/asu-1      # 0 errors, 0 warnings

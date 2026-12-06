@@ -3,7 +3,6 @@ plant, Gate D, references into a P&ID, the JSON Schemas and PaC's datasheet over
 
 from __future__ import annotations
 
-import shutil
 from pathlib import Path
 
 import jsonschema
@@ -40,14 +39,10 @@ def _plant(tmp_path: Path, documents: dict[str, str], files: dict[str, str]) -> 
     return tmp_path
 
 
-def test_asu_with_lists_and_datasheets_is_clean(tmp_path: Path) -> None:
-    plant = tmp_path / "asu-1"
-    shutil.copytree(ASU, plant)
-    manifest = yaml.safe_load((plant / "plant.yaml").read_text(encoding="utf-8"))
-    manifest["documents"].update(ASU_DOCUMENTS)
-    manifest["order"] += list(ASU_DOCUMENTS)
-    (plant / "plant.yaml").write_text(yaml.safe_dump(manifest, sort_keys=False), encoding="utf-8")
-    assert [str(f) for f in validate_file(plant)] == []
+def test_asu_declares_lists_and_datasheets_and_is_clean() -> None:
+    manifest = yaml.safe_load((ASU / "plant.yaml").read_text(encoding="utf-8"))
+    assert ASU_DOCUMENTS.items() <= manifest["documents"].items()
+    assert [str(f) for f in validate_file(ASU)] == []
 
 
 def test_asu_lists_follow_the_plants_tagging() -> None:
