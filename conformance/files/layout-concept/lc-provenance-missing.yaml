@@ -1,0 +1,6 @@
+# Lengths are quantities: without a provenance here or in the document, each is an error.
+schema: pac/layout-concept/0.3
+site:
+  plot:
+    width: {value: 60, unit: m}
+    depth: {value: 40, unit: m}

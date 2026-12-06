@@ -1,0 +1,8 @@
+# Layout checks across documents: tags, clashes, clearances, keep-clear zones, separations, ids.
+schema: pac/plant/0.1
+documents:
+  tagging: tagging.yaml
+  layout_requirements: layout-requirements.yaml
+  layout_concept: layout-concept.yaml
+  routing: routing.yaml
+order: [tagging, layout_requirements, layout_concept, routing]

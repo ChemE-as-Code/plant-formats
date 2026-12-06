@@ -1,0 +1,10 @@
+# The findings each file must produce (rule and line), and no others.
+rt-valid.yaml: []
+rt-pac-01-keys.yaml:
+  - {rule: pac.field-unknown, line: 4}
+rt-plane-upside-down.yaml:
+  - {rule: pac.value-invalid, line: 1}
+rt-keep-out-written.yaml:
+  - {rule: pac.value-invalid, line: 2}
+rt-route-one-point.yaml:
+  - {rule: pac.value-invalid, line: 4}

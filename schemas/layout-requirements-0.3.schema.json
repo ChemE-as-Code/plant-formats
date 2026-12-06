@@ -1,0 +1,672 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/layout-requirements-0.3.schema.json",
+  "title": "LayoutRequirements",
+  "$defs": {
+    "LayoutRequirement": {
+      "additionalProperties": false,
+      "description": "One requirement around a relation between items, areas or a line, e.g. a separation\n(``relation: apart, pairs: [[cb_1, b1]], min_distance: 53 m``).",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "relation": {
+          "description": "apart, near, same_block, above, below, gravity, on_rack, closeness, ...",
+          "title": "Relation",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the requirement serves: safety, process, maintenance, operation, ...",
+          "title": "Kind",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "items": {
+          "description": "Layout ids (items, buildings, structures, zones, roads, racks).",
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Items",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "pairs": {
+          "items": {
+            "items": {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "title": "Pairs",
+          "type": "array"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1 LineNumber"
+          }
+        },
+        "from": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "nozzles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Nozzles",
+          "type": "array"
+        },
+        "areas": {
+          "description": "Layout blocks.",
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Areas",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "min_drop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_distance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "min_distance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_length": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "min_share": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "not_across": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Not Across",
+          "type": "array"
+        },
+        "closeness": {
+          "anyOf": [
+            {
+              "enum": [
+                "A",
+                "E",
+                "I",
+                "O",
+                "U",
+                "X"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Closeness",
+          "x-pac": {
+            "mode": "value",
+            "standard": "Muther, Systematic Layout Planning (closeness codes)"
+          }
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "id",
+        "relation"
+      ],
+      "title": "LayoutRequirement",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A value with its unit and where it came from.\n\n``provenance`` and ``status`` may be left out when an enclosing object or the document\nstates them; the validator then applies the nearest one, and reports a quantity that has\nnone. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Limits that belong to the value (operating window, design envelope), in its unit.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
+      "properties": {
+        "distribution": {
+          "enum": [
+            "normal",
+            "lognormal",
+            "uniform",
+            "triangular"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "relative": {
+          "default": true,
+          "title": "Relative",
+          "type": "boolean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "gsd2": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gsd2"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the uncertainty comes from (evidence, pedigree, source).",
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What the layout must satisfy (``layout/layout-requirements.yaml``).",
+  "properties": {
+    "schema": {
+      "const": "pac/layout-requirements/0.3",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/$defs/LayoutRequirement"
+      },
+      "title": "Requirements",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "PaC (requirement entries around a relation; closeness codes after Muther's Systematic Layout Planning)"
+      }
+    },
+    "none": {
+      "description": "What was considered and needs no requirement, with the reason.",
+      "items": {
+        "type": "string"
+      },
+      "title": "None",
+      "type": "array",
+      "x-pac": {
+        "mode": "value"
+      }
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}

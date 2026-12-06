@@ -1,0 +1,4 @@
+schema: pac/routing/0.2
+provenance: assumed
+lines:
+  - {line: CD-1001, route: {value: [[60.2, 42.0, 0.6]], unit: m}}

@@ -1,0 +1,4 @@
+# keep_out is derived from the 3D model; a source file never writes it.
+schema: pac/routing/0.2
+provenance: assumed
+keep_out: []

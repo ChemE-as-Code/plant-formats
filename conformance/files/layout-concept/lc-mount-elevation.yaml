@@ -1,0 +1,13 @@
+# An item mounted on a level stands at the level's elevation.
+schema: pac/layout-concept/0.3
+provenance: assumed
+site:
+  plot: {width: {value: 60, unit: m}, depth: {value: 40, unit: m}}
+structures:
+  - id: s1
+    origin: {value: [10, 10], unit: m}
+    spans_x: {value: [6], unit: m}
+    spans_y: {value: [6], unit: m}
+    levels: [{id: l1, elevation: {value: 5, unit: m}, kind: deck}]
+items:
+  - {id: eq_v101, tag: V-101, position: {value: [13, 13, 4], unit: m}, mount: {structure: s1, level: l1}, size: {value: [2, 2, 3], unit: m}}

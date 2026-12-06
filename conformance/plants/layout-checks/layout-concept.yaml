@@ -1,0 +1,25 @@
+schema: pac/layout-concept/0.3
+provenance: assumed
+site:
+  plot: {width: {value: 60, unit: m}, depth: {value: 40, unit: m}}
+racks:
+  - {id: pr1, axis: {value: [[0, 30], [60, 30]], unit: m}, width: {value: 4, unit: m}, tiers: {value: [5, 7], unit: m}}
+items:
+  # the tank and the drum overlap by 0.5 m in plan
+  - {id: eq_t101, tag: T-101, class: Tank, position: {value: [10, 10, 0], unit: m}, shape: vertical_cylinder,
+     diameter: {value: 6, unit: m}, height: {value: 8, unit: m}}
+  - {id: eq_v101, tag: V-101, class: PressureVessel, position: {value: [13.5, 10, 0], unit: m}, size: {value: [2, 2, 3], unit: m}}
+  # the pump's maintenance space reaches the drum
+  - id: eq_p101
+    tag: P-101
+    class: CentrifugalPump
+    position: {value: [15, 13, 0], unit: m}
+    size: {value: [1.6, 0.9, 1.4], unit: m}
+    clearances:
+      - {kind: maintenance, side: right, distance: {value: 2, unit: m}}
+  # not a tag of the plant's convention
+  - {id: eq_x1, tag: X1, position: {value: [40, 10, 0], unit: m}, size: {value: [1, 1, 1], unit: m}}
+  # stands in the laydown zone, which does not serve it
+  - {id: eq_p102, tag: P-102, class: CentrifugalPump, position: {value: [45, 20, 0], unit: m}, size: {value: [1.6, 0.9, 1.4], unit: m}}
+zones:
+  - {id: z_laydown, kind: laydown, shape: box, box: {value: [42, 18, 0, 50, 24, 1], unit: m}}

@@ -37,7 +37,8 @@ Validating the manifest (or its directory) validates the whole plant:
 - a reference points to its own document or one earlier in `order` (`pac.ref-downstream`).
   Documents not named in `order` are not constrained.
 
-Documents that are not YAML (DEXPI XML, IFC) can be declared; they are checked for existence only.
+Documents that are not YAML can be declared. An IFCX file (`.ifcx`) is checked as IFCX (structure,
+IFC 4.3 classes, the `pac::` namespace, clashes: spec/ifcx.md); others (DEXPI XML, IFC) for existence only.
 
 ## Rule ids
 

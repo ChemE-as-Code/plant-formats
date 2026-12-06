@@ -1,0 +1,165 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: routing
+documents: [routing]
+schemas: [pac/routing/0.2]
+
+sections:
+  - {path: grid, standard: pac}
+  - {path: bend_penalty, standard: pac}
+  - {path: walkway_penalty, standard: pac}
+  - {path: drop_radius, standard: pac}
+  - {path: floor_clearance, standard: pac}
+  - {path: vent_length, standard: pac}
+  - {path: stub_min, standard: pac}
+  - {path: stub_max, standard: pac}
+  - {path: stub_step, standard: pac}
+  - {path: inflate, standard: pac}
+  - {path: iterations, standard: pac}
+  - {path: search_time, standard: pac}
+  - {path: face_lines, standard: pac}
+  - {path: areas, standard: pac}
+  - {path: planes, standard: pac}
+  - {path: walkways, standard: pac}
+  - {path: tie_ins, standard: PaC (keyed by the P&ID's off-page connector id)}
+  - {path: terminals_from, standard: pac}
+  - {path: supports, standard: pac}
+  - {path: corridors, standard: PaC (a rack's tiers by the layout's rack id)}
+  - {path: corridor_links, standard: pac}
+  - {path: corridor_settings, standard: pac}
+  - {path: design_rules, standard: pac}
+  - {path: scopes, standard: pac}
+  - {path: local_racks, standard: pac}
+  - {path: vents, standard: pac}
+  - {path: lines, standard: pac}
+  - {path: keep_out, standard: pac}
+
+fields:
+  - {path: grid, type: quantity, dimension: length, mode: value, note: 'PaC 0.1: grid_mm.'}
+  - {path: bend_penalty, type: quantity, dimension: length, mode: value, note: 'PaC 0.1: bend_penalty_mm.'}
+  - {path: walkway_penalty, type: number, mode: value}
+  - {path: drop_radius, type: quantity, dimension: length, mode: value, note: 'PaC 0.1: drop_radius_mm.'}
+  - {path: floor_clearance, type: quantity, dimension: length, mode: value, note: 'PaC 0.1: floor_clearance_mm.'}
+  - {path: vent_length, type: quantity, dimension: length, mode: value, note: 'PaC 0.1: vent_length_mm.'}
+  - {path: stub_min, type: quantity, dimension: length, mode: value}
+  - {path: stub_max, type: quantity, dimension: length, mode: value}
+  - {path: stub_step, type: quantity, dimension: length, mode: value}
+  - {path: inflate, type: quantity, dimension: length, mode: value, note: 'PaC 0.1: inflate_mm.'}
+  - {path: iterations, type: number, mode: value}
+  - {path: search_time, type: quantity, dimension: time, mode: value, note: 'PaC 0.1: search_seconds.'}
+  - {path: face_lines, type: bool, mode: value}
+  - {path: areas, type: list, mode: value}
+  - {path: 'areas[*]', type: mapping, mode: value}
+  - {path: 'areas[*].provenance', type: text, mode: value}
+  - {path: 'areas[*].status', type: text, mode: value}
+  - {path: 'areas[*].note', type: text, mode: value}
+  - {path: 'areas[*].id', type: text, mode: value}
+  - {path: 'areas[*].name', type: text, mode: value}
+  - {path: 'areas[*].box', type: quantity, dimension: length, mode: value}
+  - {path: planes, type: list, mode: value}
+  - {path: 'planes[*]', type: mapping, mode: value}
+  - {path: 'planes[*].provenance', type: text, mode: value}
+  - {path: 'planes[*].status', type: text, mode: value}
+  - {path: 'planes[*].note', type: text, mode: value}
+  - {path: 'planes[*].id', type: text, mode: value}
+  - {path: 'planes[*].z_min', type: quantity, dimension: length, mode: value}
+  - {path: 'planes[*].z_max', type: quantity, dimension: length, mode: value}
+  - {path: walkways, type: list, mode: value}
+  - {path: 'walkways[*]', type: mapping, mode: value}
+  - {path: 'walkways[*].provenance', type: text, mode: value}
+  - {path: 'walkways[*].status', type: text, mode: value}
+  - {path: 'walkways[*].note', type: text, mode: value}
+  - {path: 'walkways[*].id', type: text, mode: value}
+  - {path: 'walkways[*].polygon', type: quantity, dimension: length, mode: value}
+  - {path: 'walkways[*].z', type: quantity, dimension: length, mode: value}
+  - {path: tie_ins, type: list, mode: value}
+  - {path: 'tie_ins[*]', type: mapping, mode: value}
+  - {path: 'tie_ins[*].provenance', type: text, mode: value}
+  - {path: 'tie_ins[*].status', type: text, mode: value}
+  - {path: 'tie_ins[*].note', type: text, mode: value}
+  - {path: 'tie_ins[*].id', type: text, mode: value}
+  - {path: 'tie_ins[*].lines', type: list, mode: value}
+  - {path: 'tie_ins[*].lines[*]', type: text, mode: value}
+  - {path: 'tie_ins[*].position', type: quantity, dimension: length, mode: value}
+  - {path: 'tie_ins[*].direction', type: list, mode: value, note: 'A unit vector [x, y, z].'}
+  - {path: 'tie_ins[*].direction[*]', type: number, mode: value}
+  - path: tie_ins[*].rack
+    type: id
+    of: ['layout_concept#racks[*]']
+    mode: value
+  - {path: 'tie_ins[*].rack_end', type: text, mode: value}
+  - {path: terminals_from, type: text, mode: value, note: A package's repository whose contract's terminals are the tie-ins.}
+  - {path: supports, type: mapping, mode: value}
+  - {path: supports.near_elbow, type: quantity, dimension: length, mode: value}
+  - {path: supports.near_item_mass, type: quantity, dimension: mass, mode: value, note: 'PaC 0.1: near_item_kg.'}
+  - {path: supports.near_item, type: quantity, dimension: length, mode: value, note: 'PaC 0.1: near_item_mm.'}
+  - {path: supports.near_nozzle, type: quantity, dimension: length, mode: value}
+  - {path: supports.riser_guide, type: quantity, dimension: length, mode: value}
+  - {path: supports.reach, type: mapping, mode: value}
+  - {path: 'supports.reach[*]', type: quantity, dimension: length, mode: value}
+  - {path: supports.steel, mode: value, note: 'Steel rules, accepted as written.'}
+  - {path: supports.stress, mode: value, note: 'Stress rules, accepted as written.'}
+  - {path: corridors, type: list, mode: value}
+  - {path: 'corridors[*]', type: mapping, mode: value}
+  - {path: 'corridors[*].provenance', type: text, mode: value}
+  - {path: 'corridors[*].status', type: text, mode: value}
+  - {path: 'corridors[*].note', type: text, mode: value}
+  - {path: 'corridors[*].id', type: text, mode: value}
+  - path: corridors[*].rack
+    type: id
+    of: ['layout_concept#racks[*]']
+    mode: value
+  - {path: 'corridors[*].levels', type: quantity, dimension: length, mode: value}
+  - {path: 'corridors[*].services', type: list, mode: value, note: Fluids or line-number prefixes.}
+  - {path: 'corridors[*].services[*]', type: text, mode: value}
+  - {path: corridor_links, type: list, mode: value}
+  - {path: 'corridor_links[*]', mode: value}
+  - {path: corridor_settings, mode: value, note: Accepted as written.}
+  - {path: design_rules, type: list, mode: value}
+  - {path: 'design_rules[*]', mode: value}
+  - {path: scopes, type: list, mode: value}
+  - {path: 'scopes[*]', type: mapping, mode: value}
+  - {path: 'scopes[*].lines', type: list, mode: value, note: Line-number prefixes.}
+  - {path: 'scopes[*].lines[*]', type: text, mode: value}
+  - {path: 'scopes[*].reviews', type: list, mode: value}
+  - {path: 'scopes[*].reviews[*]', type: text, mode: value}
+  - {path: local_racks, type: list, mode: value}
+  - {path: 'local_racks[*]', type: mapping, mode: value}
+  - {path: 'local_racks[*].provenance', type: text, mode: value}
+  - {path: 'local_racks[*].status', type: text, mode: value}
+  - {path: 'local_racks[*].note', type: text, mode: value}
+  - {path: 'local_racks[*].id', type: text, mode: value}
+  - {path: 'local_racks[*].kind', type: text, mode: value}
+  - {path: 'local_racks[*].dir', type: text, mode: value}
+  - {path: 'local_racks[*].across', type: quantity, dimension: length, mode: value}
+  - {path: 'local_racks[*].from', type: quantity, dimension: length, mode: value}
+  - {path: 'local_racks[*].to', type: quantity, dimension: length, mode: value}
+  - {path: 'local_racks[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'local_racks[*].tiers', type: quantity, dimension: length, mode: value}
+  - {path: vents, type: list, mode: value}
+  - {path: 'vents[*]', type: mapping, mode: value}
+  - {path: 'vents[*].provenance', type: text, mode: value}
+  - {path: 'vents[*].status', type: text, mode: value}
+  - {path: 'vents[*].note', type: text, mode: value}
+  - {path: 'vents[*].lines', type: list, mode: value}
+  - {path: 'vents[*].lines[*]', type: text, mode: value}
+  - {path: 'vents[*].rise', type: quantity, dimension: length, mode: value}
+  - {path: 'vents[*].max_rise', type: quantity, dimension: length, mode: value}
+  - {path: 'vents[*].radius', type: quantity, dimension: length, mode: value, note: The outlet's zone radius the rise must clear.}
+  - {path: lines, type: list, mode: value}
+  - {path: 'lines[*]', type: mapping, mode: value}
+  - {path: 'lines[*].provenance', type: text, mode: value}
+  - {path: 'lines[*].status', type: text, mode: value}
+  - {path: 'lines[*].note', type: text, mode: value}
+  - {path: 'lines[*].line', standard: DEXPI 2.0.1 LineNumber, type: text, mode: value}
+  - {path: 'lines[*].segment', type: text, mode: value, note: The PipingNetworkSegment id.}
+  - {path: 'lines[*].route', type: quantity, dimension: length, mode: value}
+  - path: lines[*].rack
+    type: id
+    of: ['layout_concept#racks[*]']
+    mode: value
+  - {path: 'lines[*].tier', type: quantity, dimension: length, mode: value}
+  - {path: 'lines[*].via', type: list, mode: value}
+  - {path: 'lines[*].via[*]', type: text, mode: value}
+  - {path: 'lines[*].skip', type: text, mode: value, note: Why the line has no route of its own.}
+  - {path: keep_out, mode: derived, note: 'The 3D model''s routing obstacles, generated.'}

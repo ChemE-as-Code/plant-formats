@@ -1,0 +1,22 @@
+# The findings each IFCX file must produce (rule and line), clashes included, and no others.
+valid.ifcx: []
+class-unknown.ifcx:
+  - {rule: pac.ifc-class-unknown, line: 6}
+class-uri-wrong.ifcx:
+  - {rule: pac.ifc-class-unknown, line: 7}
+pac-undeclared.ifcx:
+  - {rule: pac.ifcx-pac-undeclared, line: 6}
+pac-invalid.ifcx:
+  - {rule: pac.ifcx-pac-invalid, line: 7}
+child-missing.ifcx:
+  - {rule: pac.ifcx-path-unresolved, line: 5}
+cycle.ifcx:
+  - {rule: pac.ifcx-cycle, line: 6}
+node-key-unknown.ifcx:
+  - {rule: pac.ifcx-structure, line: 6}
+geometry-invalid.ifcx:
+  - {rule: pac.ifcx-geometry-invalid, line: 6}
+clash.ifcx:
+  - {rule: pac.layout-clash, line: 7}
+attribute-undeclared.ifcx:
+  - {rule: pac.ifcx-attribute-undeclared, line: 6}

@@ -1,0 +1,4 @@
+schema: pac/layout-requirements/0.3
+provenance: assumed
+requirements:
+  - {id: sep_tank_building, relation: apart, pairs: [[eq_t101, b1]]}

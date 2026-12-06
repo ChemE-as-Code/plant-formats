@@ -1,0 +1,12 @@
+# The findings each file must produce (rule and line), and no others.
+lr-valid.yaml: []
+lr-apart-without-distance.yaml:
+  - {rule: pac.value-invalid, line: 4}
+lr-min-above-max.yaml:
+  - {rule: pac.value-invalid, line: 4}
+lr-pair-of-three.yaml:
+  - {rule: pac.value-invalid, line: 6}
+lr-duplicate-id.yaml:
+  - {rule: pac.value-invalid, line: 1}
+lr-bad-closeness.yaml:
+  - {rule: pac.value-invalid, line: 5}

@@ -66,7 +66,9 @@ def write(directory: Path) -> list[Path]:
         path = directory / file
         path.write_text(render(schema), encoding="utf-8")
         written.append(path)
-    return written
+    from .ifcx import write_namespace
+
+    return written + write_namespace(directory)
 
 
 def stale(directory: Path) -> list[str]:
@@ -76,4 +78,6 @@ def stale(directory: Path) -> list[str]:
         path = directory / file
         if not path.exists() or path.read_text(encoding="utf-8") != render(schema):
             out.append(file)
-    return out
+    from .ifcx import stale_namespace
+
+    return out + stale_namespace(directory)

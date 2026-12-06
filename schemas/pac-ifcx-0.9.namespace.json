@@ -1,0 +1,416 @@
+{
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json",
+  "title": "pac:: IFCX namespace 0.9",
+  "namespace": "pac",
+  "version": "0.9",
+  "attributes": [
+    {
+      "name": "pac::placement",
+      "type": "object",
+      "meaning": "Where an element stands: the building or structure and its level, the block (PaC 0.8).",
+      "fields": [
+        {
+          "path": "building",
+          "type": "text"
+        },
+        {
+          "path": "structure",
+          "type": "text"
+        },
+        {
+          "path": "level",
+          "type": "text"
+        },
+        {
+          "path": "room",
+          "type": "text",
+          "note": "PaC 0.8: the room or plot the item stands in."
+        },
+        {
+          "path": "block",
+          "type": "text"
+        },
+        {
+          "path": "note",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "pac::equipment",
+      "type": "object",
+      "meaning": "The equipment item an element is: id, tag and DEXPI class (IFC has no slot for a DEXPI class).",
+      "fields": [
+        {
+          "path": "id",
+          "type": "text",
+          "note": "The item's id in the equipment list."
+        },
+        {
+          "path": "tag",
+          "type": "text"
+        },
+        {
+          "path": "class",
+          "type": "text"
+        },
+        {
+          "path": "service",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "pac::shape",
+      "type": "object",
+      "meaning": "The parametric shape the geometry was made from (PaC 0.8).",
+      "fields": [
+        {
+          "path": "kind",
+          "type": "text"
+        },
+        {
+          "path": "size",
+          "type": "quantity",
+          "dimension": "length",
+          "note": "A box's [length, width, height].",
+          "value": "list"
+        },
+        {
+          "path": "diameter",
+          "type": "quantity",
+          "dimension": "length"
+        },
+        {
+          "path": "height",
+          "type": "quantity",
+          "dimension": "length"
+        },
+        {
+          "path": "length",
+          "type": "quantity",
+          "dimension": "length"
+        },
+        {
+          "path": "shell",
+          "type": "mapping",
+          "note": "PaC 0.8's shell details, as written."
+        },
+        {
+          "path": "shell[*]"
+        },
+        {
+          "path": "support",
+          "type": "mapping",
+          "note": "PaC 0.8's support details, as written."
+        },
+        {
+          "path": "support[*]"
+        }
+      ]
+    },
+    {
+      "name": "pac::clearance",
+      "type": "array",
+      "meaning": "Spaces kept free next to an element, as boxes in its own frame: access, maintenance, lift, bundle pull.",
+      "fields": [
+        {
+          "path": "[*].kind",
+          "type": "text"
+        },
+        {
+          "path": "[*].side",
+          "type": "text"
+        },
+        {
+          "path": "[*].min",
+          "type": "quantity",
+          "dimension": "length",
+          "note": "A box corner [x, y, z] in the element's own frame.",
+          "value": "list"
+        },
+        {
+          "path": "[*].max",
+          "type": "quantity",
+          "dimension": "length",
+          "note": "The opposite corner.",
+          "value": "list"
+        }
+      ]
+    },
+    {
+      "name": "pac::level",
+      "type": "object",
+      "meaning": "A level's elevation (PaC 0.8: a level that is no IfcBuildingStorey, e.g. a structure's deck).",
+      "fields": [
+        {
+          "path": "elevation",
+          "type": "quantity",
+          "dimension": "length"
+        },
+        {
+          "path": "kind",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "pac::building",
+      "type": "object",
+      "meaning": "What IfcBuilding has no attribute for: its use, wall material, crane, column grid (PaC 0.8).",
+      "fields": [
+        {
+          "path": "use",
+          "type": "text"
+        },
+        {
+          "path": "wall_material",
+          "type": "text"
+        },
+        {
+          "path": "crane",
+          "type": "mapping"
+        },
+        {
+          "path": "crane.capacity",
+          "type": "quantity",
+          "dimension": "mass"
+        },
+        {
+          "path": "crane.note",
+          "type": "text"
+        },
+        {
+          "path": "grid_x",
+          "type": "quantity",
+          "dimension": "length",
+          "value": "list"
+        },
+        {
+          "path": "grid_y",
+          "type": "quantity",
+          "dimension": "length",
+          "value": "list"
+        }
+      ]
+    },
+    {
+      "name": "pac::frame",
+      "type": "object",
+      "meaning": "A steel frame's column lines, levels and bracing (PaC 0.8).",
+      "fields": [
+        {
+          "path": "x",
+          "type": "quantity",
+          "dimension": "length",
+          "note": "Column lines along x, plant frame.",
+          "value": "list"
+        },
+        {
+          "path": "y",
+          "type": "quantity",
+          "dimension": "length",
+          "note": "Column lines along y, plant frame.",
+          "value": "list"
+        },
+        {
+          "path": "levels",
+          "type": "quantity",
+          "dimension": "length",
+          "value": "list"
+        },
+        {
+          "path": "bracing",
+          "type": "text"
+        },
+        {
+          "path": "serves",
+          "type": "list"
+        },
+        {
+          "path": "serves[*]",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "pac::rack",
+      "type": "object",
+      "meaning": "A pipe rack's axis, width, tiers and bent spacing (PaC 0.8).",
+      "fields": [
+        {
+          "path": "axis",
+          "type": "quantity",
+          "dimension": "length",
+          "value": "list"
+        },
+        {
+          "path": "width",
+          "type": "quantity",
+          "dimension": "length"
+        },
+        {
+          "path": "tiers",
+          "type": "quantity",
+          "dimension": "length",
+          "value": "list"
+        },
+        {
+          "path": "bent_spacing",
+          "type": "quantity",
+          "dimension": "length"
+        }
+      ]
+    },
+    {
+      "name": "pac::road",
+      "type": "object",
+      "meaning": "A road's axis or outline, width and headroom (PaC 0.8).",
+      "fields": [
+        {
+          "path": "axis",
+          "type": "quantity",
+          "dimension": "length",
+          "value": "list"
+        },
+        {
+          "path": "polygon",
+          "type": "quantity",
+          "dimension": "length",
+          "value": "list"
+        },
+        {
+          "path": "width",
+          "type": "quantity",
+          "dimension": "length"
+        },
+        {
+          "path": "headroom",
+          "type": "quantity",
+          "dimension": "length"
+        }
+      ]
+    },
+    {
+      "name": "pac::opening",
+      "type": "object",
+      "meaning": "What an opening is for and where (PaC 0.8).",
+      "fields": [
+        {
+          "path": "kind",
+          "type": "text"
+        },
+        {
+          "path": "side",
+          "type": "text"
+        },
+        {
+          "path": "min",
+          "type": "quantity",
+          "dimension": "length",
+          "value": "list"
+        },
+        {
+          "path": "max",
+          "type": "quantity",
+          "dimension": "length",
+          "value": "list"
+        }
+      ]
+    },
+    {
+      "name": "pac::zone",
+      "type": "object",
+      "meaning": "A layout zone's kind (keep clear, laydown, crane pad, escape, oxygen-enriched, ...), shape and what it serves.",
+      "fields": [
+        {
+          "path": "kind",
+          "type": "text"
+        },
+        {
+          "path": "shape",
+          "type": "text"
+        },
+        {
+          "path": "radius",
+          "type": "quantity",
+          "dimension": "length"
+        },
+        {
+          "path": "serves",
+          "type": "list"
+        },
+        {
+          "path": "serves[*]",
+          "type": "text"
+        },
+        {
+          "path": "sources",
+          "type": "list"
+        },
+        {
+          "path": "sources[*]",
+          "type": "text"
+        },
+        {
+          "path": "reach",
+          "type": "quantity",
+          "dimension": "length"
+        },
+        {
+          "path": "basis",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "pac::block",
+      "type": "object",
+      "meaning": "A plot area's kind (process, storage, utilities).",
+      "fields": [
+        {
+          "path": "kind",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "pac::room",
+      "type": "object",
+      "meaning": "A room's kind and outline (PaC 0.8).",
+      "fields": [
+        {
+          "path": "kind",
+          "type": "text"
+        },
+        {
+          "path": "polygon",
+          "type": "quantity",
+          "dimension": "length",
+          "value": "list"
+        }
+      ]
+    },
+    {
+      "name": "pac::platform",
+      "type": "object",
+      "meaning": "An access platform: occupied, its use, outline (PaC 0.8).",
+      "fields": [
+        {
+          "path": "occupied",
+          "type": "bool"
+        },
+        {
+          "path": "use",
+          "type": "text"
+        },
+        {
+          "path": "outline",
+          "type": "quantity",
+          "dimension": "length",
+          "value": "list"
+        }
+      ]
+    }
+  ]
+}

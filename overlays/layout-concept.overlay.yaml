@@ -1,0 +1,273 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: layout-concept
+documents: [layout_concept]
+schemas: [pac/layout-concept/0.3]
+
+sections:
+  - {path: plant, standard: pac}
+  - {path: site, standard: pac}
+  - {path: blocks, standard: pac}
+  - {path: buildings, standard: IFC 4.3 IfcBuilding}
+  - {path: structures, standard: IFC 4.3 IfcElementAssembly}
+  - {path: rooms, standard: IFC 4.3 IfcSpace}
+  - {path: roads, standard: IFC 4.3 IfcRoad}
+  - {path: racks, standard: 'IFC 4.3 IfcElementAssembly (PaC: pac::rack)'}
+  - {path: items, standard: DEXPI 2.0.1 Equipment; IFC 4.3 distribution elements}
+  - {path: lines, standard: pac}
+  - {path: access, standard: pac}
+  - {path: zones, standard: IFC 4.3 IfcSpatialZone}
+  - {path: notes, standard: pac}
+  - {path: repeats, standard: pac}
+
+fields:
+  - {path: plant, type: mapping, mode: value, note: 'name: the plant''s name.'}
+  - {path: 'plant[*]', type: text, mode: value}
+  - {path: site, type: mapping, mode: value, required: true}
+  - {path: site.IfcSite, standard: IFC 4.3 IfcSite, type: ref, mode: ref, note: 'The design basis''s site: {ref: "design_basis#IfcSite"}.'}
+  - {path: site.north, type: quantity, dimension: dimensionless, mode: value_or_ref, note: 'Plant north from the y axis, counter-clockwise (PaC 0.2: north_deg).'}
+  - {path: site.wind_from, type: text, mode: value, note: 'Where the prevailing wind comes from, e.g. south-west.'}
+  - {path: site.plot, type: mapping, mode: value, required: true}
+  - {path: site.plot.width, type: quantity, dimension: length, mode: value, required: true, note: Extent along x (east).}
+  - {path: site.plot.depth, type: quantity, dimension: length, mode: value, required: true, note: Extent along y (north).}
+  - {path: site.plot.outline, type: quantity, dimension: length, mode: value, note: 'The boundary, when not the width x depth rectangle.'}
+  - {path: site.design_vehicle, type: mapping, mode: value}
+  - {path: site.design_vehicle.name, type: text, mode: value}
+  - {path: site.design_vehicle.length, type: quantity, dimension: length, mode: value}
+  - {path: site.design_vehicle.width, type: quantity, dimension: length, mode: value}
+  - {path: site.design_vehicle.turning_radius, type: quantity, dimension: length, mode: value}
+  - {path: blocks, type: list, mode: value}
+  - {path: 'blocks[*]', type: mapping, mode: value}
+  - {path: 'blocks[*].provenance', type: text, mode: value}
+  - {path: 'blocks[*].status', type: text, mode: value}
+  - {path: 'blocks[*].note', type: text, mode: value}
+  - {path: 'blocks[*].id', type: text, mode: value}
+  - {path: 'blocks[*].name', type: text, mode: value}
+  - {path: 'blocks[*].box', type: quantity, dimension: length, mode: value}
+  - {path: 'blocks[*].kind', type: text, mode: value}
+  - {path: buildings, type: list, mode: value}
+  - {path: 'buildings[*]', type: mapping, mode: value}
+  - {path: 'buildings[*].provenance', type: text, mode: value}
+  - {path: 'buildings[*].status', type: text, mode: value}
+  - {path: 'buildings[*].note', type: text, mode: value}
+  - {path: 'buildings[*].id', type: text, mode: value}
+  - {path: 'buildings[*].name', type: text, mode: value}
+  - {path: 'buildings[*].use', type: text, mode: value}
+  - {path: 'buildings[*].origin', type: quantity, dimension: length, mode: value}
+  - {path: 'buildings[*].rotation', type: quantity, dimension: dimensionless, mode: value, note: About the origin.}
+  - {path: 'buildings[*].width', type: quantity, dimension: length, mode: value, note: Along the building's x.}
+  - {path: 'buildings[*].depth', type: quantity, dimension: length, mode: value, note: Along the building's y.}
+  - {path: 'buildings[*].levels', standard: IFC 4.3 IfcBuildingStorey, type: list, mode: value}
+  - {path: 'buildings[*].levels[*]', type: mapping, mode: value}
+  - {path: 'buildings[*].levels[*].provenance', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].status', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].note', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].id', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].name', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].elevation', type: quantity, dimension: length, mode: value, note: Top of the floor above the plant's zero.}
+  - {path: 'buildings[*].levels[*].height', type: quantity, dimension: length, mode: value, note: Clear height to the level above.}
+  - {path: 'buildings[*].levels[*].kind', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].extent', type: quantity, dimension: length, mode: value, note: 'A structure level''s outline in the frame''s coordinates, from its origin; the whole frame when left out.'}
+  - {path: 'buildings[*].levels[*].use', type: text, mode: value, note: 'e.g. occasional, operation, maintenance'}
+  - {path: 'buildings[*].grid', standard: IFC 4.3 IfcGrid, type: mapping, mode: value}
+  - {path: 'buildings[*].grid.x', type: quantity, dimension: length, mode: value, note: 'Column lines along x, as offsets from the origin.'}
+  - {path: 'buildings[*].grid.y', type: quantity, dimension: length, mode: value, note: 'Column lines along y, as offsets from the origin.'}
+  - {path: 'buildings[*].walls', type: text, mode: value}
+  - {path: 'buildings[*].wall_material', type: text, mode: value}
+  - {path: 'buildings[*].wall_thickness', type: quantity, dimension: length, mode: value, note: 0.2 m when left out.}
+  - {path: 'buildings[*].openings', standard: IFC 4.3 IfcOpeningElement, type: list, mode: value}
+  - {path: 'buildings[*].openings[*]', type: mapping, mode: value}
+  - {path: 'buildings[*].openings[*].provenance', type: text, mode: value}
+  - {path: 'buildings[*].openings[*].status', type: text, mode: value}
+  - {path: 'buildings[*].openings[*].note', type: text, mode: value}
+  - {path: 'buildings[*].openings[*].id', type: text, mode: value}
+  - {path: 'buildings[*].openings[*].side', type: text, mode: value}
+  - {path: 'buildings[*].openings[*].offset', type: quantity, dimension: length, mode: value}
+  - {path: 'buildings[*].openings[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'buildings[*].openings[*].height', type: quantity, dimension: length, mode: value}
+  - {path: 'buildings[*].openings[*].sill', type: quantity, dimension: length, mode: value}
+  - {path: 'buildings[*].openings[*].kind', type: text, mode: value}
+  - {path: 'buildings[*].crane', type: mapping, mode: value}
+  - {path: 'buildings[*].crane.capacity', type: quantity, dimension: mass, mode: value}
+  - {path: 'buildings[*].crane.note', type: text, mode: value}
+  - {path: structures, type: list, mode: value}
+  - {path: 'structures[*]', type: mapping, mode: value}
+  - {path: 'structures[*].provenance', type: text, mode: value}
+  - {path: 'structures[*].status', type: text, mode: value}
+  - {path: 'structures[*].note', type: text, mode: value}
+  - {path: 'structures[*].id', type: text, mode: value}
+  - {path: 'structures[*].name', type: text, mode: value}
+  - {path: 'structures[*].origin', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].spans_x', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].spans_y', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].levels', type: list, mode: value}
+  - {path: 'structures[*].levels[*]', type: mapping, mode: value}
+  - {path: 'structures[*].levels[*].provenance', type: text, mode: value}
+  - {path: 'structures[*].levels[*].status', type: text, mode: value}
+  - {path: 'structures[*].levels[*].note', type: text, mode: value}
+  - {path: 'structures[*].levels[*].id', type: text, mode: value}
+  - {path: 'structures[*].levels[*].name', type: text, mode: value}
+  - {path: 'structures[*].levels[*].elevation', type: quantity, dimension: length, mode: value, note: Top of the floor above the plant's zero.}
+  - {path: 'structures[*].levels[*].height', type: quantity, dimension: length, mode: value, note: Clear height to the level above.}
+  - {path: 'structures[*].levels[*].kind', type: text, mode: value}
+  - {path: 'structures[*].levels[*].extent', type: quantity, dimension: length, mode: value, note: 'A structure level''s outline in the frame''s coordinates, from its origin; the whole frame when left out.'}
+  - {path: 'structures[*].levels[*].use', type: text, mode: value, note: 'e.g. occasional, operation, maintenance'}
+  - {path: 'structures[*].bracing', type: text, mode: value}
+  - {path: 'structures[*].stairs', standard: IFC 4.3 IfcStair, type: list, mode: value}
+  - {path: 'structures[*].stairs[*]', type: mapping, mode: value}
+  - {path: 'structures[*].stairs[*].provenance', type: text, mode: value}
+  - {path: 'structures[*].stairs[*].status', type: text, mode: value}
+  - {path: 'structures[*].stairs[*].note', type: text, mode: value}
+  - {path: 'structures[*].stairs[*].id', type: text, mode: value}
+  - {path: 'structures[*].stairs[*].from', type: text, mode: value, note: 'A level id, or grade.'}
+  - {path: 'structures[*].stairs[*].to', type: text, mode: value}
+  - {path: 'structures[*].stairs[*].side', type: text, mode: value}
+  - {path: 'structures[*].stairs[*].offset', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].stairs[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].ladders', standard: IFC 4.3 IfcStair (LADDER), type: list, mode: value}
+  - {path: 'structures[*].ladders[*]', type: mapping, mode: value}
+  - {path: 'structures[*].ladders[*].provenance', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].status', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].note', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].id', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].from', type: text, mode: value, note: 'A level id, or grade.'}
+  - {path: 'structures[*].ladders[*].to', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].at', type: quantity, dimension: length, mode: value, note: 'Its foot, in the frame''s coordinates.'}
+  - {path: 'structures[*].ladders[*].facing', type: text, mode: value}
+  - {path: 'structures[*].enclosure', type: mapping, mode: value}
+  - {path: 'structures[*].enclosure.walls', type: text, mode: value}
+  - {path: 'structures[*].enclosure.height', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].enclosure.material', type: text, mode: value}
+  - {path: 'structures[*].enclosure.thickness', type: quantity, dimension: length, mode: value, note: 0.2 m when left out.}
+  - {path: 'structures[*].enclosure.openings', type: list, mode: value}
+  - {path: 'structures[*].enclosure.openings[*]', type: mapping, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].provenance', type: text, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].status', type: text, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].note', type: text, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].id', type: text, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].side', type: text, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].offset', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].height', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].sill', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].kind', type: text, mode: value}
+  - {path: 'structures[*].serves', type: list, mode: value, note: 'What it gives access to (valves, items).'}
+  - {path: 'structures[*].serves[*]', type: text, mode: value}
+  - {path: rooms, type: list, mode: value}
+  - {path: 'rooms[*]', type: mapping, mode: value}
+  - {path: 'rooms[*].provenance', type: text, mode: value}
+  - {path: 'rooms[*].status', type: text, mode: value}
+  - {path: 'rooms[*].note', type: text, mode: value}
+  - {path: 'rooms[*].id', type: text, mode: value}
+  - {path: 'rooms[*].name', type: text, mode: value}
+  - {path: 'rooms[*].building', type: text, mode: value}
+  - {path: 'rooms[*].level', type: text, mode: value}
+  - {path: 'rooms[*].box', type: quantity, dimension: length, mode: value}
+  - {path: 'rooms[*].kind', type: text, mode: value}
+  - {path: roads, type: list, mode: value}
+  - {path: 'roads[*]', type: mapping, mode: value}
+  - {path: 'roads[*].provenance', type: text, mode: value}
+  - {path: 'roads[*].status', type: text, mode: value}
+  - {path: 'roads[*].note', type: text, mode: value}
+  - {path: 'roads[*].id', type: text, mode: value}
+  - {path: 'roads[*].name', type: text, mode: value}
+  - {path: 'roads[*].axis', type: quantity, dimension: length, mode: value, note: 'The centreline (PaC: points).'}
+  - {path: 'roads[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'roads[*].headroom', type: quantity, dimension: length, mode: value}
+  - {path: racks, type: list, mode: value}
+  - {path: 'racks[*]', type: mapping, mode: value}
+  - {path: 'racks[*].provenance', type: text, mode: value}
+  - {path: 'racks[*].status', type: text, mode: value}
+  - {path: 'racks[*].note', type: text, mode: value}
+  - {path: 'racks[*].id', type: text, mode: value}
+  - {path: 'racks[*].name', type: text, mode: value}
+  - {path: 'racks[*].axis', type: quantity, dimension: length, mode: value, note: 'The centreline (PaC: points).'}
+  - {path: 'racks[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'racks[*].tiers', type: quantity, dimension: length, mode: value, note: Top of steel of each tier.}
+  - {path: 'racks[*].bent_spacing', type: quantity, dimension: length, mode: value, note: 6 m when left out.}
+  - {path: items, type: list, mode: value}
+  - {path: 'items[*]', type: mapping, mode: value}
+  - {path: 'items[*].provenance', type: text, mode: value}
+  - {path: 'items[*].status', type: text, mode: value}
+  - {path: 'items[*].note', type: text, mode: value}
+  - {path: 'items[*].id', type: text, mode: value}
+  - {path: 'items[*].tag', standard: DEXPI 2.0.1 TagName, type: text, mode: value}
+  - {path: 'items[*].class', standard: DEXPI 2.0.1 equipment class name, type: text, mode: value}
+  - {path: 'items[*].IfcClass', standard: IFC 4.3, type: text, mode: value, note: 'The IFC class, when not the one the DEXPI class maps to.'}
+  - {path: 'items[*].service', type: text, mode: value}
+  - {path: 'items[*].block', type: text, mode: value}
+  - {path: 'items[*].position', type: quantity, dimension: length, mode: value}
+  - {path: 'items[*].rotation', type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'items[*].mount', type: mapping, mode: value}
+  - {path: 'items[*].mount.building', type: text, mode: value}
+  - {path: 'items[*].mount.structure', type: text, mode: value}
+  - {path: 'items[*].mount.level', type: text, mode: value}
+  - {path: 'items[*].shape', type: text, mode: value}
+  - {path: 'items[*].size', type: quantity, dimension: length, mode: value, note: 'A box''s [length, width, height], length along the item''s x.'}
+  - {path: 'items[*].diameter', type: quantity, dimension: length, mode: value}
+  - {path: 'items[*].height', type: quantity, dimension: length, mode: value, note: A vertical cylinder's height; a horizontal one's overall height (the diameter when left out).}
+  - {path: 'items[*].length', type: quantity, dimension: length, mode: value, note: 'A horizontal cylinder''s length, along its x.'}
+  - {path: 'items[*].clearances', type: list, mode: value}
+  - {path: 'items[*].clearances[*]', type: mapping, mode: value}
+  - {path: 'items[*].clearances[*].provenance', type: text, mode: value}
+  - {path: 'items[*].clearances[*].status', type: text, mode: value}
+  - {path: 'items[*].clearances[*].note', type: text, mode: value}
+  - {path: 'items[*].clearances[*].kind', type: text, mode: value}
+  - {path: 'items[*].clearances[*].side', type: text, mode: value}
+  - {path: 'items[*].clearances[*].distance', type: quantity, dimension: length, mode: value}
+  - {path: 'items[*].clearances[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'items[*].clearances[*].height', type: quantity, dimension: length, mode: value}
+  - {path: 'items[*].access', type: mapping, mode: value}
+  - {path: 'items[*].access.platforms', type: list, mode: value}
+  - {path: 'items[*].access.platforms[*]', type: mapping, mode: value}
+  - {path: 'items[*].access.platforms[*].provenance', type: text, mode: value}
+  - {path: 'items[*].access.platforms[*].status', type: text, mode: value}
+  - {path: 'items[*].access.platforms[*].note', type: text, mode: value}
+  - {path: 'items[*].access.platforms[*].elevation', type: quantity, dimension: length, mode: value}
+  - {path: 'items[*].access.platforms[*].arc_from', type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'items[*].access.platforms[*].arc_to', type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'items[*].access.ladder_side', type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'items[*].access.note', type: text, mode: value}
+  - {path: lines, type: list, mode: value}
+  - {path: 'lines[*]', type: mapping, mode: value}
+  - {path: 'lines[*].provenance', type: text, mode: value}
+  - {path: 'lines[*].status', type: text, mode: value}
+  - {path: 'lines[*].note', type: text, mode: value}
+  - {path: 'lines[*].line', standard: DEXPI 2.0.1 LineNumber, type: text, mode: value}
+  - {path: 'lines[*].from', type: text, mode: value}
+  - {path: 'lines[*].to', type: text, mode: value}
+  - {path: 'lines[*].points', type: quantity, dimension: length, mode: value}
+  - {path: access, type: list, mode: value}
+  - {path: 'access[*]', type: mapping, mode: value}
+  - {path: 'access[*].provenance', type: text, mode: value}
+  - {path: 'access[*].status', type: text, mode: value}
+  - {path: 'access[*].note', type: text, mode: value}
+  - {path: 'access[*].id', type: text, mode: value}
+  - {path: 'access[*].kind', type: text, mode: value}
+  - {path: 'access[*].axis', type: quantity, dimension: length, mode: value}
+  - {path: 'access[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'access[*].height', type: quantity, dimension: length, mode: value, note: Clear headroom.}
+  - {path: 'access[*].serves', type: list, mode: value}
+  - {path: 'access[*].serves[*]', type: text, mode: value}
+  - {path: zones, type: list, mode: value}
+  - {path: 'zones[*]', type: mapping, mode: value}
+  - {path: 'zones[*].provenance', type: text, mode: value}
+  - {path: 'zones[*].status', type: text, mode: value}
+  - {path: 'zones[*].note', type: text, mode: value}
+  - {path: 'zones[*].id', type: text, mode: value}
+  - {path: 'zones[*].name', type: text, mode: value}
+  - {path: 'zones[*].kind', type: text, mode: value}
+  - {path: 'zones[*].shape', type: text, mode: value}
+  - {path: 'zones[*].box', type: quantity, dimension: length, mode: value}
+  - {path: 'zones[*].centre', type: quantity, dimension: length, mode: value}
+  - {path: 'zones[*].radius', type: quantity, dimension: length, mode: value}
+  - {path: 'zones[*].height', type: quantity, dimension: length, mode: value, note: 'A cylinder''s height, up from its centre.'}
+  - {path: 'zones[*].sources', type: list, mode: value, note: 'Items whose releases set the zone (no shape: a tool sizes it).'}
+  - {path: 'zones[*].sources[*]', type: text, mode: value}
+  - {path: 'zones[*].serves', type: list, mode: value, note: Items the zone is for; they may stand in it.}
+  - {path: 'zones[*].serves[*]', type: text, mode: value}
+  - {path: 'zones[*].reach', type: quantity, dimension: length, mode: value, note: A crane pad's working radius.}
+  - {path: 'zones[*].basis', type: text, mode: value}
+  - {path: notes, type: list, mode: value}
+  - {path: 'notes[*]', type: text, mode: value}
+  - {path: repeats, mode: value, note: 'Repeated trains; not modelled in 0.3, accepted as written.'}

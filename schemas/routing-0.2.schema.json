@@ -1,0 +1,1987 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/routing-0.2.schema.json",
+  "title": "Routing",
+  "$defs": {
+    "Corridor": {
+      "additionalProperties": false,
+      "description": "A rack's tiers and the services each carries (CaC: rules.tiers).",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "rack": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Rack",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "layout_concept#racks[*]"
+            ]
+          }
+        },
+        "levels": {
+          "$ref": "#/$defs/Lengths",
+          "x-dimension": "length"
+        },
+        "services": {
+          "description": "Fluids or line-number prefixes.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Services",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "rack",
+        "levels"
+      ],
+      "title": "Corridor",
+      "type": "object"
+    },
+    "Lengths": {
+      "additionalProperties": false,
+      "description": "A vector quantity: several numbers in one length unit, e.g. a point ``[x, y, z]``, a size\n``[length, width, height]`` or a box ``[x0, y0, x1, y1]``. Provenance and status work as for\nany quantity.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Lengths",
+      "type": "object"
+    },
+    "LineIntent": {
+      "additionalProperties": false,
+      "description": "A line's routing intent: a pinned route, a rack and tier, or why it is not routed. Added\nin 0.2 (CaC: lines).",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "line": {
+          "title": "Line",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1 LineNumber"
+          }
+        },
+        "segment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The PipingNetworkSegment id.",
+          "title": "Segment",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "route": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Polyline",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rack": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rack",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "layout_concept#racks[*]"
+            ]
+          }
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "via": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Via",
+          "type": "array"
+        },
+        "skip": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why the line has no route of its own.",
+          "title": "Skip",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "line"
+      ],
+      "title": "LineIntent",
+      "type": "object"
+    },
+    "LocalRack": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "kind": {
+          "enum": [
+            "local_rack",
+            "sleepers"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "dir": {
+          "enum": [
+            "x",
+            "y"
+          ],
+          "title": "Dir",
+          "type": "string"
+        },
+        "across": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        "from": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "to": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tiers": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lengths",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind",
+        "dir",
+        "across",
+        "from",
+        "to"
+      ],
+      "title": "LocalRack",
+      "type": "object"
+    },
+    "Plane": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "z_min": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        "z_max": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        }
+      },
+      "required": [
+        "id",
+        "z_min",
+        "z_max"
+      ],
+      "title": "Plane",
+      "type": "object"
+    },
+    "Polyline": {
+      "additionalProperties": false,
+      "description": "Points ``[[x, y], ...]`` or ``[[x, y, z], ...]`` in one length unit: a road's or rack's\naxis, a route.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Polyline",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A value with its unit and where it came from.\n\n``provenance`` and ``status`` may be left out when an enclosing object or the document\nstates them; the validator then applies the nearest one, and reports a quantity that has\nnone. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Limits that belong to the value (operating window, design envelope), in its unit.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "RoutingArea": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "box": {
+          "$ref": "#/$defs/Lengths",
+          "x-dimension": "length"
+        }
+      },
+      "required": [
+        "id",
+        "box"
+      ],
+      "title": "RoutingArea",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "description": "Line-number prefixes.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Lines",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "reviews": {
+          "items": {
+            "enum": [
+              "routing",
+              "supports"
+            ],
+            "type": "string"
+          },
+          "title": "Reviews",
+          "type": "array"
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "title": "Scope",
+      "type": "object"
+    },
+    "Supports": {
+      "additionalProperties": false,
+      "properties": {
+        "near_elbow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "near_item_mass": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "mass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "PaC 0.1: near_item_kg.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "near_item": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "PaC 0.1: near_item_mm.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "near_nozzle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "riser_guide": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reach": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/Quantity",
+                "x-dimension": "length"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reach"
+        },
+        "steel": {
+          "default": null,
+          "description": "Steel rules, accepted as written.",
+          "title": "Steel",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "stress": {
+          "default": null,
+          "description": "Stress rules, accepted as written.",
+          "title": "Stress",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "title": "Supports",
+      "type": "object"
+    },
+    "TieIn": {
+      "additionalProperties": false,
+      "description": "Where a line leaves the plot: a battery limit, a tanker coupling, a drain hub. Keyed by\nthe P&ID's off-page connector id where there is one.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lengths",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A unit vector [x, y, z].",
+          "title": "Direction",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "rack": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rack",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "layout_concept#racks[*]"
+            ]
+          }
+        },
+        "rack_end": {
+          "anyOf": [
+            {
+              "enum": [
+                "start",
+                "end"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rack End"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "TieIn",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
+      "properties": {
+        "distribution": {
+          "enum": [
+            "normal",
+            "lognormal",
+            "uniform",
+            "triangular"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "relative": {
+          "default": true,
+          "title": "Relative",
+          "type": "boolean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "gsd2": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gsd2"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the uncertainty comes from (evidence, pedigree, source).",
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    },
+    "Vent": {
+      "additionalProperties": false,
+      "description": "How far a vent or relief outlet rises (CaC: rules.vents).",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "lines": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "rise": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_rise": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The outlet's zone radius the rise must clear.",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "title": "Vent",
+      "type": "object"
+    },
+    "Walkway": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "polygon": {
+          "$ref": "#/$defs/Polyline",
+          "x-dimension": "length"
+        },
+        "z": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "polygon"
+      ],
+      "title": "Walkway",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Pipe-routing rules and intent (``piping/routing.yaml``).",
+  "properties": {
+    "schema": {
+      "const": "pac/routing/0.2",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "grid": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "PaC 0.1: grid_mm.",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "bend_penalty": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "PaC 0.1: bend_penalty_mm.",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "walkway_penalty": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Walkway Penalty"
+    },
+    "drop_radius": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "PaC 0.1: drop_radius_mm.",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "floor_clearance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "PaC 0.1: floor_clearance_mm.",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "vent_length": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "PaC 0.1: vent_length_mm.",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "stub_min": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "stub_max": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "stub_step": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "inflate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "PaC 0.1: inflate_mm.",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "iterations": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Iterations"
+    },
+    "search_time": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "time"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "PaC 0.1: search_seconds.",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "face_lines": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Face Lines"
+    },
+    "areas": {
+      "items": {
+        "$ref": "#/$defs/RoutingArea"
+      },
+      "title": "Areas",
+      "type": "array"
+    },
+    "planes": {
+      "items": {
+        "$ref": "#/$defs/Plane"
+      },
+      "title": "Planes",
+      "type": "array"
+    },
+    "walkways": {
+      "items": {
+        "$ref": "#/$defs/Walkway"
+      },
+      "title": "Walkways",
+      "type": "array"
+    },
+    "tie_ins": {
+      "items": {
+        "$ref": "#/$defs/TieIn"
+      },
+      "title": "Tie Ins",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "PaC (keyed by the P&ID's off-page connector id)"
+      }
+    },
+    "terminals_from": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "A package's repository whose contract's terminals are the tie-ins.",
+      "title": "Terminals From",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "supports": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Supports"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "corridors": {
+      "items": {
+        "$ref": "#/$defs/Corridor"
+      },
+      "title": "Corridors",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "PaC (a rack's tiers by the layout's rack id)"
+      }
+    },
+    "corridor_links": {
+      "items": {},
+      "title": "Corridor Links",
+      "type": "array"
+    },
+    "corridor_settings": {
+      "default": null,
+      "description": "Accepted as written.",
+      "title": "Corridor Settings",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "design_rules": {
+      "items": {},
+      "title": "Design Rules",
+      "type": "array"
+    },
+    "scopes": {
+      "items": {
+        "$ref": "#/$defs/Scope"
+      },
+      "title": "Scopes",
+      "type": "array"
+    },
+    "local_racks": {
+      "items": {
+        "$ref": "#/$defs/LocalRack"
+      },
+      "title": "Local Racks",
+      "type": "array"
+    },
+    "vents": {
+      "items": {
+        "$ref": "#/$defs/Vent"
+      },
+      "title": "Vents",
+      "type": "array"
+    },
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/LineIntent"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "keep_out": {
+      "default": null,
+      "description": "The 3D model's routing obstacles, generated.",
+      "title": "Keep Out",
+      "x-pac": {
+        "mode": "derived"
+      }
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,102 @@
+{
+  "header": {
+    "id": "pac-ifcx/0.9",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.9",
+    "author": "plant-formats",
+    "timestamp": ""
+  },
+  "imports": [],
+  "schemas": {
+    "pac::placement": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::placement",
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "pac::equipment": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::equipment",
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "pac::shape": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::shape",
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "pac::clearance": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::clearance",
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object"
+          }
+        }
+      }
+    },
+    "pac::level": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::level",
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "pac::building": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::building",
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "pac::frame": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::frame",
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "pac::rack": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::rack",
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "pac::road": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::road",
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "pac::opening": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::opening",
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "pac::zone": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::zone",
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "pac::block": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::block",
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "pac::room": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::room",
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "pac::platform": {
+      "uri": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pac-ifcx-0.9.namespace.json#pac::platform",
+      "value": {
+        "dataType": "Object"
+      }
+    }
+  },
+  "data": []
+}

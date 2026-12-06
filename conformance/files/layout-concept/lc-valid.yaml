@@ -1,0 +1,35 @@
+# A small layout: a plot, a building with a floor, a pump on it, a tank in the open, a laydown zone.
+schema: pac/layout-concept/0.3
+provenance: assumed
+site:
+  north: {value: 0, unit: deg}
+  plot: {width: {value: 60, unit: m}, depth: {value: 40, unit: m}}
+buildings:
+  - id: b1
+    origin: {value: [10, 10], unit: m}
+    width: {value: 12, unit: m}
+    depth: {value: 8, unit: m}
+    levels:
+      - {id: l0, elevation: {value: 0, unit: m}, height: {value: 6, unit: m}}
+      - {id: rf, elevation: {value: 6, unit: m}, kind: roof}
+    openings:
+      - {id: d1, side: south, offset: {value: 2, unit: m}, width: {value: 3, unit: m}, height: {value: 4, unit: m}, kind: roller_door}
+items:
+  - id: eq_p101
+    tag: P-101
+    class: CentrifugalPump
+    position: {value: [14, 14, 0], unit: m}
+    rotation: {value: 90, unit: deg}
+    mount: {building: b1, level: l0}
+    size: {value: [1600, 900, 1400], unit: mm}
+    clearances:
+      - {kind: maintenance, side: all, distance: {value: 1, unit: m}}
+  - id: eq_t101
+    tag: T-101
+    class: Tank
+    position: {value: [40, 20, 0.5], unit: m}
+    shape: vertical_cylinder
+    diameter: {value: 6, unit: m}
+    height: {value: 9, unit: m}
+zones:
+  - {id: z_laydown, kind: laydown, shape: box, box: {value: [30, 30, 0, 40, 36, 1], unit: m}}

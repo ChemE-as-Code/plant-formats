@@ -98,6 +98,11 @@ def validate_plant(manifest: FsPath, plant: Plant) -> list[Finding]:
                         f"documents.{alias}: {rel} does not exist", "fix the path, or remove the entry", (), ("documents", alias))
             )
             continue
+        if path.suffix == ".ifcx":
+            from .ifcx import check_ifcx_file
+
+            findings.extend(check_ifcx_file(path))
+            continue
         if path.suffix not in YAML_SUFFIXES:
             continue  # an XML, IFC or other file: listed, not searched for references
         text = path.read_text(encoding="utf-8")

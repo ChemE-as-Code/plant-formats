@@ -1,0 +1,39 @@
+# ASU-1 pipe-routing rules and intent, a part of them, in pac/routing/0.2: rack tiers by service,
+# battery limits and tanker couplings, vent rises, and lines with a pinned route or none.
+# From the ChemE-as-Code process library (processes/asu-1/piping/routing.yaml), CC BY 4.0.
+# Every rule ASSUMED at basic engineering (DESIGN.md D-029).
+schema: pac/routing/0.2
+provenance: assumed
+
+corridors:
+  # PR1: water utilities low, large warm process gas in the middle, oxygen and cryogenic lines on
+  # the top tier at the rack edge, away from everything else (D-026 (2))
+  - {id: pr1_water, rack: pr1, levels: {value: [5], unit: m}, services: [Cooling water, Cooling water return, Chilled water, Chilled water return]}
+  - {id: pr1_gas, rack: pr1, levels: {value: [7], unit: m}, services: [Air, Dry air, Waste nitrogen]}
+  - {id: pr1_o2_cryo, rack: pr1, levels: {value: [9], unit: m}, services: [Oxygen, Liquid oxygen, Nitrogen, Liquid nitrogen, Rich liquid]}
+  - {id: pr2_o2, rack: pr2, levels: {value: [8.5], unit: m}, services: [Oxygen, Liquid oxygen]}
+  - {id: pr2_n2, rack: pr2, levels: {value: [6.5], unit: m}, services: [Nitrogen, Liquid nitrogen, Waste nitrogen, Air]}
+
+tie_ins:
+  - {id: cw_plant, lines: ["CW-*", "CWR-*"], rack: pr1, rack_end: start, note: cooling water plant west of the plot}
+  - {id: gox_pipeline, lines: [GOX-4002], position: {value: [171.0, 63.2, 9.5], unit: m}, note: "16 m from the east road edge, so the BL bleed's zone stays off it (D-025, D-033 (3))"}
+  - {id: gan_pipeline, lines: [GAN-4002], position: {value: [171.0, 62.2, 9.5], unit: m}}
+  - {id: lox_tanker, lines: [LOX-4004], position: {value: [128, 132.4, 1.0], unit: m}, note: at the edge of the truck fill bay Z-TRUCK}
+  - {id: lin_tanker, lines: [LIN-4004], position: {value: [153, 132.4, 1.0], unit: m}}
+
+vents:
+  # each riser rises until its zone sphere clears every walking level up to the walkway headroom
+  - {lines: [VNT-3002, VNT-3003], max_rise: {value: 8, unit: m}, note: PSV-3114 / PSV-3116 tailpipes from the relief valve platform RV}
+  - {lines: [VNT-4007], rise: {value: 9, unit: m}, max_rise: {value: 12, unit: m}, note: GAN battery limit bleed above the PR1 top tier}
+  - {lines: [WN-1002], radius: {value: 6.5, unit: m}, max_rise: {value: 12, unit: m}, note: "C-1102 top vent, 58,900 kg/h in DN900 (D-071)"}
+
+lines:
+  - {line: GAN-3002, skip: "internal of the double column: HP top vapour rises straight into the condenser E-3103 in the C-3102 sump (D-028)"}
+  - {line: LN-3002, skip: "internal of the double column: condensate from E-3103 runs back down into the C-3101 top (D-028)"}
+  - line: CD-1001
+    segment: P-01/Line_CD1001_S1
+    route: {value: [[60.2, 42.0, 0.633], [60.2, 42.0, 0.5], [60.2, 44.0, 0.5], [60.2, 44.0, 0.3], [60.2, 45.0, 0.3]], unit: m}
+    note: "MAC separator drain: down to the gate valve and float trap at 0.5 m, then into the drain hub at 0.3 m (D-064 (4))"
+  - line: AIR-3006
+    segment: Line_AIR3006_S1
+    route: {value: [[136.2, 34.5, 1.0], [138.8, 34.5, 1.0], [138.8, 34.5, 4.5]], unit: m}

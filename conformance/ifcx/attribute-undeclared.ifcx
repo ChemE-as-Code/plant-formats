@@ -1,0 +1,7 @@
+{"header":{"id":"case","ifcxVersion":"ifcx_alpha","dataVersion":"0.1.0","author":"plant-formats","timestamp":"2026-12-06"},
+"imports":[{"uri":"https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"},{"uri":"https://ifcx.dev/@openusd.org/usd@v1.ifcx"}],
+"schemas":{},
+"data":[
+{"path":"site","children":{"p101":"eq_p101"},"attributes":{"bsi::ifc::class":{"code":"IfcSite","uri":"https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSite"}}},
+{"path":"eq_p101","attributes":{"bsi::ifc::class":{"code":"IfcPump","uri":"https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPump"},"bsi::ifc::prop::Name":"P-101","usd::xformop":{"transform":[[1,0,0,0],[0,1,0,0],[0,0,1,0],[10,10,0,1]]},"usd::usdgeom::mesh":{"points":[[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0],[-1,-1,2],[1,-1,2],[1,1,2],[-1,1,2]],"faceVertexIndices":[0,3,2,1,4,5,6,7,0,1,5,4,1,2,6,5,2,3,7,6,3,0,4,7],"faceVertexCounts":[4,4,4,4,4,4]},"acme::colour":"red"}}
+]}

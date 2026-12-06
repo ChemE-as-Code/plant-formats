@@ -1,0 +1,9 @@
+# Ids are unique across the layout's sections: a reference names one object.
+schema: pac/layout-concept/0.3
+provenance: assumed
+site:
+  plot: {width: {value: 60, unit: m}, depth: {value: 40, unit: m}}
+blocks:
+  - {id: a1, box: {value: [0, 0, 30, 40], unit: m}}
+zones:
+  - {id: a1, kind: laydown, shape: box, box: {value: [30, 30, 0, 40, 36, 1], unit: m}}

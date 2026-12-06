@@ -1,0 +1,5 @@
+# Muther's closeness codes are A, E, I, O, U and X.
+schema: pac/layout-requirements/0.3
+provenance: assumed
+requirements:
+  - {id: close_pump, relation: closeness, items: [eq_t101, eq_p101], closeness: B}
