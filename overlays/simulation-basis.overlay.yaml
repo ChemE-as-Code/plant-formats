@@ -1,0 +1,190 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: simulation-basis
+documents: [simulation_basis]
+schemas: [pac/simulation-basis/0.2]
+
+sections:
+  - {path: description, standard: pac}
+  - {path: simulator, standard: pac}
+  - {path: property_method, standard: pac-process profile; CAPE-OPEN Thermo 1.1 for cape_open}
+  - {path: cases, standard: pac-process profile}
+  - {path: specs, standard: pac-process profile (by the process model's ProcessSteps ids)}
+  - {path: exclude, standard: pac-process profile}
+  - {path: tear_streams, standard: pac-process profile (by the process model's stream ids)}
+  - {path: guesses, standard: pac-process profile}
+  - {path: convergence, standard: pac-process profile}
+  - {path: min_approach, standard: pac-process profile}
+  - {path: material_states, standard: pac-process profile (by the process model's MaterialStates ids)}
+  - {path: reactions, standard: pac-process profile (by the process model's ReactingChemicals step ids)}
+
+fields:
+  - {path: description, type: text, mode: value}
+  - {path: simulator, type: text, mode: value, note: 'The simulator the basis was written for, e.g. dwsim, aspen-plus, idaes; any CAPE-OPEN simulator reads the same basis.'}
+  - {path: property_method, type: mapping, mode: value}
+  - {path: property_method.provenance, type: text, mode: value}
+  - {path: property_method.status, type: text, mode: value}
+  - {path: property_method.source, type: text, mode: value}
+  - {path: property_method.note, type: text, mode: value}
+  - {path: property_method.model, type: text, mode: value, note: 'The thermodynamic model, e.g. Peng-Robinson, NRTL, IAPWS-95.'}
+  - {path: property_method.package, type: text, mode: value, note: 'The simulator''s property package name, e.g. ''Peng-Robinson (PR)''.'}
+  - {path: property_method.phase_models, type: mapping, mode: value, note: 'Per property (vle, liquid_density, enthalpy, ...) the model used.'}
+  - {path: 'property_method.phase_models[*]', type: text, mode: value}
+  - {path: property_method.compounds, type: mapping, mode: value, note: 'Component id (of the plant''s component list) -> the simulator''s compound name, where the CAS number does not find it.'}
+  - {path: 'property_method.compounds[*]', type: text, mode: value}
+  - {path: property_method.interaction_parameters, type: list, mode: value}
+  - {path: 'property_method.interaction_parameters[*]', type: mapping, mode: value}
+  - {path: 'property_method.interaction_parameters[*].components', type: list, mode: value, note: The two component ids.}
+  - path: property_method.interaction_parameters[*].components[*]
+    type: id
+    of: ['components#components[*]']
+    mode: value
+  - {path: 'property_method.interaction_parameters[*].kij', type: quantity, dimension: dimensionless, mode: value, note: The same in both orders.}
+  - {path: property_method.selection, type: mapping, mode: value}
+  - {path: property_method.selection.facts, type: mapping, mode: value, note: 'A value with a unit is a quantity, e.g. pressure_max: {value: 31, unit: bar{a}}.'}
+  - {path: 'property_method.selection.facts[*]', type: quantity, mode: value}
+  - {path: property_method.selection.substitution, type: text, mode: value, note: 'Why the method is used although the selection did not recommend it, and who accepted it.'}
+  - {path: property_method.cape_open, standard: CAPE-OPEN Thermo 1.1, type: mapping, mode: value}
+  - {path: property_method.cape_open.package, standard: CAPE-OPEN Thermo 1.1, type: text, mode: value, note: 'The property package''s name, as its manager lists it.'}
+  - {path: property_method.cape_open.manager, standard: CAPE-OPEN Thermo 1.1, type: text, mode: value, note: The property package manager (its name).}
+  - {path: property_method.cape_open.prog_id, standard: CAPE-OPEN (COM ProgID), type: text, mode: value, note: ProgID of the manager or the package.}
+  - {path: property_method.cape_open.clsid, standard: CAPE-OPEN (COM CLSID), type: text, mode: value}
+  - {path: property_method.cape_open.thermo_version, standard: CAPE-OPEN Thermo, type: text, mode: value}
+  - {path: cases, type: list, mode: value}
+  - {path: 'cases[*]', type: mapping, mode: value}
+  - {path: 'cases[*].id', type: text, mode: value}
+  - {path: 'cases[*].description', type: text, mode: value}
+  - {path: 'cases[*].kind', type: text, mode: value}
+  - {path: 'cases[*].default', type: bool, mode: value, note: The case a value without `case` belongs to.}
+  - {path: 'cases[*].capacity', type: quantity, mode: value_or_ref, note: 'The case''s rate, e.g. {value: 500, unit: t/d}, or a reference to the design basis.'}
+  - {path: 'cases[*].provenance', type: text, mode: value}
+  - {path: 'cases[*].source', type: text, mode: value}
+  - {path: specs, type: mapping, mode: value}
+  - {path: 'specs[*]', type: mapping, mode: value}
+  - {path: 'specs[*].provenance', type: text, mode: value}
+  - {path: 'specs[*].status', type: text, mode: value}
+  - {path: 'specs[*].source', type: text, mode: value}
+  - {path: 'specs[*].note', type: text, mode: value}
+  - {path: 'specs[*].unit', type: text, mode: value, note: 'The simulator''s unit model where the DEXPI class does not say it: heater, expander, component_separator, ...'}
+  - {path: 'specs[*].outlet_pressure', type: quantity, dimension: pressure, mode: value}
+  - {path: 'specs[*].outlet_temperature', type: quantity, dimension: temperature, mode: value}
+  - {path: 'specs[*].pressure_drop', type: quantity, dimension: pressure_difference, mode: value}
+  - {path: 'specs[*].duty', type: quantity, dimension: power, mode: value}
+  - {path: 'specs[*].efficiency', type: quantity, dimension: dimensionless, mode: value, note: 'Isentropic, of a compressor, pump or expander.'}
+  - {path: 'specs[*].drive_efficiency', type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'specs[*].stages', type: number, mode: value, note: 'Column stages, or compressor stages with intercooling.'}
+  - {path: 'specs[*].min_approach', type: quantity, dimension: temperature_difference, mode: value}
+  - {path: 'specs[*].outlet_temperatures', type: mapping, mode: value, note: 'Per side, keyed by its inlet port (or the outlet of a single-outlet step). A port id of the step in the process model.'}
+  - {path: 'specs[*].outlet_temperatures[*]', type: quantity, dimension: temperature, mode: value}
+  - {path: 'specs[*].pressure_drops', type: mapping, mode: value, note: Per inlet port. A port id of the step in the process model.}
+  - {path: 'specs[*].pressure_drops[*]', type: quantity, dimension: pressure_difference, mode: value}
+  - {path: 'specs[*].pairs', type: mapping, mode: value, note: 'Exchanger: inlet port -> its outlet port.'}
+  - {path: 'specs[*].pairs[*]', type: text, mode: value}
+  - {path: 'specs[*].split', type: mapping, mode: value, note: 'Splitter: outlet port -> its share of the inlet.'}
+  - {path: 'specs[*].split[*]', type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'specs[*].recoveries', type: mapping, mode: value, note: 'Component separator: component id -> the share leaving by recovery_outlet.'}
+  - {path: 'specs[*].recoveries[*]', type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'specs[*].recovery_outlet', type: text, mode: value, note: A port id of the step in the process model.}
+  - {path: 'specs[*].feed_stage', type: number, mode: value}
+  - {path: 'specs[*].feed_stages', type: mapping, mode: value, note: 'Column: inlet port -> stage.'}
+  - {path: 'specs[*].feed_stages[*]', type: number, mode: value}
+  - {path: 'specs[*].condenser', type: text, mode: value}
+  - {path: 'specs[*].reboiler', type: bool, mode: value}
+  - {path: 'specs[*].condenser_pressure', type: quantity, dimension: pressure, mode: value}
+  - {path: 'specs[*].reboiler_pressure', type: quantity, dimension: pressure, mode: value}
+  - {path: 'specs[*].reflux_ratio', type: quantity, dimension: dimensionless, mode: value, note: 'Actual, L/D.'}
+  - {path: 'specs[*].vapor_flow', type: quantity, mode: value, note: 'Partial condenser: the vapour product''s flow.'}
+  - {path: 'specs[*].condenser_spec', type: mapping, mode: value}
+  - {path: 'specs[*].condenser_spec.provenance', type: text, mode: value}
+  - {path: 'specs[*].condenser_spec.status', type: text, mode: value}
+  - {path: 'specs[*].condenser_spec.source', type: text, mode: value}
+  - {path: 'specs[*].condenser_spec.note', type: text, mode: value}
+  - {path: 'specs[*].condenser_spec.flow', type: quantity, mode: value, note: 'A mass, molar or volume flow.'}
+  - {path: 'specs[*].reboiler_spec', type: mapping, mode: value}
+  - {path: 'specs[*].reboiler_spec.provenance', type: text, mode: value}
+  - {path: 'specs[*].reboiler_spec.status', type: text, mode: value}
+  - {path: 'specs[*].reboiler_spec.source', type: text, mode: value}
+  - {path: 'specs[*].reboiler_spec.note', type: text, mode: value}
+  - {path: 'specs[*].reboiler_spec.flow', type: quantity, mode: value, note: 'A mass, molar or volume flow.'}
+  - {path: 'specs[*].side_draws', type: mapping, mode: value, note: 'Column: outlet port -> its draw.'}
+  - {path: 'specs[*].side_draws[*]', type: mapping, mode: value}
+  - {path: 'specs[*].side_draws[*].provenance', type: text, mode: value}
+  - {path: 'specs[*].side_draws[*].status', type: text, mode: value}
+  - {path: 'specs[*].side_draws[*].source', type: text, mode: value}
+  - {path: 'specs[*].side_draws[*].note', type: text, mode: value}
+  - {path: 'specs[*].side_draws[*].stage', type: number, mode: value}
+  - {path: 'specs[*].side_draws[*].phase', type: text, mode: value}
+  - {path: 'specs[*].side_draws[*].flow', type: quantity, mode: value, note: 'A mass, molar or volume flow.'}
+  - {path: 'specs[*].heat_integration', type: mapping, mode: value}
+  - path: specs[*].heat_integration.condenser_of
+    type: id
+    of: ['process#ProcessSteps[*]']
+    mode: value
+    note: The column whose condenser is this column's reboiler.
+  - {path: 'specs[*].basis_source', type: text, mode: value, note: Where a specified unit's figures (recoveries) come from.}
+  - {path: 'specs[*].operating_basis', type: text, mode: value, note: The conditions the figures hold for.}
+  - {path: exclude, type: list, mode: value, note: 'Steps left out of the simulation: streams from them are feeds, streams into them products.'}
+  - path: exclude[*]
+    type: id
+    of: ['process#ProcessSteps[*]']
+    mode: value
+  - {path: tear_streams, type: list, mode: value}
+  - path: tear_streams[*]
+    type: id
+    of: ['process#ProcessConnections[*]']
+    mode: value
+  - {path: guesses, type: mapping, mode: value, note: Tear stream id -> its first guess.}
+  - {path: 'guesses[*]', type: mapping, mode: value}
+  - {path: 'guesses[*].provenance', type: text, mode: value}
+  - {path: 'guesses[*].status', type: text, mode: value}
+  - {path: 'guesses[*].source', type: text, mode: value}
+  - {path: 'guesses[*].note', type: text, mode: value}
+  - {path: 'guesses[*].temperature', type: quantity, dimension: temperature, mode: value}
+  - {path: 'guesses[*].pressure', type: quantity, dimension: pressure, mode: value}
+  - {path: 'guesses[*].flow', type: quantity, mode: value, note: 'A mass, molar or volume flow.'}
+  - {path: 'guesses[*].composition', type: composition, mode: value}
+  - {path: convergence, type: mapping, mode: value}
+  - {path: convergence.method, type: text, mode: value}
+  - {path: convergence.max_iterations, type: number, mode: value}
+  - {path: convergence.damping, type: number, mode: value, note: 'Substitution: the share of the step to the new iterate taken.'}
+  - {path: convergence.tolerance, type: mapping, mode: value}
+  - {path: convergence.tolerance.abs, type: quantity, mode: value, note: A mass or molar flow.}
+  - {path: convergence.tolerance.rel, type: number, mode: value}
+  - {path: min_approach, type: quantity, dimension: temperature_difference, mode: value, note: The least temperature difference every simulated exchanger is checked against; a step's own overrides it.}
+  - {path: material_states, type: mapping, mode: value}
+  - {path: 'material_states[*]', type: mapping, mode: value}
+  - {path: 'material_states[*].provenance', type: text, mode: value}
+  - {path: 'material_states[*].status', type: text, mode: value}
+  - {path: 'material_states[*].source', type: text, mode: value}
+  - {path: 'material_states[*].note', type: text, mode: value}
+  - {path: 'material_states[*].Temperature', standard: pac-process profile (PaC.Temperature), type: quantity, dimension: temperature, mode: value_or_ref}
+  - {path: 'material_states[*].Pressure', standard: pac-process profile (PaC.Pressure), type: quantity, dimension: pressure, mode: value_or_ref}
+  - {path: 'material_states[*].MeanHeatCapacity', standard: pac-process profile (PaC.MeanHeatCapacity), type: quantity, dimension: specific_heat_capacity, mode: value}
+  - {path: reactions, type: mapping, mode: value}
+  - {path: 'reactions[*]', type: list, mode: value}
+  - {path: 'reactions[*][*]', type: mapping, mode: value}
+  - {path: 'reactions[*][*].provenance', type: text, mode: value}
+  - {path: 'reactions[*][*].status', type: text, mode: value}
+  - {path: 'reactions[*][*].source', type: text, mode: value}
+  - {path: 'reactions[*][*].note', type: text, mode: value}
+  - {path: 'reactions[*][*].id', type: text, mode: value}
+  - {path: 'reactions[*][*].Description', standard: pac-process profile (PaC.Description), type: text, mode: value}
+  - {path: 'reactions[*][*].Stoichiometry', standard: pac-process profile (PaC.Stoichiometry), type: mapping, mode: value}
+  - {path: 'reactions[*][*].Stoichiometry.basis', type: text, mode: value}
+  - {path: 'reactions[*][*].Stoichiometry.coefficients', type: mapping, mode: value, note: Component id -> coefficient.}
+  - {path: 'reactions[*][*].Stoichiometry.coefficients[*]', type: number, mode: value}
+  - path: reactions[*][*].key_component
+    type: id
+    of: ['components#components[*]']
+    mode: value
+    note: The component Conversion refers to.
+  - {path: 'reactions[*][*].Conversion', standard: pac-process profile (PaC.Conversion), type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'reactions[*][*].ReactedAmount', standard: pac-process profile (PaC.ReactedAmount), type: quantity, mode: value, note: A mass or molar flow.}
+  - {path: 'reactions[*][*].HeatOfReaction', standard: pac-process profile (PaC.HeatOfReaction), type: quantity, dimension: molar_energy, mode: value}
+  - {path: 'reactions[*][*].Catalyst', standard: pac-process profile (PaC.Catalyst), type: mapping, mode: value}
+  - path: reactions[*][*].Catalyst.MaterialReference
+    standard: pac-process profile (PaC.MaterialReference)
+    type: id
+    of: ['design_basis#MaterialDefinition[*]']
+    mode: value
+  - {path: 'reactions[*][*].Catalyst.Amount', standard: pac-process profile (PaC.Amount), type: quantity, dimension: mass, mode: value}

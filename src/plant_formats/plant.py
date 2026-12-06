@@ -12,7 +12,9 @@ and the document order that makes "references point upstream only" a check::
     order: [design_basis, process, pid, datasheets, layout, safety]
 
 Every YAML document is loaded; one with a ``schema: pac/...`` header is also validated as its
-format. A document without a header (a tool's own file, during migration) is still searched for
+format. Checks that need several documents (a component a composition names, a tag in a list)
+live with their format: a module declares them in ``PLANT_CHECKS``, a list of functions taking
+the loaded documents (alias -> (file, data, line map)) and returning findings. A document without a header (a tool's own file, during migration) is still searched for
 references, so a plant can adopt the manifest before its files move to the shared formats.
 """
 
@@ -132,7 +134,23 @@ def validate_plant(manifest: FsPath, plant: Plant) -> list[Finding]:
                     Finding(file, line, "error", "pac.ref-downstream", f"{where}: {exc}",
                             "move the value upstream, or derive it instead of referring to it", (), path)
                 )
+    for check in plant_checks():
+        findings.extend(check(loaded))
     return findings
+
+
+def plant_checks() -> list[Any]:
+    """Every cross-document check the format modules declare in ``PLANT_CHECKS``."""
+    import importlib
+    import pkgutil
+
+    import plant_formats
+
+    checks: list[Any] = []
+    for module_info in pkgutil.iter_modules(plant_formats.__path__):
+        module = importlib.import_module(f"plant_formats.{module_info.name}")
+        checks.extend(getattr(module, "PLANT_CHECKS", []))
+    return checks
 
 
 FORMATS = {"plant": {"0.1": Plant}}

@@ -1,0 +1,5 @@
+schema: pac/components/0.1
+provenance: given
+components:
+  - id: water
+    label: Water

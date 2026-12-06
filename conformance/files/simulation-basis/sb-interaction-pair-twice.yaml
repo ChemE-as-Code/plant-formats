@@ -1,0 +1,7 @@
+schema: pac/simulation-basis/0.2
+provenance: assumed
+property_method:
+  model: Peng-Robinson
+  interaction_parameters:
+    - {components: [argon, oxygen], kij: {value: 0.0143, unit: "1"}}
+    - {components: [oxygen, argon], kij: {value: 0.0107, unit: "1"}}

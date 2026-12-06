@@ -1,0 +1,5 @@
+schema: pac/simulation-basis/0.2
+provenance: assumed
+specs:
+  P101:
+    outlet_pressure: {value: 4, unit: bar}

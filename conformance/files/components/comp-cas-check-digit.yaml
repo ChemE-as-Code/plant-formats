@@ -1,0 +1,4 @@
+schema: pac/components/0.1
+provenance: given
+components:
+  - {id: water, Label: Water, CASRegistryNumber: 7732-18-4}

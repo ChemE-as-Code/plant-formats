@@ -34,8 +34,9 @@ How a format family is added to plant-formats, so every format reads and checks 
   Ids are unique in their list; check it in a model validator.
 - **Modes.** A field computed from other files is `meta(mode="derived")` and refused in source
   files. A field that is usually a reference is `mode="ref"` or `"value_or_ref"`.
-- **Single-file rules in the model; cross-file rules** (a reference's target, a tag in two files)
-  in `plant.py`'s checks.
+- **Single-file rules in the model; cross-file rules** (a component a composition names, a tag
+  in a list) as functions in the format's module, declared in `PLANT_CHECKS = [...]`; the plant
+  validator runs them with the loaded documents (alias -> (file, data, line map)).
 - **Rule ids** in findings are `pac.<what>`; reuse the core ones (`pac.value-invalid`,
   `pac.field-unknown`, ...) unless a rule needs its own id, then add it to the spec's rule table.
 

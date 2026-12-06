@@ -1,0 +1,5 @@
+schema: pac/simulation-basis/0.2
+provenance: assumed
+cases:
+  - {id: design, default: true}
+  - {id: winter, default: true}

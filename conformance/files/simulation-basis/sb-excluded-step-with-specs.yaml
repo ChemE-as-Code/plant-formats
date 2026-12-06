@@ -1,0 +1,5 @@
+schema: pac/simulation-basis/0.2
+provenance: assumed
+exclude: [C1102]
+specs:
+  C1102: {outlet_temperature: {value: 12, unit: Cel}}

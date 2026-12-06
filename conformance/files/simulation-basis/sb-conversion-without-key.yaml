@@ -1,0 +1,6 @@
+schema: pac/simulation-basis/0.2
+provenance: assumed
+reactions:
+  R101:
+    - id: rx_main
+      Conversion: {value: 0.95, unit: "1"}

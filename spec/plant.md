@@ -46,6 +46,7 @@ Documents that are not YAML (DEXPI XML, IFC) can be declared; they are checked f
 | `pac.document-missing` | error | A declared document does not exist |
 | `pac.ref-unresolved` | error | A reference names an undeclared alias, a non-YAML document, or a path with nothing at it |
 | `pac.ref-downstream` | error | A reference points to a document later in `order` |
+| `pac.component-unknown` | error (warning in a file without a header) | A composition or other component-keyed value names a component the plant's `pac/components` list does not declare |
 
 Not yet checked: that a reference's target has the type the field declares (it needs the format of
 the referring field), and that tags match the plant's `tagging.yaml` across documents.

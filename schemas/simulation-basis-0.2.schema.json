@@ -1,0 +1,2328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/simulation-basis-0.2.schema.json",
+  "title": "SimulationBasis",
+  "$defs": {
+    "CapeOpenPackage": {
+      "additionalProperties": false,
+      "description": "A CAPE-OPEN Thermo property package that provides the method, where a simulator loads it\nthrough CAPE-OPEN instead of its own package. Optional: the method stays the source.",
+      "properties": {
+        "package": {
+          "description": "The property package's name, as its manager lists it.",
+          "title": "Package",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CAPE-OPEN Thermo 1.1"
+          }
+        },
+        "manager": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The property package manager (its name).",
+          "title": "Manager",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CAPE-OPEN Thermo 1.1"
+          }
+        },
+        "prog_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ProgID of the manager or the package.",
+          "title": "Prog Id",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CAPE-OPEN (COM ProgID)"
+          }
+        },
+        "clsid": {
+          "anyOf": [
+            {
+              "pattern": "^\\{?[0-9A-Fa-f]{8}-([0-9A-Fa-f]{4}-){3}[0-9A-Fa-f]{12}\\}?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clsid",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CAPE-OPEN (COM CLSID)"
+          }
+        },
+        "thermo_version": {
+          "default": "1.1",
+          "enum": [
+            "1.0",
+            "1.1"
+          ],
+          "title": "Thermo Version",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CAPE-OPEN Thermo"
+          }
+        }
+      },
+      "required": [
+        "package"
+      ],
+      "title": "CapeOpenPackage",
+      "type": "object"
+    },
+    "Case": {
+      "additionalProperties": false,
+      "description": "An operating or design case: the operating point a value or a simulation run belongs to\n(a quantity names it in ``case``).",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "design",
+                "operating",
+                "turndown",
+                "start-up",
+                "upset",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "default": {
+          "type": "boolean",
+          "default": false,
+          "description": "The case a value without `case` belongs to.",
+          "x-pac": {
+            "mode": "value"
+          },
+          "title": "Default"
+        },
+        "capacity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The case's rate, e.g. {value: 500, unit: t/d}, or a reference to the design basis.",
+          "title": "Capacity",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Case",
+      "type": "object"
+    },
+    "CatalystData": {
+      "additionalProperties": false,
+      "properties": {
+        "MaterialReference": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Materialreference",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "design_basis#MaterialDefinition[*]"
+            ],
+            "standard": "pac-process profile (PaC.MaterialReference)"
+          }
+        },
+        "Amount": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "mass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "pac-process profile (PaC.Amount)"
+          }
+        }
+      },
+      "required": [
+        "MaterialReference"
+      ],
+      "title": "CatalystData",
+      "type": "object"
+    },
+    "Composition": {
+      "additionalProperties": false,
+      "description": "Fractions keyed by component id. They sum to 1 (or 100 with unit ``%``) within\n``COMPOSITION_TOLERANCE``; that the keys exist in the component list is a cross-file check.",
+      "properties": {
+        "basis": {
+          "enum": [
+            "mass",
+            "mole"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "unit": {
+          "default": "1",
+          "enum": [
+            "1",
+            "%"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "values": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_]*$": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "title": "Values",
+          "type": "object"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "basis",
+        "values"
+      ],
+      "title": "Composition",
+      "type": "object"
+    },
+    "Convergence": {
+      "additionalProperties": false,
+      "description": "How the torn loops are converged.",
+      "properties": {
+        "method": {
+          "default": "wegstein",
+          "enum": [
+            "substitution",
+            "wegstein",
+            "broyden",
+            "newton"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "max_iterations": {
+          "default": 100,
+          "minimum": 1,
+          "title": "Max Iterations",
+          "type": "integer"
+        },
+        "damping": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Substitution: the share of the step to the new iterate taken.",
+          "title": "Damping",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "tolerance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConvergenceTolerance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Convergence",
+      "type": "object"
+    },
+    "ConvergenceTolerance": {
+      "additionalProperties": false,
+      "description": "``|x_new - x| <= abs + rel * |x|`` per component flow of every tear stream.",
+      "properties": {
+        "abs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A mass or molar flow.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "rel": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rel"
+        }
+      },
+      "title": "ConvergenceTolerance",
+      "type": "object"
+    },
+    "FlowSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "flow": {
+          "$ref": "#/$defs/Quantity",
+          "description": "A mass, molar or volume flow.",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "flow"
+      ],
+      "title": "FlowSpec",
+      "type": "object"
+    },
+    "Guess": {
+      "additionalProperties": false,
+      "description": "A tear stream's first guess: never a stream value.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "temperature"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "flow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A mass, molar or volume flow.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "composition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Composition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Guess",
+      "type": "object"
+    },
+    "HeatIntegration": {
+      "additionalProperties": false,
+      "properties": {
+        "condenser_of": {
+          "description": "The column whose condenser is this column's reboiler.",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.\\-]*$",
+          "title": "Condenser Of",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "process#ProcessSteps[*]"
+            ]
+          }
+        }
+      },
+      "required": [
+        "condenser_of"
+      ],
+      "title": "HeatIntegration",
+      "type": "object"
+    },
+    "InteractionParameter": {
+      "additionalProperties": false,
+      "description": "A binary interaction parameter of the method's equation of state, where the package's own\nvalue is not the one to use.",
+      "properties": {
+        "components": {
+          "description": "The two component ids.",
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Components",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "components#components[*]"
+            ]
+          }
+        },
+        "kij": {
+          "$ref": "#/$defs/Quantity",
+          "description": "The same in both orders.",
+          "x-dimension": "dimensionless",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "components",
+        "kij"
+      ],
+      "title": "InteractionParameter",
+      "type": "object"
+    },
+    "MaterialStateData": {
+      "additionalProperties": false,
+      "description": "What a material state of the process model holds where no stream gives it (PaC 0.1). A\nlist holds one value per scope, e.g. ``scope: operating`` and ``scope: design``.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "Temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "temperature"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Quantity",
+                    "x-dimension": "temperature"
+                  },
+                  {
+                    "$ref": "#/$defs/Ref"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature",
+          "x-pac": {
+            "mode": "value",
+            "standard": "pac-process profile (PaC.Temperature)"
+          }
+        },
+        "Pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Quantity",
+                    "x-dimension": "pressure"
+                  },
+                  {
+                    "$ref": "#/$defs/Ref"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pressure",
+          "x-pac": {
+            "mode": "value",
+            "standard": "pac-process profile (PaC.Pressure)"
+          }
+        },
+        "MeanHeatCapacity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "specific_heat_capacity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "pac-process profile (PaC.MeanHeatCapacity)"
+          }
+        }
+      },
+      "title": "MaterialStateData",
+      "type": "object"
+    },
+    "MethodSelection": {
+      "additionalProperties": false,
+      "description": "Why this method: the facts a selection rule takes (pressure, polarity, electrolytes, ...),\nand the reason a method the rule does not recommend is used anyway.",
+      "properties": {
+        "facts": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Quantity"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "description": "A value with a unit is a quantity, e.g. pressure_max: {value: 31, unit: bar{a}}.",
+          "title": "Facts",
+          "type": "object",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "substitution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why the method is used although the selection did not recommend it, and who accepted it.",
+          "title": "Substitution",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "title": "MethodSelection",
+      "type": "object"
+    },
+    "PropertyMethod": {
+      "additionalProperties": false,
+      "description": "The thermodynamic method the simulation uses.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "model": {
+          "description": "The thermodynamic model, e.g. Peng-Robinson, NRTL, IAPWS-95.",
+          "title": "Model",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "package": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The simulator's property package name, e.g. 'Peng-Robinson (PR)'.",
+          "title": "Package",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "phase_models": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Per property (vle, liquid_density, enthalpy, ...) the model used.",
+          "title": "Phase Models",
+          "type": "object",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "compounds": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Component id (of the plant's component list) -> the simulator's compound name, where the CAS number does not find it.",
+          "title": "Compounds",
+          "type": "object",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "interaction_parameters": {
+          "items": {
+            "$ref": "#/$defs/InteractionParameter"
+          },
+          "title": "Interaction Parameters",
+          "type": "array"
+        },
+        "selection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MethodSelection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cape_open": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CapeOpenPackage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CAPE-OPEN Thermo 1.1"
+          }
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "PropertyMethod",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A value with its unit and where it came from.\n\n``provenance`` and ``status`` may be left out when an enclosing object or the document\nstates them; the validator then applies the nearest one, and reports a quantity that has\nnone. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Limits that belong to the value (operating window, design envelope), in its unit.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "Reaction": {
+      "additionalProperties": false,
+      "description": "A reaction of a reacting step (DEXPI ReactingChemicals), after PaC 0.1.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "pac-process profile (PaC.Description)"
+          }
+        },
+        "Stoichiometry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StoichiometryData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "pac-process profile (PaC.Stoichiometry)"
+          }
+        },
+        "key_component": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The component Conversion refers to.",
+          "title": "Key Component",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "components#components[*]"
+            ]
+          }
+        },
+        "Conversion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "pac-process profile (PaC.Conversion)"
+          }
+        },
+        "ReactedAmount": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A mass or molar flow.",
+          "x-pac": {
+            "mode": "value",
+            "standard": "pac-process profile (PaC.ReactedAmount)"
+          }
+        },
+        "HeatOfReaction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "molar_energy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "pac-process profile (PaC.HeatOfReaction)"
+          }
+        },
+        "Catalyst": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CatalystData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "pac-process profile (PaC.Catalyst)"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Reaction",
+      "type": "object"
+    },
+    "Ref": {
+      "additionalProperties": false,
+      "description": "A reference to a value in another document: ``{ref: \"<alias>#<path>\"}``.\n\nThe alias is declared in the plant manifest; the path walks keys (``climate.wind``), quoted\nkeys (``'upper limit site ambient temperature'``), id selectors (``bunds[bd_tanks]``) and\nfilters (``lines[Fluid=steam]``). See ``plant_formats.refs``.",
+      "properties": {
+        "ref": {
+          "pattern": "^[a-z][a-z0-9_-]*#.+$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "title": "Ref",
+      "type": "object"
+    },
+    "SideDraw": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "stage": {
+          "minimum": 1,
+          "title": "Stage",
+          "type": "integer"
+        },
+        "phase": {
+          "enum": [
+            "liquid",
+            "vapor"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "flow": {
+          "$ref": "#/$defs/Quantity",
+          "description": "A mass, molar or volume flow.",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "stage",
+        "phase",
+        "flow"
+      ],
+      "title": "SideDraw",
+      "type": "object"
+    },
+    "StepSpec": {
+      "additionalProperties": false,
+      "description": "What a process step's model fixes. The step is the key, an id of the process model; port\nkeys name the step's ports. Every value is a quantity; counts (stages) are integers.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The simulator's unit model where the DEXPI class does not say it: heater, expander, component_separator, ...",
+          "title": "Unit",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "outlet_pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "outlet_temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "temperature"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pressure_drop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure_difference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "duty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "power"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "efficiency": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Isentropic, of a compressor, pump or expander.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "drive_efficiency": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stages": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Column stages, or compressor stages with intercooling.",
+          "title": "Stages",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "min_approach": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "temperature_difference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "outlet_temperatures": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Quantity",
+            "x-dimension": "temperature"
+          },
+          "description": "Per side, keyed by its inlet port (or the outlet of a single-outlet step). A port id of the step in the process model.",
+          "title": "Outlet Temperatures",
+          "type": "object",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "pressure_drops": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Quantity",
+            "x-dimension": "pressure_difference"
+          },
+          "description": "Per inlet port. A port id of the step in the process model.",
+          "title": "Pressure Drops",
+          "type": "object",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "pairs": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Exchanger: inlet port -> its outlet port.",
+          "title": "Pairs",
+          "type": "object",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "split": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Quantity",
+            "x-dimension": "dimensionless"
+          },
+          "description": "Splitter: outlet port -> its share of the inlet.",
+          "title": "Split",
+          "type": "object",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "recoveries": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Quantity",
+            "x-dimension": "dimensionless"
+          },
+          "description": "Component separator: component id -> the share leaving by recovery_outlet.",
+          "title": "Recoveries",
+          "type": "object",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "components#components[*]"
+            ]
+          }
+        },
+        "recovery_outlet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A port id of the step in the process model.",
+          "title": "Recovery Outlet",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "feed_stage": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feed Stage"
+        },
+        "feed_stages": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Column: inlet port -> stage.",
+          "title": "Feed Stages",
+          "type": "object",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "condenser": {
+          "anyOf": [
+            {
+              "enum": [
+                "total",
+                "partial",
+                "none"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condenser"
+        },
+        "reboiler": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reboiler"
+        },
+        "condenser_pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reboiler_pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reflux_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Actual, L/D.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "vapor_flow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Partial condenser: the vapour product's flow.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "condenser_spec": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FlowSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reboiler_spec": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FlowSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "side_draws": {
+          "additionalProperties": {
+            "$ref": "#/$defs/SideDraw"
+          },
+          "description": "Column: outlet port -> its draw.",
+          "title": "Side Draws",
+          "type": "object",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "heat_integration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HeatIntegration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "basis_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where a specified unit's figures (recoveries) come from.",
+          "title": "Basis Source",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "operating_basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The conditions the figures hold for.",
+          "title": "Operating Basis",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "title": "StepSpec",
+      "type": "object"
+    },
+    "StoichiometryData": {
+      "additionalProperties": false,
+      "description": "Per component id its coefficient: negative consumed, positive formed.",
+      "properties": {
+        "basis": {
+          "default": "mole",
+          "enum": [
+            "mole",
+            "mass"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "coefficients": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Component id -> coefficient.",
+          "title": "Coefficients",
+          "type": "object",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "components#components[*]"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coefficients"
+      ],
+      "title": "StoichiometryData",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
+      "properties": {
+        "distribution": {
+          "enum": [
+            "normal",
+            "lognormal",
+            "uniform",
+            "triangular"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "relative": {
+          "default": true,
+          "title": "Relative",
+          "type": "boolean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "gsd2": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gsd2"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the uncertainty comes from (evidence, pedigree, source).",
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A plant's simulation basis (``simulation-basis.yaml``), profile ``pac-process``.",
+  "properties": {
+    "schema": {
+      "const": "pac/simulation-basis/0.2",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "simulator": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The simulator the basis was written for, e.g. dwsim, aspen-plus, idaes; any CAPE-OPEN simulator reads the same basis.",
+      "title": "Simulator",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "property_method": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PropertyMethod"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "x-pac": {
+        "mode": "value",
+        "standard": "pac-process profile; CAPE-OPEN Thermo 1.1 for cape_open"
+      }
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/Case"
+      },
+      "title": "Cases",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "pac-process profile"
+      }
+    },
+    "specs": {
+      "additionalProperties": {
+        "$ref": "#/$defs/StepSpec"
+      },
+      "title": "Specs",
+      "type": "object",
+      "x-pac": {
+        "mode": "value",
+        "of": [
+          "process#ProcessSteps[*]"
+        ],
+        "standard": "pac-process profile (by the process model's ProcessSteps ids)"
+      }
+    },
+    "exclude": {
+      "description": "Steps left out of the simulation: streams from them are feeds, streams into them products.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Exclude",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "of": [
+          "process#ProcessSteps[*]"
+        ],
+        "standard": "pac-process profile"
+      }
+    },
+    "tear_streams": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tear Streams",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "of": [
+          "process#ProcessConnections[*]"
+        ],
+        "standard": "pac-process profile (by the process model's stream ids)"
+      }
+    },
+    "guesses": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Guess"
+      },
+      "description": "Tear stream id -> its first guess.",
+      "title": "Guesses",
+      "type": "object",
+      "x-pac": {
+        "mode": "value",
+        "of": [
+          "process#ProcessConnections[*]"
+        ],
+        "standard": "pac-process profile"
+      }
+    },
+    "convergence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Convergence"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "x-pac": {
+        "mode": "value",
+        "standard": "pac-process profile"
+      }
+    },
+    "min_approach": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "temperature_difference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The least temperature difference every simulated exchanger is checked against; a step's own overrides it.",
+      "x-pac": {
+        "mode": "value",
+        "standard": "pac-process profile"
+      }
+    },
+    "material_states": {
+      "additionalProperties": {
+        "$ref": "#/$defs/MaterialStateData"
+      },
+      "title": "Material States",
+      "type": "object",
+      "x-pac": {
+        "mode": "value",
+        "of": [
+          "process#MaterialStates[*]"
+        ],
+        "standard": "pac-process profile (by the process model's MaterialStates ids)"
+      }
+    },
+    "reactions": {
+      "additionalProperties": {
+        "items": {
+          "$ref": "#/$defs/Reaction"
+        },
+        "type": "array"
+      },
+      "title": "Reactions",
+      "type": "object",
+      "x-pac": {
+        "mode": "value",
+        "of": [
+          "process#ProcessSteps[*]"
+        ],
+        "standard": "pac-process profile (by the process model's ReactingChemicals step ids)"
+      }
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}
