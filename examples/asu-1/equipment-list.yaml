@@ -1,0 +1,131 @@
+# ASU-1 equipment list, 13 of its 40 items, in pac/equipment-list/0.1.
+# From the ChemE-as-Code process library (processes/asu-1/equipment/equipment-list.yaml), CC BY 4.0; see README.md.
+#
+# The P&ID (still DEXPI XML drawn from the library's own files) is not DEXPI YAML yet, so this list
+# is where the tags, classes and design conditions are written (no `pid:`). Design conditions are
+# concept values (ASSUMED in the library). Cryogenic items state their minimum design temperature;
+# the library gives a maximum only for some of them.
+schema: pac/equipment-list/0.1
+provenance: assumed
+description: Tags per the plant's tagging.yaml (decision D-007); DEXPI 2.0.1 class and attribute names.
+
+equipment:
+  # ---- P-01 main air compressor and precooling
+  - id: eq_f1101
+    TagName: F-1101
+    type: GasFilter
+    EquipmentDescription: MAC inlet air filter
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 0.1, unit: "bar{g}", origin: estimate}
+    UpperLimitDesignTemperature: {value: 50, unit: Cel, origin: estimate}
+    MaterialOfConstructionCode: CS galvanized
+    note: Self-cleaning pulse-jet cartridges, rated 90,000 Nm3/h (design 85,840 Nm3/h dry air, D-066).
+  - id: eq_k1101
+    TagName: K-1101
+    type: CentrifugalCompressor
+    EquipmentDescription: Main air compressor (MAC)
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 8, unit: "bar{g}", origin: estimate}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel, origin: estimate}
+    MaterialOfConstructionCode: CS / SS impellers
+    note: Integrally geared, 3 stages, IGV and anti-surge blow-off.
+  - id: eq_e1103
+    TagName: E-1103
+    type: TubularHeatExchanger
+    EquipmentDescription: MAC aftercooler
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 8, unit: "bar{g}", origin: estimate}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel, origin: estimate}
+    MaterialOfConstructionCode: CS shell / SS tubes
+    note: Air to 40 C; integral moisture separator.
+  - id: eq_c1101
+    TagName: C-1101
+    type: ProcessColumn
+    EquipmentDescription: Direct contact aftercooler (DCAC)
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 8, unit: "bar{g}", origin: estimate}
+    UpperLimitDesignTemperature: {value: 120, unit: Cel, origin: estimate}
+    MaterialOfConstructionCode: CS / SS packing
+  - id: eq_p1101a
+    TagName: P-1101A
+    type: CentrifugalPump
+    EquipmentDescription: DCAC cooling water pump
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}", origin: estimate}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel, origin: estimate}
+    MaterialOfConstructionCode: CS / SS impeller
+  - id: eq_p1101b
+    TagName: P-1101B
+    type: CentrifugalPump
+    EquipmentDescription: DCAC cooling water pump (spare)
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}", origin: estimate}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel, origin: estimate}
+    MaterialOfConstructionCode: CS / SS impeller
+    note: Auto-start standby.
+  # ---- P-02 front-end purification
+  - id: eq_v2101a
+    TagName: V-2101A
+    type: PressureVessel
+    EquipmentDescription: Molecular sieve adsorber A
+    sheet: P-02
+    UpperLimitDesignPressure: {value: 8, unit: "bar{g}", origin: estimate}
+    UpperLimitDesignTemperature: {value: 250, unit: Cel, origin: estimate}
+    LowerLimitDesignTemperature: {value: 0, unit: Cel, origin: estimate}
+    MaterialOfConstructionCode: CS (low-temp impact tested)
+  # ---- P-03 cold box
+  - id: eq_e3101
+    TagName: E-3101
+    type: PlateHeatExchanger
+    EquipmentDescription: Main heat exchanger (brazed aluminium plate-fin)
+    sheet: P-03
+    UpperLimitDesignPressure: {value: 11, unit: "bar{g}", origin: estimate}
+    UpperLimitDesignTemperature: {value: 65, unit: Cel, origin: estimate}
+    LowerLimitDesignTemperature: {value: -196, unit: Cel, origin: estimate}
+    MaterialOfConstructionCode: Aluminium 3003
+    note: O2 service (D-009).
+  - id: eq_c3101
+    TagName: C-3101
+    type: ProcessColumn
+    EquipmentDescription: HP column
+    sheet: P-03
+    UpperLimitDesignPressure: {value: 7, unit: "bar{g}", origin: estimate}
+    LowerLimitDesignTemperature: {value: -196, unit: Cel, origin: estimate}
+    MaterialOfConstructionCode: Aluminium 5083
+  - id: eq_c3102
+    TagName: C-3102
+    type: ProcessColumn
+    EquipmentDescription: LP column
+    sheet: P-03
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}", origin: estimate}
+    LowerLimitDesignTemperature: {value: -196, unit: Cel, origin: estimate}
+    MaterialOfConstructionCode: Aluminium 5083
+    note: Stands on C-3101; the condenser-reboiler E-3103 in its sump.
+  # ---- P-04 products, storage and backup
+  - id: eq_k4101
+    TagName: K-4101
+    type: CentrifugalCompressor
+    EquipmentDescription: GOX compressor
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 34, unit: "bar{g}", origin: design-rule, description: above the 30 bar(g) delivery pressure}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel, origin: estimate}
+    MaterialOfConstructionCode: SS / Monel / copper alloys
+    note: Oil-free, dry gas seals with N2 buffer, 5 stages.
+  - id: eq_t4101
+    TagName: T-4101
+    type: Tank
+    EquipmentDescription: LOX storage tank
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 0.5, unit: "bar{g}", origin: estimate}
+    LowerLimitDesignTemperature: {value: -196, unit: Cel, origin: estimate}
+    MaterialOfConstructionCode: SS inner / CS outer
+    note: Flat-bottom, double wall, perlite insulation.
+  - id: eq_p4101a
+    TagName: P-4101A
+    type: CentrifugalPump
+    EquipmentDescription: LOX backup pump
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 40, unit: "bar{g}", origin: estimate}
+    LowerLimitDesignTemperature: {value: -196, unit: Cel, origin: estimate}
+    MaterialOfConstructionCode: SS / bronze
+    note: Cold standby, O2 service, no oil in wetted parts (D-012).

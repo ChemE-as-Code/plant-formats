@@ -1,0 +1,93 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: pipe-classes
+documents: [pipe_classes]
+schemas: [pac/pipe-classes/0.3]
+
+sections:
+  - {path: description, standard: pac}
+  - {path: classes, standard: DEXPI 2.0.1 class attributes; CFIHOS 2.0 sizes}
+  - {path: insulation, standard: 'DEXPI 2.0.1 InsulationType, InsulationThickness'}
+  - {path: InsulationType, standard: DEXPI 2.0.1}
+  - {path: HeatTracingType, standard: DEXPI 2.0.1}
+  - {path: dead_leg_ratio, standard: pac}
+  - {path: insulation_density, standard: pac}
+  - {path: water_filled, standard: pac}
+  - {path: fluid_density, standard: pac}
+  - {path: fluid_temperature, standard: pac}
+  - {path: fluid_min_temperature, standard: pac}
+  - {path: fluid_upset_temperature, standard: pac}
+  - {path: fluid_upset_min_temperature, standard: pac}
+  - {path: fluid_operating_density, standard: pac}
+  - {path: fluid_velocity_limit, standard: pac}
+  - {path: fluid_normal_volume_factor, standard: pac}
+  - {path: fluid_design_pressure, standard: pac}
+  - {path: fluid_design_temperature, standard: pac}
+  - {path: fluid_utility, standard: pac}
+  - {path: note, standard: pac}
+
+fields:
+  - {path: description, type: text, mode: value}
+  - {path: classes, type: list, mode: value}
+  - {path: 'classes[*]', type: mapping, mode: value}
+  - {path: 'classes[*].PipingClassCode', standard: DEXPI 2.0.1, type: text, mode: value}
+  - {path: 'classes[*].name', type: text, mode: value}
+  - {path: 'classes[*].''pressure rating''', standard: CFIHOS 2.0 property name, type: text, mode: value, note: 'e.g. PN16 (EN 1092-1), Class 300 (ASME B16.5).'}
+  - {path: 'classes[*].MaterialOfConstructionCode', standard: DEXPI 2.0.1, type: text, mode: value}
+  - {path: 'classes[*].standard', type: text, mode: value, note: 'The standards of the pipe, fittings, flanges and gaskets.'}
+  - {path: 'classes[*].services', type: list, mode: value, note: The fluid codes (tagging.yaml fluid_codes) the class serves.}
+  - {path: 'classes[*].services[*]', type: text, mode: value}
+  - {path: 'classes[*].provenance', type: text, mode: value}
+  - {path: 'classes[*].status', type: text, mode: value}
+  - {path: 'classes[*].UpperLimitDesignPressure', standard: DEXPI 2.0.1, type: quantity, dimension: pressure, mode: value}
+  - {path: 'classes[*].UpperLimitDesignTemperature', standard: DEXPI 2.0.1, type: quantity, dimension: temperature, mode: value}
+  - {path: 'classes[*].LowerLimitDesignTemperature', standard: DEXPI 2.0.1, type: quantity, dimension: temperature, mode: value}
+  - {path: 'classes[*].InsulationThickness', standard: DEXPI 2.0.1, type: mapping, mode: value, note: 'By fluid code: the thickness the class''s lines of that fluid get.'}
+  - {path: 'classes[*].InsulationThickness[*]', type: quantity, dimension: length, mode: value}
+  - {path: 'classes[*].sizes', type: list, mode: value}
+  - {path: 'classes[*].sizes[*]', type: mapping, mode: value}
+  - {path: 'classes[*].sizes[*].''nominal diameter''', standard: CFIHOS 2.0 property name, type: number, mode: value, note: 'The DN number (EN ISO 6708): a size code, not a length.'}
+  - {path: 'classes[*].sizes[*].''outside diameter''', standard: CFIHOS 2.0 property name, type: quantity, dimension: length, mode: value}
+  - {path: 'classes[*].sizes[*].''wall thickness''', standard: CFIHOS 2.0 property name, type: quantity, dimension: length, mode: value}
+  - {path: 'classes[*].vacuum', mode: value, note: 'PaC routing geometry; not modelled in 0.3, accepted as written.'}
+  - {path: 'classes[*].joints', mode: value, note: 'PaC routing geometry; not modelled in 0.3, accepted as written.'}
+  - {path: 'classes[*].bend_radius_factor', mode: value, note: 'PaC routing geometry; not modelled in 0.3, accepted as written.'}
+  - {path: 'classes[*].tee_ce_factor', mode: value, note: 'PaC routing geometry; not modelled in 0.3, accepted as written.'}
+  - {path: 'classes[*].min_gap_mm', mode: value, note: 'PaC routing geometry; not modelled in 0.3, accepted as written. A unit in the key: to become a quantity.'}
+  - {path: 'classes[*].min_straight_mm', mode: value, note: 'PaC routing geometry; not modelled in 0.3, accepted as written. A unit in the key: to become a quantity.'}
+  - {path: 'classes[*].end_fitting_mm', mode: value, note: 'PaC routing geometry; not modelled in 0.3, accepted as written. A unit in the key: to become a quantity.'}
+  - {path: 'classes[*].max_span_m', mode: value, note: 'PaC routing geometry; not modelled in 0.3, accepted as written. A unit in the key: to become a quantity.'}
+  - {path: 'classes[*].face-to-face', standard: EN 558, mode: value, note: 'PaC routing geometry; not modelled in 0.3, accepted as written.'}
+  - {path: 'classes[*].''dry weight''', standard: CFIHOS 2.0 property name, mode: value, note: 'PaC routing geometry; not modelled in 0.3, accepted as written.'}
+  - {path: 'classes[*].catalogues', mode: value, note: 'PaC routing geometry; not modelled in 0.3, accepted as written.'}
+  - {path: insulation, type: list, mode: value}
+  - {path: 'insulation[*]', type: mapping, mode: value}
+  - {path: 'insulation[*].id', type: text, mode: value}
+  - {path: 'insulation[*].InsulationType', standard: DEXPI 2.0.1, type: text, mode: value, note: The name lines write in their InsulationType.}
+  - {path: 'insulation[*].purpose', type: text, mode: value}
+  - {path: 'insulation[*].thickness', type: list, mode: value}
+  - {path: 'insulation[*].thickness[*]', type: mapping, mode: value}
+  - {path: 'insulation[*].thickness[*].max_nominal_diameter', type: number, mode: value, note: Up to and including this DN; the last rule has none.}
+  - {path: 'insulation[*].thickness[*].InsulationThickness', standard: DEXPI 2.0.1, type: quantity, dimension: length, mode: value}
+  - {path: 'insulation[*].provenance', type: text, mode: value}
+  - {path: 'insulation[*].status', type: text, mode: value}
+  - {path: 'insulation[*].note', type: text, mode: value}
+  - {path: InsulationType, type: mapping, mode: value, note: 'By fluid code: the lines'' default insulation type.'}
+  - {path: 'InsulationType[*]', type: text, mode: value}
+  - {path: HeatTracingType, type: mapping, mode: value, note: 'By fluid code: the lines'' default heat tracing.'}
+  - {path: 'HeatTracingType[*]', type: text, mode: value}
+  - {path: dead_leg_ratio, mode: value, note: PaC (ASME BPE's L/D); accepted as written.}
+  - {path: insulation_density, mode: value, note: PaC; accepted as written.}
+  - {path: water_filled, mode: value, note: PaC; accepted as written.}
+  - {path: fluid_density, mode: value, note: 'PaC: per fluid code, the defaults of its lines; accepted as written.'}
+  - {path: fluid_temperature, mode: value, note: 'PaC: per fluid code, the defaults of its lines; accepted as written.'}
+  - {path: fluid_min_temperature, mode: value, note: 'PaC: per fluid code, the defaults of its lines; accepted as written.'}
+  - {path: fluid_upset_temperature, mode: value, note: 'PaC: per fluid code, the defaults of its lines; accepted as written.'}
+  - {path: fluid_upset_min_temperature, mode: value, note: 'PaC: per fluid code, the defaults of its lines; accepted as written.'}
+  - {path: fluid_operating_density, mode: value, note: 'PaC: per fluid code, the defaults of its lines; accepted as written.'}
+  - {path: fluid_velocity_limit, mode: value, note: 'PaC: per fluid code, the defaults of its lines; accepted as written.'}
+  - {path: fluid_normal_volume_factor, mode: value, note: 'PaC: per fluid code, the defaults of its lines; accepted as written.'}
+  - {path: fluid_design_pressure, mode: value, note: 'PaC: per fluid code, the defaults of its lines; accepted as written.'}
+  - {path: fluid_design_temperature, mode: value, note: 'PaC: per fluid code, the defaults of its lines; accepted as written.'}
+  - {path: fluid_utility, mode: value, note: 'PaC: per fluid code, the defaults of its lines; accepted as written.'}
+  - {path: note, type: text, mode: value}

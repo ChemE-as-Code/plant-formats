@@ -1,0 +1,4 @@
+# A set point is a quantity: a bare number has no unit.
+schema: pac/instrument-list/0.1
+instruments:
+  - {id: in_tic_101, tag: TIC-101, 'set point': 40}

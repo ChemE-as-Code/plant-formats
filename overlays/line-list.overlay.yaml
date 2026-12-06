@@ -1,0 +1,41 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: line-list
+documents: [line_list]
+schemas: [pac/line-list/0.1]
+
+sections:
+  - {path: pid, standard: pac}
+  - {path: description, standard: pac}
+  - {path: lines, standard: DEXPI 2.0.1 PipingNetworkSystem}
+
+fields:
+  - {path: pid, type: text, mode: value, note: 'The alias of the plant''s DEXPI P&ID. Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'}
+  - {path: description, type: text, mode: value}
+  - {path: lines, type: list, mode: value}
+  - {path: 'lines[*]', type: mapping, mode: value}
+  - {path: 'lines[*].id', type: text, mode: value, note: Stable across tag changes; the DEXPI object's id once the P&ID is DEXPI YAML.}
+  - {path: 'lines[*].note', type: text, mode: value}
+  - {path: 'lines[*].LineNumber', standard: DEXPI 2.0.1 PipingNetworkSystem.LineNumber, type: text, mode: value_or_ref, note: 'Checked against tagging.yaml. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'lines[*].FluidCode', standard: DEXPI 2.0.1 FluidCode, type: text, mode: value_or_ref, note: 'One of tagging.yaml''s fluid_codes, the one the line number names. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'lines[*].NominalDiameterRepresentation', standard: DEXPI 2.0.1, type: text, mode: value_or_ref, note: 'e.g. DN150. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'lines[*].PipingClassCode', standard: DEXPI 2.0.1, type: text, mode: value_or_ref, note: 'A class of the plant''s pipe classes. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'lines[*].InsulationType', standard: DEXPI 2.0.1, type: text, mode: value_or_ref, note: 'A type of the plant''s pipe classes; none: bare. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'lines[*].HeatTracingType', standard: DEXPI 2.0.1, type: text, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - path: lines[*].from
+    standard: pac (DEXPI connectivity)
+    type: id
+    of: ['equipment_list#equipment[*]', 'line_list#lines[*]']
+    mode: value_or_ref
+    note: 'An equipment or line id, or battery_limit, atmosphere, drain, road_tanker. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'
+  - path: lines[*].to
+    standard: pac (DEXPI connectivity)
+    type: id
+    of: ['equipment_list#equipment[*]', 'line_list#lines[*]']
+    mode: value_or_ref
+    note: 'As from. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'
+  - {path: 'lines[*].sheet', standard: pac, type: text, mode: value_or_ref, note: 'The P&ID sheet the line starts on. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'lines[*].UpperLimitDesignPressure', standard: DEXPI 2.0.1, type: quantity, dimension: pressure, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'lines[*].UpperLimitDesignTemperature', standard: DEXPI 2.0.1, type: quantity, dimension: temperature, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'lines[*].LowerLimitDesignTemperature', standard: DEXPI 2.0.1, type: quantity, dimension: temperature, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'lines[*].service', type: text, mode: value, note: 'What the line carries, in words.'}

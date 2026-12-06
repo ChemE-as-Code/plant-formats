@@ -1,0 +1,8 @@
+schema: pac/pipe-classes/0.3
+provenance: assumed
+insulation:
+  - id: ins_cold
+    InsulationType: cold (PUR)
+    thickness:
+      - {max_nominal_diameter: 150, InsulationThickness: {value: 100, unit: mm}}
+      - {max_nominal_diameter: 50, InsulationThickness: {value: 80, unit: mm}}

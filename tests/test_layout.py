@@ -44,7 +44,7 @@ items:
 
 def _loaded(*names: str) -> dict[str, tuple[str, object, dict]]:
     out = {}
-    for alias, name in [("tagging", "tagging.yaml"), ("equipment", "equipment.yaml"), *[(n.replace("-", "_").removesuffix(".yaml"), n) for n in names]]:
+    for alias, name in [("tagging", "tagging.yaml"), ("equipment_list", "equipment-list.yaml"), *[(n.replace("-", "_").removesuffix(".yaml"), n) for n in names]]:
         data, lines = load_with_lines((ASU / name).read_text(encoding="utf-8"))
         out[alias] = (name, data, lines)
     return out
@@ -53,6 +53,18 @@ def _loaded(*names: str) -> dict[str, tuple[str, object, dict]]:
 @pytest.mark.parametrize("name", ["layout-concept.yaml", "layout-requirements.yaml", "routing.yaml"])
 def test_example_files_are_clean(name: str) -> None:
     assert validate_text((ASU / name).read_text(encoding="utf-8"), name) == []
+
+
+def test_example_items_agree_with_the_equipment_list() -> None:
+    loaded = _loaded("layout-concept.yaml")
+    listed = {e["id"]: e["TagName"] for e in loaded["equipment_list"][1]["equipment"]}
+    placed = {i.id: i.tag for i in _asu().items}
+    assert len(set(listed) & set(placed)) >= 10
+    assert all(listed[i] == tag for i, tag in placed.items() if i in listed)
+    data = yaml.safe_load((ASU / "layout-concept.yaml").read_text(encoding="utf-8"))
+    data["items"][0]["tag"] = "F-1102"
+    loaded["layout_concept"] = ("layout-concept.yaml", data, {})
+    assert {f.rule for f in layout.cross_file_findings(loaded)} == {"pac.layout-equipment"}
 
 
 def test_example_meets_its_cross_file_rules() -> None:

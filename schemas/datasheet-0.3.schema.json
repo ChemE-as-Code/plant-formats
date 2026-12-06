@@ -1,0 +1,2914 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/datasheet-0.3.schema.json",
+  "title": "Datasheet",
+  "$defs": {
+    "Design": {
+      "additionalProperties": false,
+      "description": "The design conditions. The P&ID owns them (DEXPI chamber attributes): while the P&ID is\nnot DEXPI YAML, the equipment list holds them; either way the datasheet refers to them. A\nvalue written here is the datasheet's own (e.g. a vendor's rating above the design).",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "upper limit design pressure": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "pressure"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper Limit Design Pressure",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "lower limit design pressure": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "pressure"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower Limit Design Pressure",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "upper limit design temperature": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "temperature"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper Limit Design Temperature",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "lower limit design temperature": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "temperature"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower Limit Design Temperature",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "material": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        }
+      },
+      "title": "Design",
+      "type": "object"
+    },
+    "Envelope": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "length": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "width": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        }
+      },
+      "title": "Envelope",
+      "type": "object"
+    },
+    "HazardousArea": {
+      "additionalProperties": false,
+      "description": "The item's Ex marking under CFIHOS names; the designations are IEC 60079-0's.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "explosion protection concept": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The type of protection, e.g. Ex db, Ex eb, Ex ia.",
+          "title": "Explosion Protection Concept",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "explosion protection gas group": {
+          "anyOf": [
+            {
+              "enum": [
+                "IIA",
+                "IIB",
+                "IIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explosion Protection Gas Group",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "explosion protection dust group": {
+          "anyOf": [
+            {
+              "enum": [
+                "IIIA",
+                "IIIB",
+                "IIIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explosion Protection Dust Group",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "explosion protection temperature class": {
+          "anyOf": [
+            {
+              "pattern": "^(T[1-6]|T[0-9]+ ?°C)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "T1..T6, or a dust's T135°C.",
+          "title": "Explosion Protection Temperature Class",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "equipment protection level": {
+          "anyOf": [
+            {
+              "enum": [
+                "Ga",
+                "Gb",
+                "Gc",
+                "Da",
+                "Db",
+                "Dc"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equipment Protection Level",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "hazardous area certification standard": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. IECEx, ATEX",
+          "title": "Hazardous Area Certification Standard",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "converter_rated": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A converter-fed motor certified for converter supply.",
+          "title": "Converter Rated",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "explosion protection zone": {
+          "default": null,
+          "description": "From the hazardous areas.",
+          "title": "Explosion Protection Zone",
+          "x-pac": {
+            "mode": "derived",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        }
+      },
+      "title": "HazardousArea",
+      "type": "object"
+    },
+    "Heads": {
+      "additionalProperties": false,
+      "properties": {
+        "top": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. ellipsoidal_2_1, torispherical, flat, cone_roof",
+          "title": "Top",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "bottom": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bottom"
+        }
+      },
+      "title": "Heads",
+      "type": "object"
+    },
+    "Hydraulic": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "efficiency": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "net positive suction head required": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "normal operating pressure drop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure_difference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A difference: no {g} or {a} (PaC 0.2: dimension pressure).",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        },
+        "self_priming": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Self Priming"
+        },
+        "speed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "frequency"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only for a pump class DEXPI gives no speed (rotary, reciprocating), e.g. /min.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "pressure_drop_cip": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure_difference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "level_datum": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Level Datum",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "curve": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written. The rated flow and head are the P&ID's (DesignVolumeFlowRate, DesignPressureHead).",
+          "title": "Curve",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "min_level": {
+          "default": null,
+          "description": "The process part's low-low level.",
+          "title": "Min Level",
+          "x-pac": {
+            "mode": "derived"
+          }
+        },
+        "operating_pressure": {
+          "default": null,
+          "description": "The process part's normal operating pressure.",
+          "title": "Operating Pressure",
+          "x-pac": {
+            "mode": "derived"
+          }
+        },
+        "saturated": {
+          "default": null,
+          "description": "The process part's.",
+          "title": "Saturated",
+          "x-pac": {
+            "mode": "derived"
+          }
+        }
+      },
+      "title": "Hydraulic",
+      "type": "object"
+    },
+    "Level": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "height": {
+          "$ref": "#/$defs/Quantity",
+          "description": "Above the item's datum (the bottom tangent line or the floor).",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "function": {
+          "enum": [
+            "operating",
+            "alarm",
+            "trip"
+          ],
+          "title": "Function",
+          "type": "string"
+        },
+        "instrument": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The id of the alarm's or trip's instrument (PaC 0.2: its tag).",
+          "title": "Instrument",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "instrument_list#instruments[*]"
+            ]
+          }
+        }
+      },
+      "required": [
+        "name",
+        "height",
+        "function"
+      ],
+      "title": "Level",
+      "type": "object"
+    },
+    "Machine": {
+      "additionalProperties": false,
+      "description": "A machine's rating under CFIHOS names (added in 0.3; PaC 0.2 has motors and electrical).",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "number of stages": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number Of Stages",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "driven unit normal operating shaft power": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "power"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Driven Unit Normal Operating Shaft Power",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "rated output power": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "power"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The driver's rating.",
+          "title": "Rated Output Power",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "normal operating rotational speed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "frequency"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        }
+      },
+      "title": "Machine",
+      "type": "object"
+    },
+    "Mechanical": {
+      "additionalProperties": false,
+      "description": "How the item is built: PaC's mechanical datasheet, CFIHOS names where CFIHOS has them.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "service": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Service"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "design",
+                "vendor_placeholder",
+                "vendor"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "orientation": {
+          "anyOf": [
+            {
+              "enum": [
+                "vertical",
+                "horizontal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orientation",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "nominal tank capacity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "volume"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Added in 0.3.",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "net tank capacity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "volume"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Added in 0.3.",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "design": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Design"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "PaC 0.2: derived, merged from the P&ID; 0.3: references to the design conditions.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "weights": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Weights"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "hydraulic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Hydraulic"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "machine": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Machine"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "envelope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Envelope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "shell": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Shell"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "support": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Support"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "nozzles": {
+          "items": {
+            "$ref": "#/$defs/MechanicalNozzle"
+          },
+          "title": "Nozzles",
+          "type": "array"
+        },
+        "internals": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Internals",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "side_entry_agitators": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Side Entry Agitators",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "structural": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Structural",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "maintenance": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Maintenance",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "tubes": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Tubes",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "motors": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Motors",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "ex_converter": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Ex Converter",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "electrical": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Electrical",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "sides": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Sides",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "head_top": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Head Top",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "head_bottom": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Head Bottom",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "heads": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Heads",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "agitator": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Agitator",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "roof": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Roof",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "floating_roof": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Floating Roof",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "appearance": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Appearance",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "parts": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Parts",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "cells": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Cells",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "fired": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written. PaC 0.2 names its properties after CFIHOS.",
+          "title": "Fired",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "stack": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written. PaC 0.2 names its properties after CFIHOS.",
+          "title": "Stack",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "form": {
+          "default": null,
+          "description": "The DEXPI class.",
+          "title": "Form",
+          "x-pac": {
+            "mode": "derived"
+          }
+        },
+        "kind": {
+          "default": null,
+          "description": "The CFIHOS orientation.",
+          "title": "Kind",
+          "x-pac": {
+            "mode": "derived"
+          }
+        },
+        "jacket": {
+          "default": null,
+          "description": "The P&ID's jacket chamber.",
+          "title": "Jacket",
+          "x-pac": {
+            "mode": "derived"
+          }
+        },
+        "size_requirements": {
+          "default": null,
+          "description": "The P&ID model hints.",
+          "title": "Size Requirements",
+          "x-pac": {
+            "mode": "derived"
+          }
+        }
+      },
+      "title": "Mechanical",
+      "type": "object"
+    },
+    "MechanicalNozzle": {
+      "additionalProperties": false,
+      "description": "A nozzle's place on the item, by the P&ID's nozzle id; its size is the P&ID's.",
+      "properties": {
+        "nozzle": {
+          "description": "The nozzle's id in the P&ID.",
+          "title": "Nozzle",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "angle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "An angle, e.g. deg.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "elevation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "along": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "projection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "[dx, dy, dz], local, outwards.",
+          "title": "Direction",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "spray_pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dn": {
+          "default": null,
+          "description": "The P&ID's NominalDiameterNumericalValueRepresentation.",
+          "title": "Dn",
+          "x-pac": {
+            "mode": "derived"
+          }
+        }
+      },
+      "required": [
+        "nozzle"
+      ],
+      "title": "MechanicalNozzle",
+      "type": "object"
+    },
+    "Process": {
+      "additionalProperties": false,
+      "description": "What the item does: operating conditions under CFIHOS names, and PaC's levels and nozzle\npurposes. Values from the process model are written with their ``source`` until the process\nmodel is a shared document, then referred to.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "fluid name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fluid Name",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "normal operating pressure": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "pressure"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normal Operating Pressure",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "normal operating temperature": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "temperature"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normal Operating Temperature",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "normal operating inlet pressure": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "pressure"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normal Operating Inlet Pressure",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "normal operating outlet pressure": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "pressure"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normal Operating Outlet Pressure",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "normal operating suction pressure": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "pressure"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normal Operating Suction Pressure",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "normal operating inlet temperature": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "temperature"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normal Operating Inlet Temperature",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "normal operating outlet temperature": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "temperature"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normal Operating Outlet Temperature",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "top section normal operating pressure": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "pressure"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Top Section Normal Operating Pressure",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "top section normal operating temperature": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "temperature"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Top Section Normal Operating Temperature",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "bottom section normal operating pressure": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "pressure"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bottom Section Normal Operating Pressure",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "bottom section normal operating temperature": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "temperature"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bottom Section Normal Operating Temperature",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "normal operating mass flow rate": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "mass_flow"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normal Operating Mass Flow Rate",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "normal operating volume flow rate": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "volume_flow"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normal Operating Volume Flow Rate",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "rated volume flow rate": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "volume_flow"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rated Volume Flow Rate",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "normal operating differential pressure": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "pressure_difference"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normal Operating Differential Pressure",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "normal operating liquid density": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "density"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normal Operating Liquid Density",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "net positive suction head available": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "length"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Net Positive Suction Head Available",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "heads": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Heads"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The head types (no DEXPI or CFIHOS head-type property).",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "levels": {
+          "items": {
+            "$ref": "#/$defs/Level"
+          },
+          "title": "Levels",
+          "type": "array"
+        },
+        "nozzles": {
+          "description": "Every P&ID nozzle by its id: purpose, zone, height, reason.",
+          "items": {
+            "$ref": "#/$defs/ProcessNozzle"
+          },
+          "title": "Nozzles",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "saturated": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Saturated"
+        },
+        "jacket": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Jacket",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "explosion_protection": {
+          "default": null,
+          "description": "Not modelled in 0.3; accepted as written.",
+          "title": "Explosion Protection",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "title": "Process",
+      "type": "object"
+    },
+    "ProcessNozzle": {
+      "additionalProperties": false,
+      "properties": {
+        "nozzle": {
+          "description": "The nozzle's id in the P&ID.",
+          "title": "Nozzle",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "purpose": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purpose"
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "enum": [
+                "top_head",
+                "bottom_head",
+                "shell",
+                "head_left",
+                "head_right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "lock": {
+          "default": null,
+          "title": "Lock"
+        }
+      },
+      "required": [
+        "nozzle"
+      ],
+      "title": "ProcessNozzle",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A value with its unit and where it came from.\n\n``provenance`` and ``status`` may be left out when an enclosing object or the document\nstates them; the validator then applies the nearest one, and reports a quantity that has\nnone. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Limits that belong to the value (operating window, design envelope), in its unit.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "Ref": {
+      "additionalProperties": false,
+      "description": "A reference to a value in another document: ``{ref: \"<alias>#<path>\"}``.\n\nThe alias is declared in the plant manifest; the path walks keys (``climate.wind``), quoted\nkeys (``'upper limit site ambient temperature'``), id selectors (``bunds[bd_tanks]``) and\nfilters (``lines[Fluid=steam]``). See ``plant_formats.refs``.",
+      "properties": {
+        "ref": {
+          "pattern": "^[a-z][a-z0-9_-]*#.+$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "title": "Ref",
+      "type": "object"
+    },
+    "Shell": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "outside diameter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Added in 0.3.",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "length tan tan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Added in 0.3.",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "wall_thickness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "inside_diameter": {
+          "default": null,
+          "description": "The P&ID's chamber.",
+          "title": "Inside Diameter",
+          "x-pac": {
+            "mode": "derived"
+          }
+        },
+        "cylinder_length": {
+          "default": null,
+          "description": "The P&ID's chamber.",
+          "title": "Cylinder Length",
+          "x-pac": {
+            "mode": "derived"
+          }
+        },
+        "material": {
+          "default": null,
+          "description": "The P&ID's chamber.",
+          "title": "Material",
+          "x-pac": {
+            "mode": "derived"
+          }
+        }
+      },
+      "title": "Shell",
+      "type": "object"
+    },
+    "Support": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "enum": [
+                "legs",
+                "skirt",
+                "ring_foundation",
+                "saddles",
+                "baseplate",
+                "buried",
+                "lugs",
+                "plinth"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        },
+        "bottom_clearance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "spacing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "width": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "plinth_height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "first_lug": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "An angle, e.g. deg (PaC 0.2: first_lug_deg).",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "title": "Support",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
+      "properties": {
+        "distribution": {
+          "enum": [
+            "normal",
+            "lognormal",
+            "uniform",
+            "triangular"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "relative": {
+          "default": true,
+          "title": "Relative",
+          "type": "boolean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "gsd2": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gsd2"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the uncertainty comes from (evidence, pedigree, source).",
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    },
+    "Weights": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "dry weight": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "mass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "operating weight": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "mass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "shell operating weight": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "mass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The water-filled weight.",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        }
+      },
+      "title": "Weights",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One equipment item's datasheet (``datasheets/<id>.yaml``).",
+  "properties": {
+    "schema": {
+      "const": "pac/datasheet/0.3",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "equipment": {
+      "description": "The item's id in the equipment list (the P&ID's, once it is DEXPI YAML).",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "title": "Equipment",
+      "type": "string",
+      "x-pac": {
+        "mode": "value",
+        "of": [
+          "equipment_list#equipment[*]"
+        ]
+      }
+    },
+    "tag": {
+      "default": null,
+      "description": "The item's tag, from the equipment list or the P&ID.",
+      "title": "Tag",
+      "x-pac": {
+        "mode": "derived",
+        "standard": "DEXPI 2.0.1 TagName"
+      }
+    },
+    "type": {
+      "default": null,
+      "description": "The item's DEXPI class, from the equipment list or the P&ID.",
+      "title": "Type",
+      "x-pac": {
+        "mode": "derived",
+        "standard": "DEXPI 2.0.1 class"
+      }
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "process": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Process"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "x-pac": {
+        "mode": "value",
+        "standard": "CFIHOS 2.0 property names; PaC datasheets-process"
+      }
+    },
+    "mechanical": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Mechanical"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "x-pac": {
+        "mode": "value",
+        "standard": "CFIHOS 2.0 property names; PaC datasheets"
+      }
+    },
+    "hazardous_area": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HazardousArea"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "x-pac": {
+        "mode": "value",
+        "standard": "CFIHOS 2.0 property names; IEC 60079-0 designations"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "equipment"
+  ],
+  "type": "object"
+}

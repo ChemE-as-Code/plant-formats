@@ -1,0 +1,7 @@
+# A pressure drop is a difference: no gauge or absolute annotation.
+schema: pac/datasheet/0.3
+provenance: assumed
+equipment: eq_p101
+mechanical:
+  hydraulic:
+    'normal operating pressure drop': {value: 0.3, unit: "bar{g}"}

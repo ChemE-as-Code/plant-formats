@@ -1,0 +1,197 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: datasheet
+documents: [datasheet]
+schemas: [pac/datasheet/0.3]
+
+sections:
+  - {path: equipment, standard: pac}
+  - {path: tag, standard: DEXPI 2.0.1 TagName}
+  - {path: type, standard: DEXPI 2.0.1 class}
+  - {path: description, standard: pac}
+  - {path: process, standard: CFIHOS 2.0 property names; PaC datasheets-process}
+  - {path: mechanical, standard: CFIHOS 2.0 property names; PaC datasheets}
+  - {path: hazardous_area, standard: CFIHOS 2.0 property names; IEC 60079-0 designations}
+
+fields:
+  - path: equipment
+    type: id
+    of: ['equipment_list#equipment[*]']
+    mode: value
+    required: true
+    note: The item's id in the equipment list (the P&ID's, once it is DEXPI YAML).
+  - {path: tag, mode: derived, note: 'The item''s tag, from the equipment list or the P&ID.'}
+  - {path: type, mode: derived, note: 'The item''s DEXPI class, from the equipment list or the P&ID.'}
+  - {path: description, type: text, mode: value}
+  - {path: process, type: mapping, mode: value}
+  - {path: process.provenance, type: text, mode: value}
+  - {path: process.status, type: text, mode: value}
+  - {path: process.note, type: text, mode: value}
+  - {path: process.description, type: text, mode: value}
+  - {path: process.'fluid name', standard: CFIHOS 2.0 property name, type: text, mode: value}
+  - {path: process.'normal operating pressure', standard: CFIHOS 2.0 property name, type: quantity, dimension: pressure, mode: value_or_ref}
+  - {path: process.'normal operating temperature', standard: CFIHOS 2.0 property name, type: quantity, dimension: temperature, mode: value_or_ref}
+  - {path: process.'normal operating inlet pressure', standard: CFIHOS 2.0 property name, type: quantity, dimension: pressure, mode: value_or_ref}
+  - {path: process.'normal operating outlet pressure', standard: CFIHOS 2.0 property name, type: quantity, dimension: pressure, mode: value_or_ref}
+  - {path: process.'normal operating suction pressure', standard: CFIHOS 2.0 property name, type: quantity, dimension: pressure, mode: value_or_ref}
+  - {path: process.'normal operating inlet temperature', standard: CFIHOS 2.0 property name, type: quantity, dimension: temperature, mode: value_or_ref}
+  - {path: process.'normal operating outlet temperature', standard: CFIHOS 2.0 property name, type: quantity, dimension: temperature, mode: value_or_ref}
+  - {path: process.'top section normal operating pressure', standard: CFIHOS 2.0 property name, type: quantity, dimension: pressure, mode: value_or_ref}
+  - {path: process.'top section normal operating temperature', standard: CFIHOS 2.0 property name, type: quantity, dimension: temperature, mode: value_or_ref}
+  - {path: process.'bottom section normal operating pressure', standard: CFIHOS 2.0 property name, type: quantity, dimension: pressure, mode: value_or_ref}
+  - {path: process.'bottom section normal operating temperature', standard: CFIHOS 2.0 property name, type: quantity, dimension: temperature, mode: value_or_ref}
+  - {path: process.'normal operating mass flow rate', standard: CFIHOS 2.0 property name, type: quantity, dimension: mass_flow, mode: value_or_ref}
+  - {path: process.'normal operating volume flow rate', standard: CFIHOS 2.0 property name, type: quantity, dimension: volume_flow, mode: value_or_ref}
+  - {path: process.'rated volume flow rate', standard: CFIHOS 2.0 property name, type: quantity, dimension: volume_flow, mode: value_or_ref}
+  - {path: process.'normal operating differential pressure', standard: CFIHOS 2.0 property name, type: quantity, dimension: pressure_difference, mode: value_or_ref}
+  - {path: process.'normal operating liquid density', standard: CFIHOS 2.0 property name, type: quantity, dimension: density, mode: value_or_ref}
+  - {path: process.'net positive suction head available', standard: CFIHOS 2.0 property name, type: quantity, dimension: length, mode: value_or_ref}
+  - {path: process.heads, type: mapping, mode: value, note: The head types (no DEXPI or CFIHOS head-type property).}
+  - {path: process.heads.top, type: text, mode: value, note: 'e.g. ellipsoidal_2_1, torispherical, flat, cone_roof'}
+  - {path: process.heads.bottom, type: text, mode: value}
+  - {path: process.levels, type: list, mode: value}
+  - {path: 'process.levels[*]', type: mapping, mode: value}
+  - {path: 'process.levels[*].name', type: text, mode: value}
+  - {path: 'process.levels[*].height', type: quantity, dimension: length, mode: value, note: Above the item's datum (the bottom tangent line or the floor).}
+  - {path: 'process.levels[*].function', type: text, mode: value}
+  - path: process.levels[*].instrument
+    type: id
+    of: ['instrument_list#instruments[*]']
+    mode: value
+    note: 'The id of the alarm''s or trip''s instrument (PaC 0.2: its tag).'
+  - {path: process.nozzles, type: list, mode: value, note: 'Every P&ID nozzle by its id: purpose, zone, height, reason.'}
+  - {path: 'process.nozzles[*]', type: mapping, mode: value}
+  - {path: 'process.nozzles[*].nozzle', type: text, mode: value, note: The nozzle's id in the P&ID.}
+  - {path: 'process.nozzles[*].purpose', type: text, mode: value}
+  - {path: 'process.nozzles[*].zone', type: text, mode: value}
+  - {path: 'process.nozzles[*].height', type: quantity, dimension: length, mode: value}
+  - {path: 'process.nozzles[*].reason', type: text, mode: value}
+  - {path: 'process.nozzles[*].lock', mode: value}
+  - {path: process.saturated, type: bool, mode: value}
+  - {path: process.jacket, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: process.explosion_protection, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical, type: mapping, mode: value}
+  - {path: mechanical.provenance, type: text, mode: value}
+  - {path: mechanical.status, type: text, mode: value}
+  - {path: mechanical.note, type: text, mode: value}
+  - {path: mechanical.description, type: text, mode: value}
+  - {path: mechanical.service, type: text, mode: value}
+  - {path: mechanical.source, type: text, mode: value}
+  - {path: mechanical.orientation, standard: CFIHOS 2.0 property name, type: text, mode: value}
+  - {path: mechanical.'nominal tank capacity', standard: CFIHOS 2.0 property name, type: quantity, dimension: volume, mode: value, note: Added in 0.3.}
+  - {path: mechanical.'net tank capacity', standard: CFIHOS 2.0 property name, type: quantity, dimension: volume, mode: value, note: Added in 0.3.}
+  - {path: mechanical.design, type: mapping, mode: value, note: 'PaC 0.2: derived, merged from the P&ID; 0.3: references to the design conditions.'}
+  - {path: mechanical.design.provenance, type: text, mode: value}
+  - {path: mechanical.design.status, type: text, mode: value}
+  - {path: mechanical.design.note, type: text, mode: value}
+  - {path: mechanical.design.'upper limit design pressure', standard: CFIHOS 2.0 property name, type: quantity, dimension: pressure, mode: value_or_ref}
+  - {path: mechanical.design.'lower limit design pressure', standard: CFIHOS 2.0 property name, type: quantity, dimension: pressure, mode: value_or_ref}
+  - {path: mechanical.design.'upper limit design temperature', standard: CFIHOS 2.0 property name, type: quantity, dimension: temperature, mode: value_or_ref}
+  - {path: mechanical.design.'lower limit design temperature', standard: CFIHOS 2.0 property name, type: quantity, dimension: temperature, mode: value_or_ref}
+  - {path: mechanical.design.material, standard: CFIHOS 2.0 property name, type: text, mode: value_or_ref}
+  - {path: mechanical.weights, type: mapping, mode: value}
+  - {path: mechanical.weights.provenance, type: text, mode: value}
+  - {path: mechanical.weights.status, type: text, mode: value}
+  - {path: mechanical.weights.note, type: text, mode: value}
+  - {path: mechanical.weights.'dry weight', standard: CFIHOS 2.0 property name, type: quantity, dimension: mass, mode: value}
+  - {path: mechanical.weights.'operating weight', standard: CFIHOS 2.0 property name, type: quantity, dimension: mass, mode: value}
+  - {path: mechanical.weights.'shell operating weight', standard: CFIHOS 2.0 property name, type: quantity, dimension: mass, mode: value, note: The water-filled weight.}
+  - {path: mechanical.hydraulic, type: mapping, mode: value}
+  - {path: mechanical.hydraulic.provenance, type: text, mode: value}
+  - {path: mechanical.hydraulic.status, type: text, mode: value}
+  - {path: mechanical.hydraulic.note, type: text, mode: value}
+  - {path: mechanical.hydraulic.efficiency, standard: CFIHOS 2.0 property name, type: quantity, dimension: dimensionless, mode: value}
+  - {path: mechanical.hydraulic.'net positive suction head required', standard: CFIHOS 2.0 property name, type: quantity, dimension: length, mode: value}
+  - {path: mechanical.hydraulic.'normal operating pressure drop', standard: CFIHOS 2.0 property name, type: quantity, dimension: pressure_difference, mode: value, note: 'A difference: no {g} or {a} (PaC 0.2: dimension pressure).'}
+  - {path: mechanical.hydraulic.type, type: text, mode: value}
+  - {path: mechanical.hydraulic.self_priming, type: bool, mode: value}
+  - {path: mechanical.hydraulic.speed, type: quantity, dimension: frequency, mode: value, note: 'Only for a pump class DEXPI gives no speed (rotary, reciprocating), e.g. /min.'}
+  - {path: mechanical.hydraulic.pressure_drop_cip, type: quantity, dimension: pressure_difference, mode: value}
+  - {path: mechanical.hydraulic.level_datum, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.hydraulic.curve, mode: value, note: 'Not modelled in 0.3; accepted as written. The rated flow and head are the P&ID''s (DesignVolumeFlowRate, DesignPressureHead).'}
+  - {path: mechanical.hydraulic.min_level, mode: derived, note: The process part's low-low level.}
+  - {path: mechanical.hydraulic.operating_pressure, mode: derived, note: The process part's normal operating pressure.}
+  - {path: mechanical.hydraulic.saturated, mode: derived, note: The process part's.}
+  - {path: mechanical.machine, type: mapping, mode: value}
+  - {path: mechanical.machine.provenance, type: text, mode: value}
+  - {path: mechanical.machine.status, type: text, mode: value}
+  - {path: mechanical.machine.note, type: text, mode: value}
+  - {path: mechanical.machine.'number of stages', standard: CFIHOS 2.0 property name, type: number, mode: value}
+  - {path: mechanical.machine.'driven unit normal operating shaft power', standard: CFIHOS 2.0 property name, type: quantity, dimension: power, mode: value_or_ref}
+  - {path: mechanical.machine.'rated output power', standard: CFIHOS 2.0 property name, type: quantity, dimension: power, mode: value_or_ref, note: The driver's rating.}
+  - {path: mechanical.machine.'normal operating rotational speed', standard: CFIHOS 2.0 property name, type: quantity, dimension: frequency, mode: value}
+  - {path: mechanical.envelope, type: mapping, mode: value}
+  - {path: mechanical.envelope.provenance, type: text, mode: value}
+  - {path: mechanical.envelope.status, type: text, mode: value}
+  - {path: mechanical.envelope.note, type: text, mode: value}
+  - {path: mechanical.envelope.length, standard: CFIHOS 2.0 property name, type: quantity, dimension: length, mode: value}
+  - {path: mechanical.envelope.width, standard: CFIHOS 2.0 property name, type: quantity, dimension: length, mode: value}
+  - {path: mechanical.envelope.height, standard: CFIHOS 2.0 property name, type: quantity, dimension: length, mode: value}
+  - {path: mechanical.shell, type: mapping, mode: value}
+  - {path: mechanical.shell.provenance, type: text, mode: value}
+  - {path: mechanical.shell.status, type: text, mode: value}
+  - {path: mechanical.shell.note, type: text, mode: value}
+  - {path: mechanical.shell.'outside diameter', standard: CFIHOS 2.0 property name, type: quantity, dimension: length, mode: value, note: Added in 0.3.}
+  - {path: mechanical.shell.'length tan tan', standard: CFIHOS 2.0 property name, type: quantity, dimension: length, mode: value, note: Added in 0.3.}
+  - {path: mechanical.shell.wall_thickness, type: quantity, dimension: length, mode: value}
+  - {path: mechanical.shell.inside_diameter, mode: derived, note: The P&ID's chamber.}
+  - {path: mechanical.shell.cylinder_length, mode: derived, note: The P&ID's chamber.}
+  - {path: mechanical.shell.material, mode: derived, note: The P&ID's chamber.}
+  - {path: mechanical.support, type: mapping, mode: value}
+  - {path: mechanical.support.provenance, type: text, mode: value}
+  - {path: mechanical.support.status, type: text, mode: value}
+  - {path: mechanical.support.note, type: text, mode: value}
+  - {path: mechanical.support.type, type: text, mode: value}
+  - {path: mechanical.support.bottom_clearance, type: quantity, dimension: length, mode: value}
+  - {path: mechanical.support.spacing, type: quantity, dimension: length, mode: value}
+  - {path: mechanical.support.width, type: quantity, dimension: length, mode: value}
+  - {path: mechanical.support.plinth_height, type: quantity, dimension: length, mode: value}
+  - {path: mechanical.support.first_lug, type: quantity, dimension: dimensionless, mode: value, note: 'An angle, e.g. deg (PaC 0.2: first_lug_deg).'}
+  - {path: mechanical.nozzles, type: list, mode: value}
+  - {path: 'mechanical.nozzles[*]', type: mapping, mode: value}
+  - {path: 'mechanical.nozzles[*].nozzle', type: text, mode: value, note: The nozzle's id in the P&ID.}
+  - {path: 'mechanical.nozzles[*].radius', type: quantity, dimension: length, mode: value}
+  - {path: 'mechanical.nozzles[*].angle', type: quantity, dimension: dimensionless, mode: value, note: 'An angle, e.g. deg.'}
+  - {path: 'mechanical.nozzles[*].elevation', type: quantity, dimension: length, mode: value}
+  - {path: 'mechanical.nozzles[*].along', type: quantity, dimension: length, mode: value}
+  - {path: 'mechanical.nozzles[*].projection', type: quantity, dimension: length, mode: value}
+  - {path: 'mechanical.nozzles[*].direction', type: list, mode: value, note: '[dx, dy, dz], local, outwards.'}
+  - {path: 'mechanical.nozzles[*].direction[*]', type: number, mode: value}
+  - {path: 'mechanical.nozzles[*].spray_pressure', type: quantity, dimension: pressure, mode: value}
+  - {path: 'mechanical.nozzles[*].dn', mode: derived, note: The P&ID's NominalDiameterNumericalValueRepresentation.}
+  - {path: mechanical.internals, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.side_entry_agitators, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.structural, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.maintenance, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.tubes, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.motors, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.ex_converter, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.electrical, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.sides, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.head_top, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.head_bottom, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.heads, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.agitator, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.roof, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.floating_roof, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.appearance, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.parts, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.cells, mode: value, note: Not modelled in 0.3; accepted as written.}
+  - {path: mechanical.fired, mode: value, note: Not modelled in 0.3; accepted as written. PaC 0.2 names its properties after CFIHOS.}
+  - {path: mechanical.stack, mode: value, note: Not modelled in 0.3; accepted as written. PaC 0.2 names its properties after CFIHOS.}
+  - {path: mechanical.form, mode: derived, note: The DEXPI class.}
+  - {path: mechanical.kind, mode: derived, note: The CFIHOS orientation.}
+  - {path: mechanical.jacket, mode: derived, note: The P&ID's jacket chamber.}
+  - {path: mechanical.size_requirements, mode: derived, note: The P&ID model hints.}
+  - {path: hazardous_area, type: mapping, mode: value}
+  - {path: hazardous_area.provenance, type: text, mode: value}
+  - {path: hazardous_area.status, type: text, mode: value}
+  - {path: hazardous_area.note, type: text, mode: value}
+  - {path: hazardous_area.'explosion protection concept', standard: CFIHOS 2.0 property name, type: text, mode: value, note: 'The type of protection, e.g. Ex db, Ex eb, Ex ia.'}
+  - {path: hazardous_area.'explosion protection gas group', standard: CFIHOS 2.0 property name, type: text, mode: value}
+  - {path: hazardous_area.'explosion protection dust group', standard: CFIHOS 2.0 property name, type: text, mode: value}
+  - {path: hazardous_area.'explosion protection temperature class', standard: CFIHOS 2.0 property name, type: text, mode: value, note: 'T1..T6, or a dust''s T135°C.'}
+  - {path: hazardous_area.'equipment protection level', standard: CFIHOS 2.0 property name, type: text, mode: value}
+  - {path: hazardous_area.'hazardous area certification standard', standard: CFIHOS 2.0 property name, type: text, mode: value, note: 'e.g. IECEx, ATEX'}
+  - {path: hazardous_area.converter_rated, type: bool, mode: value, note: A converter-fed motor certified for converter supply.}
+  - {path: hazardous_area.'explosion protection zone', standard: CFIHOS 2.0 property name, mode: derived, note: From the hazardous areas.}

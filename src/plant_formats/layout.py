@@ -846,10 +846,10 @@ def cross_file_findings(loaded: dict[str, tuple[str, Any, dict[Path, int]]]) -> 
         for kind in ("layout-concept", "layout-requirements", "routing", "tagging"):
             if _of_schema(data, kind):
                 by_kind.setdefault(kind, []).append((file, data, lines))
-    equipment: dict[str, str] = {}
+    equipment: dict[str, str] = {}  # id -> tag, from the equipment list (pac/equipment-list, or a file without a header)
     for _, data, _ in loaded.values():
-        if isinstance(data, dict) and "schema" not in data and isinstance(data.get("equipment"), list):
-            equipment.update({e["id"]: e.get("tag") for e in data["equipment"] if isinstance(e, dict) and isinstance(e.get("id"), str)})
+        if (_of_schema(data, "equipment-list") or (isinstance(data, dict) and "schema" not in data)) and isinstance(data.get("equipment"), list):
+            equipment.update({e["id"]: e.get("TagName", e.get("tag")) for e in data["equipment"] if isinstance(e, dict) and isinstance(e.get("id"), str)})
 
     findings: list[Finding] = []
     tagging = None

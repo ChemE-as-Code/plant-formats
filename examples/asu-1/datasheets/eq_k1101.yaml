@@ -1,0 +1,38 @@
+# ASU-1 datasheet of K-1101, the main air compressor, in pac/datasheet/0.3 (a part of it).
+# From the ChemE-as-Code process library (processes/asu-1/equipment/datasheets/K-1101.yaml), CC BY 4.0; see README.md.
+#
+# The datasheet keeps the item's own data under CFIHOS 2.0 property names. The design conditions
+# and the material are the equipment list's (the P&ID's, once it is DEXPI YAML), the suction
+# temperature is the design basis's: they are references, not copies. The tag and the DEXPI class
+# are derived from the equipment list and not written here.
+schema: pac/datasheet/0.3
+provenance: assumed
+equipment: eq_k1101
+
+process:
+  description: Air from the intake filter F-1101, compressed in three stages with intercoolers, to the DCAC.
+  'normal operating inlet pressure': {value: 1.01, unit: "bar{a}", origin: estimate, source: "process/flowsheet.yaml stream S1 (case design)"}
+  'normal operating inlet temperature': {ref: "design_basis#climate.'upper limit site ambient temperature'"}
+  'normal operating outlet pressure': {value: 6.02, unit: "bar{a}", origin: design-rule, source: "DESIGN.md D-089: the front-end pressure profile set from the cold box back"}
+  'normal operating outlet temperature': {value: 40, unit: Cel, origin: design-rule, source: "process/flowsheet.yaml stream S2 (case design), after E-1103"}
+  'normal operating mass flow rate': {value: 113329, unit: kg/h, origin: estimate, source: "process/flowsheet.yaml stream S1: 85,840 Nm3/h dry air with water at 80 % RH, 30 C (D-066)"}
+  'rated volume flow rate': {value: 90000, unit: "m3{normal}/h", origin: estimate, description: dry air, source: "DESIGN.md D-066: the MAC re-rated"}
+
+mechanical:
+  source: design
+  description: Integrally geared, three stages, inlet guide vanes and an anti-surge blow-off; train with gearbox and motor on one base.
+  design:
+    'upper limit design pressure': {ref: "equipment_list#equipment[eq_k1101].UpperLimitDesignPressure"}
+    'upper limit design temperature': {ref: "equipment_list#equipment[eq_k1101].UpperLimitDesignTemperature"}
+    material: {ref: "equipment_list#equipment[eq_k1101].MaterialOfConstructionCode"}
+  machine:
+    'number of stages': 3
+    'driven unit normal operating shaft power': {value: 6894, unit: kW, provenance: calculated, origin: simulated, source: "cheme process simulate (DWSIM 9.0.5, Peng-Robinson; D-089)"}
+    'rated output power': {value: 9000, unit: kW, origin: design-rule, description: the 6.6 kV motor's rating, source: "DESIGN.md D-066, checked again at D-089"}
+  weights:
+    'dry weight': {value: 89, unit: t, origin: estimate, description: the train on its base with gearbox and the 9 MW motor, source: "DESIGN.md D-081 (5)"}
+  envelope:
+    length: {value: 12, unit: m}
+    width: {value: 6, unit: m}
+    height: {value: 5, unit: m}
+    note: The train with gearbox and motor on one base (D-028).

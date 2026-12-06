@@ -1,0 +1,46 @@
+# ASU-1 pipe classes and insulation, in pac/pipe-classes/0.3.
+# From the ChemE-as-Code process library (processes/asu-1/piping/pipe-specs.yaml), CC BY 4.0; see README.md.
+#
+# A class per PN rating; the material follows the service (D-009): carbon steel for warm air, water
+# and waste N2, stainless steel (or aluminium inside the cold box) for cryogenic and oxygen lines.
+# All ASSUMED at basic engineering; the piping class specification of detail engineering replaces
+# them (D-029). The library takes outside diameters from ISO 4200 by DN, so no sizes are listed.
+schema: pac/pipe-classes/0.3
+provenance: assumed
+
+classes:
+  - {PipingClassCode: PN2.5, 'pressure rating': PN2.5, MaterialOfConstructionCode: CS, name: Ducts and low-pressure waste N2}
+  - {PipingClassCode: PN6, 'pressure rating': PN6, MaterialOfConstructionCode: CS warm / Al 5083 in the cold box,
+     name: "Low-pressure gas; SS 304L for the VNT-3002 relief tailpipe (cold relief, D-091 (5))"}
+  - {PipingClassCode: PN10, 'pressure rating': PN10, MaterialOfConstructionCode: CS warm air / SS 304L oxygen and cryogenic / Al in the cold box, name: "Air, oxygen and cryogenic"}
+  - {PipingClassCode: PN16, 'pressure rating': PN16, MaterialOfConstructionCode: CS cooling water / SS 304L cryogenic and nitrogen, name: "Water, nitrogen and cryogenic"}
+  - {PipingClassCode: PN25, 'pressure rating': PN25, MaterialOfConstructionCode: SS 304L, name: Cryogenic}
+  - {PipingClassCode: PN40, 'pressure rating': PN40, MaterialOfConstructionCode: SS 316L / Monel, name: "Oxygen, high pressure (D-009)"}
+  - {PipingClassCode: PN63, 'pressure rating': PN63, MaterialOfConstructionCode: SS 304L, name: Cryogenic pump discharge}
+
+insulation:
+  - id: ins_cold_box
+    InsulationType: cold box (perlite)
+    purpose: cold conservation
+    thickness:
+      - InsulationThickness: {value: 0, unit: mm}
+    note: Inside the cold box casing the perlite fill insulates; the pipe itself is bare.
+  - id: ins_vacuum_jacketed
+    InsulationType: vacuum jacketed
+    purpose: cold conservation
+    thickness:
+      - {max_nominal_diameter: 50, InsulationThickness: {value: 50, unit: mm}}
+      - {max_nominal_diameter: 100, InsulationThickness: {value: 65, unit: mm}}
+      - InsulationThickness: {value: 80, unit: mm}
+    note: The outer jacket about two sizes up; the thickness is its radial build-up.
+  - id: ins_cold_pur
+    InsulationType: cold (PUR)
+    purpose: cold conservation
+    thickness:
+      - {max_nominal_diameter: 50, InsulationThickness: {value: 80, unit: mm}}
+      - {max_nominal_diameter: 150, InsulationThickness: {value: 100, unit: mm}}
+      - {max_nominal_diameter: 300, InsulationThickness: {value: 120, unit: mm}}
+      - InsulationThickness: {value: 150, unit: mm}
+    note: PUR/PIR with vapour barrier for liquid N2/O2 at -196 C (condensation control).
+
+note: Warm lines without an InsulationType in the line list run bare.

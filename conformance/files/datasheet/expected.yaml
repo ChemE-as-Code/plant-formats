@@ -1,0 +1,18 @@
+# The findings each file must produce (rule and line), and no others.
+ds-valid.yaml: []
+ds-tag-written.yaml:
+  - {rule: pac.value-invalid, line: 2}
+ds-dry-weight-in-m.yaml:
+  - {rule: pac.value-invalid, line: 6}
+ds-pressure-drop-gauge.yaml:
+  - {rule: pac.value-invalid, line: 7}
+ds-cfihos-name-misspelt.yaml:
+  - {rule: pac.field-unknown, line: 5}
+ds-pac-02-unit-key.yaml:
+  - {rule: pac.field-unknown, line: 5}
+ds-gas-group.yaml:
+  - {rule: pac.value-invalid, line: 4}
+ds-no-equipment.yaml:
+  - {rule: pac.field-missing, line: 1}
+ds-derived-shell-diameter.yaml:
+  - {rule: pac.value-invalid, line: 6}

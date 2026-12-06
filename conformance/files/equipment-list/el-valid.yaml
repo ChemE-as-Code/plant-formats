@@ -1,0 +1,12 @@
+schema: pac/equipment-list/0.1
+provenance: assumed
+equipment:
+  - id: eq_p101
+    TagName: P-101
+    type: CentrifugalPump
+    EquipmentDescription: Feed pump
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}
+    MaterialOfConstructionCode: "1.4408"
+  - {id: eq_v101, TagName: V-101, type: PressureVessel, LowerLimitDesignTemperature: {value: -20, unit: Cel, origin: estimate}}
