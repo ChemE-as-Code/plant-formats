@@ -98,6 +98,11 @@ def validate_plant(manifest: FsPath, plant: Plant) -> list[Finding]:
                         f"documents.{alias}: {rel} does not exist", "fix the path, or remove the entry", (), ("documents", alias))
             )
             continue
+        dexpi = path.name.endswith(".dexpi.yaml")
+        if dexpi:
+            # pyDEXPI owns the notation (decision 10): it checks the file; here it is only a
+            # target of references (lists derive from the P&ID), never checked as quantities
+            findings.extend(_dexpi_findings(manifest, alias, path, manifest_lines))
         if path.suffix == ".ifcx":
             from .ifcx import check_ifcx_file
 
@@ -114,7 +119,7 @@ def validate_plant(manifest: FsPath, plant: Plant) -> list[Finding]:
         loaded[alias] = (str(path), data, lines)
         if isinstance(data, dict) and isinstance(data.get("schema"), str) and data["schema"].startswith("pac/"):
             findings.extend(validate_text(text, str(path)))
-        else:
+        elif not dexpi:
             findings.extend(raw_quantity_findings(data, lines, str(path)))
 
     documents = {alias: data for alias, (_, data, _) in loaded.items()}
@@ -142,6 +147,25 @@ def validate_plant(manifest: FsPath, plant: Plant) -> list[Finding]:
     for check in plant_checks():
         findings.extend(check(loaded))
     return findings
+
+
+def _dexpi_findings(manifest: FsPath, alias: str, path: FsPath, manifest_lines: dict[Path, int]) -> list[Finding]:
+    """A P&ID or process model in pyDEXPI's YAML notation, checked by pyDEXPI when it is installed
+    (``pip install pydexpi[yaml]``); otherwise an ``info`` that it was not checked."""
+    if path.name.endswith(".drawing.dexpi.yaml"):
+        return []  # read with its model file
+    try:
+        from pydexpi.loaders.yaml_notation import YamlNotationError, load_yaml_file
+    except ImportError:
+        return [Finding(str(manifest), line_of(("documents", alias), manifest_lines), "info", "pac.dexpi-unchecked",
+                        f"documents.{alias}: {path.name} is DEXPI YAML, not checked here", "install pydexpi with its yaml extra")]
+    try:
+        load_yaml_file(path)
+    except YamlNotationError as exc:
+        match = re.match(r"^(?P<file>.+?):(?P<line>\d+): (?P<message>.*)$", str(exc), re.S)
+        file, line, message = (match["file"], int(match["line"]), match["message"]) if match else (str(path), 1, str(exc))
+        return [Finding(file, line, "error", "pac.dexpi-invalid", message, "see pyDEXPI's YAML notation")]
+    return []
 
 
 def plant_checks() -> list[Any]:
