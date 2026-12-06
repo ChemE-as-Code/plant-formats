@@ -3,8 +3,10 @@
 schema: pac/plant/0.1
 name: ASU-1 (500 t/d GOX)
 documents:
+  components: components.yaml
   design_basis: design-basis.yaml
   tagging: tagging.yaml
+  simulation_basis: simulation-basis.yaml
   equipment: equipment.yaml
 # Data flows downstream: the equipment list may refer to the design basis, never the reverse.
-order: [design_basis, tagging, equipment]
+order: [components, design_basis, tagging, simulation_basis, equipment]

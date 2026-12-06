@@ -1,0 +1,5 @@
+schema: pac/plant/0.1
+documents:
+  components: components.yaml
+  design_basis: design-basis.yaml
+order: [components, design_basis]

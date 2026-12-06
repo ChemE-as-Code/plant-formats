@@ -1,0 +1,5 @@
+schema: pac/components/0.1
+provenance: given
+components:
+  - {id: water, Label: Water, CASRegistryNumber: 7732-18-5}
+  - {id: ethanol, Label: Ethanol, CASRegistryNumber: 64-17-5}

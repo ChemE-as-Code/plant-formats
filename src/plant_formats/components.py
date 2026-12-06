@@ -205,3 +205,5 @@ def component_findings(loaded: dict[str, tuple[str, Any, dict[Path, int]]]) -> l
                             "declare the component in components.yaml, or use its id", tuple(map(str, unknown)), path)
                 )
     return findings
+
+PLANT_CHECKS = [component_findings]

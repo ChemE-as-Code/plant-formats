@@ -6,3 +6,5 @@ broken-refs:
   - {file: design-basis.yaml, rule: pac.ref-downstream, line: 5}
   - {file: equipment.yaml, rule: pac.ref-unresolved, line: 7}
   - {file: equipment.yaml, rule: pac.ref-unresolved, line: 8}
+unknown-component:
+  - {file: design-basis.yaml, rule: pac.component-unknown, line: 7}

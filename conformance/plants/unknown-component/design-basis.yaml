@@ -1,0 +1,7 @@
+schema: pac/design-basis/0.8
+provenance: specified
+MaterialDefinition:
+  - ID: prd_a
+    Description: Product
+    MaterialClassID: product
+    composition: {basis: mass, values: {ethanol: 0.9, methanol: 0.1}}
