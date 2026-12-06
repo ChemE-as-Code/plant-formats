@@ -1,0 +1,15 @@
+type: Uncertainty
+cases:
+  - {name: lognormal, data: {distribution: lognormal, gsd2: 1.2}, valid: true}
+  - {name: relative normal, data: {distribution: normal, sd: 0.05}, valid: true}
+  - {name: absolute uniform, data: {distribution: uniform, relative: false, low: 10, high: 14}, valid: true}
+  - {name: triangular with mode, data: {distribution: triangular, low: 0.9, high: 1.2, mode: 1.0}, valid: true}
+  - {name: triangular from zero, data: {distribution: triangular, low: 0, high: 2, mode: 0.5}, valid: true}
+  - {name: with basis, data: {distribution: lognormal, gsd2: 1.5, basis: "pedigree (2,3,1,2,1)"}, valid: true}
+
+  - {name: lognormal without gsd2, data: {distribution: lognormal}, valid: false}
+  - {name: gsd2 below one, data: {distribution: lognormal, gsd2: 0.8}, valid: false}
+  - {name: parameter of another distribution, data: {distribution: normal, sd: 0.1, gsd2: 1.2}, valid: false}
+  - {name: low above high, data: {distribution: uniform, low: 2, high: 1}, valid: false}
+  - {name: mode outside the range, data: {distribution: triangular, low: 0, high: 1, mode: 2}, valid: false}
+  - {name: unknown distribution, data: {distribution: beta, low: 0, high: 1}, valid: false}

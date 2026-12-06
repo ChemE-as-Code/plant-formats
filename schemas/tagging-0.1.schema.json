@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/tagging-0.1.schema.json",
+  "title": "Tagging",
+  "$defs": {
+    "EquipmentTag": {
+      "additionalProperties": false,
+      "properties": {
+        "pattern": {
+          "description": "ECMA-262 regular expression with named groups, anchored with ^ and $.",
+          "title": "Pattern",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "title": "EquipmentTag",
+      "type": "object"
+    },
+    "InstrumentTag": {
+      "additionalProperties": false,
+      "properties": {
+        "pattern": {
+          "description": "ECMA-262 regular expression with named groups, anchored with ^ and $.",
+          "title": "Pattern",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "loop_prefix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LoopPrefix"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "title": "InstrumentTag",
+      "type": "object"
+    },
+    "LoopPrefix": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "The equipment-tag group a loop number starts with, e.g. unit.",
+          "title": "Group",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "digits": {
+          "description": "How many of that group's characters the loop number starts with.",
+          "minimum": 1,
+          "title": "Digits",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "group",
+        "digits"
+      ],
+      "title": "LoopPrefix",
+      "type": "object"
+    },
+    "Structure": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "description": "The DEXPI class a tag's unit group names, e.g. PlantSection.",
+          "title": "Unit",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1 PlantStructure"
+          }
+        }
+      },
+      "required": [
+        "unit"
+      ],
+      "title": "Structure",
+      "type": "object"
+    },
+    "TagPattern": {
+      "additionalProperties": false,
+      "properties": {
+        "pattern": {
+          "description": "ECMA-262 regular expression with named groups, anchored with ^ and $.",
+          "title": "Pattern",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "title": "TagPattern",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A plant's tag conventions (``tagging.yaml``).",
+  "properties": {
+    "schema": {
+      "const": "pac/tagging/0.1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "structure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Structure"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "equipment_tag": {
+      "$ref": "#/$defs/EquipmentTag",
+      "x-pac": {
+        "mode": "value",
+        "standard": "DEXPI 2.0.1 TagName"
+      }
+    },
+    "equipment_codes": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "An equipment code and the DEXPI classes it may stand for.",
+      "title": "Equipment Codes",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "instrument_tag": {
+      "$ref": "#/$defs/InstrumentTag",
+      "x-pac": {
+        "mode": "value",
+        "standard": "ISA-5.1 letters; DEXPI ProcessInstrumentationFunctionNumber"
+      }
+    },
+    "line_number": {
+      "$ref": "#/$defs/TagPattern",
+      "x-pac": {
+        "mode": "value",
+        "standard": "DEXPI 2.0.1 LineNumber, FluidCode"
+      }
+    },
+    "line_designation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TagPattern"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "fluid_codes": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fluid Codes"
+    }
+  },
+  "required": [
+    "schema",
+    "equipment_tag",
+    "instrument_tag",
+    "line_number"
+  ],
+  "type": "object"
+}

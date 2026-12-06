@@ -1,0 +1,41 @@
+type: Unit
+cases:
+  - {name: mass flow, data: kg/h, dimension: mass_flow, valid: true}
+  - {name: volume with exponent, data: m3, dimension: volume, valid: true}
+  - {name: molar energy, data: kJ/kmol, dimension: molar_energy, valid: true}
+  - {name: heat transfer coefficient with parentheses, data: W/(m2.K), dimension: heat_transfer_coefficient, valid: true}
+  - {name: dynamic viscosity as a product, data: mPa.s, dimension: dynamic_viscosity, valid: true}
+  - {name: negative exponent, data: kg.m-3, dimension: density, valid: true}
+  - {name: leading quotient, data: /h, dimension: frequency, valid: true}
+  - {name: one over hour, data: 1/h, dimension: frequency, valid: true}
+  - {name: tonne per year, data: t/a, dimension: mass_flow, valid: true}
+  - {name: current density, data: mA/cm2, dimension: current_density, valid: true}
+  - {name: molar concentration, data: mol/L, dimension: concentration, valid: true}
+  - {name: percent, data: "%", dimension: dimensionless, valid: true}
+  - {name: pure number, data: "1", dimension: dimensionless, valid: true}
+  - {name: Celsius temperature, data: Cel, dimension: temperature, valid: true}
+  - {name: Fahrenheit temperature, data: "[degF]", dimension: temperature, valid: true}
+  - {name: kelvin difference, data: K, dimension: temperature_difference, valid: true}
+  - {name: gauge pressure, data: "bar{g}", dimension: pressure, valid: true}
+  - {name: absolute pressure in kPa, data: "kPa{a}", dimension: pressure, valid: true}
+  - {name: gauge pressure in psi, data: "[psi]{g}", dimension: pressure, valid: true}
+  - {name: pressure drop without reference, data: bar, dimension: pressure_difference, valid: true}
+  - {name: normal volume flow, data: "m3{normal}/h", dimension: volume_flow, valid: true}
+  - {name: energy in kilowatt hours, data: kW.h, dimension: energy, valid: true}
+  - {name: angle in degrees, data: deg, dimension: dimensionless, valid: true}
+  - {name: count, data: "{each}", dimension: dimensionless, valid: true}
+  - {name: annotated mass ratio, data: "kg/kg{dry}", dimension: dimensionless, valid: true}
+
+  - {name: pressure without gauge or absolute, data: bar, dimension: pressure, valid: false}
+  - {name: pressure drop with a reference, data: "bar{g}", dimension: pressure_difference, valid: false}
+  - {name: Celsius for a temperature difference, data: Cel, dimension: temperature_difference, valid: false}
+  - {name: wrong dimension, data: kW, dimension: mass_flow, valid: false}
+  - {name: unknown atom, data: kgg, valid: false}
+  - {name: prefix on a non-metric unit, data: kh, valid: false}
+  - {name: Celsius in a quotient, data: Cel/h, valid: false}
+  - {name: unbalanced parenthesis, data: "W/(m2.K", valid: false}
+  - {name: empty, data: "", valid: false}
+  - {name: legacy gauge spelling is not UCUM, data: barg, valid: false}
+  - {name: legacy degree sign is not UCUM, data: "°C", valid: false}
+  - {name: product written with a space, data: W/(m2 K), valid: false}
+  - {name: kWh is not UCUM, data: kWh, valid: false}

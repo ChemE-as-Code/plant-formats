@@ -1,0 +1,16 @@
+type: Ref
+cases:
+  - {name: dotted path, data: {ref: "design_basis#site.elevation"}, valid: true}
+  - {name: quoted key with spaces, data: {ref: "design_basis#climate.'upper limit site ambient temperature'"}, valid: true}
+  - {name: id selector, data: {ref: "building#structures.bunds[bd_tanks]"}, valid: true}
+  - {name: id selector then key, data: {ref: "building#structures.bunds[bd_tanks].height"}, valid: true}
+  - {name: filter, data: {ref: "utilities#steam[Pressure=LP].temperature"}, valid: true}
+  - {name: alias with a hyphen, data: {ref: "pid-model#equipment[eq_p101]"}, valid: true}
+
+  - {name: no alias, data: {ref: "#site.elevation"}, valid: false}
+  - {name: no path, data: {ref: "design_basis#"}, valid: false}
+  - {name: no hash, data: {ref: "design_basis.site"}, valid: false}
+  - {name: upper-case alias, data: {ref: "Design#site"}, valid: false}
+  - {name: path ends in a dot, data: {ref: "design_basis#site."}, valid: false}
+  - {name: selector without a key, data: {ref: "building#[bd_tanks]"}, valid: false}
+  - {name: unknown key next to ref, data: {ref: "design_basis#site", note: x}, valid: false}

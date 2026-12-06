@@ -1,0 +1,3 @@
+schema: pac/tagging/9.0
+equipment_tag:
+  pattern: "^(?<code>[A-Z]+)-[0-9]{3}$"

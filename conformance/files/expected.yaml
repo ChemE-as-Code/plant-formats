@@ -1,0 +1,18 @@
+# The findings each file must produce (rule and line), and no others.
+tagging-valid.yaml: []
+tagging-no-schema.yaml:
+  - {rule: pac.schema-missing, line: 1}
+tagging-unknown-version.yaml:
+  - {rule: pac.schema-unknown, line: 1}
+tagging-unknown-field.yaml:
+  - {rule: pac.field-unknown, line: 8}
+tagging-missing-group.yaml:
+  - {rule: pac.value-invalid, line: 3}
+tagging-bad-class.yaml:
+  - {rule: pac.value-invalid, line: 4}
+tagging-missing-line-number.yaml:
+  - {rule: pac.field-missing, line: 1}
+tagging-unanchored.yaml:
+  - {rule: pac.value-invalid, line: 3}
+not-yaml.yaml:
+  - {rule: pac.yaml-syntax, line: 6}

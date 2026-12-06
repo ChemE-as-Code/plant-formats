@@ -1,0 +1,244 @@
+"""The core types every shared format uses: Id, Status, provenance, Quantity, Composition, Ref.
+
+The shapes follow the shared data model agreed between ChemE-as-Code and Plant as Code
+(spec/core-types.md). Single-file invariants live in the models; rules that need more than one
+value in context (an inherited provenance, a reference target) run in ``plant_formats.validate``.
+"""
+
+from __future__ import annotations
+
+import math
+from typing import Annotated, Any, Literal
+
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
+
+from . import units
+
+#: A readable, document-unique identifier, as in Plant as Code: ``eq_p101``, ``str_01``.
+ID_PATTERN = r"^[a-z][a-z0-9_]*$"
+Id = Annotated[str, StringConstraints(pattern=ID_PATTERN)]
+
+#: How far a value is trusted, after DEXPI's approval life cycle (DEXPI 2.0, ALC section 4.7).
+#: A released value changes only with a new issue of its document.
+Status = Literal["draft", "checked", "released"]
+
+#: Where a value came from. ``specified``: a requirement or a design decision; ``given``: a fact
+#: from outside the design (measured, vendor, literature); ``assumed``: the author's estimate or
+#: rule of thumb; ``calculated``: computed by a tool from other values.
+Provenance = Literal["specified", "given", "assumed", "calculated"]
+
+#: What kind of figure it is, refining the provenance (the pairs are in ``ORIGINS``).
+Origin = Literal["measured", "vendor", "literature", "design-rule", "estimate", "simulated", "correlation"]
+
+ORIGINS: dict[str, frozenset[str]] = {
+    "specified": frozenset(),
+    "given": frozenset({"measured", "vendor", "literature"}),
+    "assumed": frozenset({"design-rule", "estimate", "literature"}),
+    "calculated": frozenset({"simulated", "correlation"}),
+}
+
+#: How a format field is filled (schema metadata, see ``meta``). A derived field is computed
+#: from other files and never written in a source file.
+Mode = Literal["value", "ref", "value_or_ref", "derived"]
+
+TBD = "TBD"
+
+
+class Strict(BaseModel):
+    """Base of every shared model: unknown keys are refused, so a typo is never ignored."""
+
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+
+    @model_validator(mode="after")
+    def _no_derived_fields(self) -> Strict:
+        for name in self.model_fields_set:
+            info = type(self).model_fields[name]
+            extra = info.json_schema_extra if isinstance(info.json_schema_extra, dict) else {}
+            meta = extra.get("x-pac", {})
+            if isinstance(meta, dict) and meta.get("mode") == "derived":
+                raise ValueError(f"{info.alias or name} is derived from other files; do not write it")
+        return self
+
+
+def meta(
+    *,
+    standard: str | None = None,
+    cfihos: str | None = None,
+    mode: Mode = "value",
+    dimension: str | None = None,
+    description: str | None = None,
+    **kwargs: Any,
+) -> Any:
+    """A pydantic ``Field`` carrying the shared field metadata (``x-pac`` in the JSON Schema).
+
+    The overlay, the JSON Schema and the docs are generated from this, so a field's standard,
+    CFIHOS id, mode and dimension are written once.
+    """
+    data = {k: v for k, v in {"standard": standard, "cfihos": cfihos, "mode": mode, "dimension": dimension}.items() if v}
+    if mode == "derived":
+        kwargs.setdefault("default", None)
+    return Field(description=description, json_schema_extra={"x-pac": data}, **kwargs)
+
+
+class Range(Strict):
+    """Limits that belong to the value (operating window, design envelope), in its unit."""
+
+    min: float | None = None
+    max: float | None = None
+
+    @model_validator(mode="after")
+    def _ordered(self) -> Range:
+        if self.min is None and self.max is None:
+            raise ValueError("a range needs min, max or both")
+        if self.min is not None and self.max is not None and self.min > self.max:
+            raise ValueError(f"min {self.min} is above max {self.max}")
+        return self
+
+
+Distribution = Literal["normal", "lognormal", "uniform", "triangular"]
+
+_DISTRIBUTION_PARAMETERS: dict[str, tuple[set[str], set[str]]] = {
+    # required, allowed
+    "normal": ({"sd"}, {"sd"}),
+    "lognormal": ({"gsd2"}, {"gsd2"}),
+    "uniform": ({"low", "high"}, {"low", "high"}),
+    "triangular": ({"low", "high"}, {"low", "high", "mode"}),
+}
+
+
+class Uncertainty(Strict):
+    """A value's uncertainty as a distribution. ``relative`` (the default): parameters are
+    factors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are
+    in the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's
+    convention), always relative."""
+
+    distribution: Distribution
+    relative: bool = True
+    sd: float | None = Field(default=None, gt=0)
+    gsd2: float | None = Field(default=None, ge=1)
+    low: float | None = None
+    high: float | None = None
+    mode: float | None = None
+    basis: str | None = Field(default=None, description="Where the uncertainty comes from (evidence, pedigree, source).")
+
+    @model_validator(mode="after")
+    def _parameters(self) -> Uncertainty:
+        required, allowed = _DISTRIBUTION_PARAMETERS[self.distribution]
+        given = {p for p in ("sd", "gsd2", "low", "high", "mode") if getattr(self, p) is not None}
+        if missing := required - given:
+            raise ValueError(f"a {self.distribution} distribution needs {', '.join(sorted(missing))}")
+        if extra := given - allowed:
+            raise ValueError(f"a {self.distribution} distribution takes no {', '.join(sorted(extra))}")
+        if self.low is not None and self.high is not None and self.low > self.high:
+            raise ValueError(f"low {self.low} is above high {self.high}")
+        if self.mode is not None and not (self.low if self.low is not None else -math.inf) <= self.mode <= (
+            self.high if self.high is not None else math.inf
+        ):
+            raise ValueError("mode lies outside low..high")
+        return self
+
+
+def unit_of(code: str) -> tuple[units.Unit, str | None]:
+    """The parsed unit of ``code`` and, for a legacy spelling, the UCUM code to write instead."""
+    replacement = units.legacy_replacement(code)
+    return units.parse(replacement or code), replacement
+
+
+class Quantity(Strict):
+    """A value with its unit and where it came from.
+
+    ``provenance`` and ``status`` may be left out when an enclosing object or the document
+    states them; the validator then applies the nearest one, and reports a quantity that has
+    none. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.
+    """
+
+    value: float | Literal["TBD"]
+    unit: str = Field(description="UCUM code; a pressure carries {g} (gauge) or {a} (absolute).")
+    provenance: Provenance | None = None
+    status: Status | None = None
+    origin: Origin | None = None
+    source: str | None = Field(default=None, description="Citation, document or ref the value comes from.")
+    description: str | None = None
+    uncertainty: Uncertainty | None = None
+    scope: str | None = Field(default=None, description="What the value applies to, e.g. 'per batch', 'per train'.")
+    range: Range | None = None
+    case: Id | None = Field(default=None, description="The operating or design case the value belongs to.")
+
+    @model_validator(mode="after")
+    def _check(self) -> Quantity:
+        if isinstance(self.value, float) and not math.isfinite(self.value):
+            raise ValueError(f"value {self.value} is not a finite number")
+        if self.value == TBD and self.status not in (None, "draft"):
+            raise ValueError(f"TBD is only allowed while the value is a draft, not {self.status}")
+        try:
+            unit_of(self.unit)
+        except units.UnitError as exc:
+            raise ValueError(str(exc)) from None
+        if self.origin and self.provenance and self.origin not in ORIGINS[self.provenance]:
+            raise ValueError(f"origin {self.origin!r} does not refine provenance {self.provenance!r}")
+        if self.uncertainty and self.uncertainty.distribution == "lognormal" and isinstance(self.value, float) and self.value <= 0:
+            raise ValueError("a lognormal uncertainty needs a positive value")
+        return self
+
+
+def _dimension_check(dimension: str):
+    def check(q: Quantity) -> Quantity:
+        replacement = units.legacy_replacement(q.unit)
+        try:
+            units.check(replacement or q.unit, dimension)
+        except units.UnitError as exc:
+            raise ValueError(str(exc)) from None
+        return q
+
+    return check
+
+
+def quantity(dimension: str) -> Any:
+    """A ``Quantity`` type whose unit must belong to ``dimension`` (a key of ``units.DIMENSIONS``)."""
+    if dimension not in units.DIMENSIONS:
+        raise ValueError(f"unknown dimension {dimension!r}")
+    return Annotated[Quantity, AfterValidator(_dimension_check(dimension)), Field(json_schema_extra={"x-pac": {"dimension": dimension}})]
+
+
+#: Relative tolerance on a composition's sum.
+COMPOSITION_TOLERANCE = 1e-4
+
+
+class Composition(Strict):
+    """Fractions keyed by component id. They sum to 1 (or 100 with unit ``%``) within
+    ``COMPOSITION_TOLERANCE``; that the keys exist in the component list is a cross-file check."""
+
+    basis: Literal["mass", "mole"]
+    unit: Literal["1", "%"] = "1"
+    values: dict[Id, Annotated[float, Field(ge=0)]]
+    provenance: Provenance | None = None
+    status: Status | None = None
+    source: str | None = None
+
+    @model_validator(mode="after")
+    def _sums_to_one(self) -> Composition:
+        if not self.values:
+            raise ValueError("a composition needs at least one component")
+        total = sum(self.values.values())
+        full = 100.0 if self.unit == "%" else 1.0
+        if abs(total - full) > COMPOSITION_TOLERANCE * full:
+            raise ValueError(f"fractions sum to {total:g}, not {full:g}")
+        return self
+
+
+class Ref(Strict):
+    """A reference to a value in another document: ``{ref: "<alias>#<path>"}``.
+
+    The alias is declared in the plant manifest; the path walks keys (``climate.wind``), quoted
+    keys (``'upper limit site ambient temperature'``), id selectors (``bunds[bd_tanks]``) and
+    filters (``lines[Fluid=steam]``). See ``plant_formats.refs``.
+    """
+
+    ref: str = Field(pattern=r"^[a-z][a-z0-9_-]*#.+$")
+
+    @model_validator(mode="after")
+    def _parses(self) -> Ref:
+        from .refs import parse_ref
+
+        parse_ref(self.ref)
+        return self

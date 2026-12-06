@@ -1,0 +1,19 @@
+plant-formats
+Copyright 2026 The plant-formats contributors
+
+The code (src/, tests/) and the generated JSON Schemas (schemas/) are licensed under the Apache
+License, Version 2.0 (LICENSE). The specification (spec/, docs/) and the conformance suite
+(conformance/) are licensed under the Creative Commons Attribution 4.0 International License
+(LICENSE-SPEC).
+
+Attribution:
+
+- The format structure builds on Plant as Code by Acceleer (https://github.com/acceleer/plant-as-code,
+  README and formats/, CC BY 4.0), in particular the tagging format (pac/tagging), the reference
+  syntax ({ref: "<alias>#<path>"}) and the quantity notation. No Plant as Code example plant
+  (CC BY-NC 4.0) is included in this repository.
+- The core types and validation conventions build on ChemE-as-Code (https://github.com/ChemE-as-Code),
+  Process Intelligence Research, Delft University of Technology.
+
+The standards the formats refer to (DEXPI, CFIHOS, IFC, ISA-88/BatchML, BCF, UCUM, ISA-5.1) keep
+their own terms; this repository uses their names and structures, and copies none of their text.

@@ -1,0 +1,70 @@
+type: Quantity
+cases:
+  - name: given mass flow
+    data: {value: 1200, unit: kg/h, provenance: given}
+    dimension: mass_flow
+    valid: true
+  - name: provenance left to an enclosing object
+    data: {value: 35, unit: Cel}
+    valid: true
+  - name: every optional field
+    data:
+      value: 6
+      unit: "bar{g}"
+      provenance: assumed
+      origin: design-rule
+      status: checked
+      source: "design basis rev B, section 4"
+      description: design pressure, 10 % above the relief set pressure
+      uncertainty: {distribution: triangular, low: 0.9, high: 1.2, mode: 1.0}
+      scope: per train
+      range: {min: 0, max: 8}
+      case: design
+    dimension: pressure
+    valid: true
+  - name: TBD in a draft
+    data: {value: TBD, unit: m3, provenance: assumed, status: draft}
+    valid: true
+  - name: TBD with status left to the document
+    data: {value: TBD, unit: m3, provenance: assumed}
+    valid: true
+  - name: legacy unit is read (with a warning in a file)
+    data: {value: 6, unit: barg, provenance: given}
+    dimension: pressure
+    valid: true
+
+  - name: TBD in a released value
+    data: {value: TBD, unit: m3, provenance: assumed, status: released}
+    valid: false
+  - name: no unit
+    data: {value: 5, provenance: given}
+    valid: false
+  - name: bare number instead of a quantity
+    data: 5
+    valid: false
+  - name: unknown key
+    data: {value: 5, unit: m, provenance: given, units: m}
+    valid: false
+  - name: unknown provenance
+    data: {value: 5, unit: m, provenance: guessed}
+    valid: false
+  - name: origin that does not refine the provenance
+    data: {value: 5, unit: m, provenance: given, origin: simulated}
+    valid: false
+  - name: not a number
+    data: {value: .nan, unit: m, provenance: given}
+    valid: false
+  - name: unit of the wrong dimension
+    data: {value: 5, unit: kW, provenance: given}
+    dimension: mass_flow
+    valid: false
+  - name: pressure without gauge or absolute
+    data: {value: 5, unit: bar, provenance: given}
+    dimension: pressure
+    valid: false
+  - name: range upside down
+    data: {value: 5, unit: m, provenance: given, range: {min: 8, max: 2}}
+    valid: false
+  - name: case that is not an id
+    data: {value: 5, unit: m, provenance: given, case: Design Case}
+    valid: false

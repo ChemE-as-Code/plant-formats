@@ -1,0 +1,30 @@
+type: Composition
+cases:
+  - name: mass fractions
+    data: {basis: mass, values: {water: 0.7, ethanol: 0.3}}
+    valid: true
+  - name: mole percent
+    data: {basis: mole, unit: "%", values: {nitrogen: 78.08, oxygen: 20.95, argon: 0.97}}
+    valid: true
+  - name: sum within tolerance
+    data: {basis: mole, values: {a: 0.33333, b: 0.33333, c: 0.33334}}
+    valid: true
+
+  - name: does not sum to one
+    data: {basis: mass, values: {water: 0.7, ethanol: 0.2}}
+    valid: false
+  - name: negative fraction
+    data: {basis: mass, values: {water: 1.1, ethanol: -0.1}}
+    valid: false
+  - name: positional vector instead of keyed values
+    data: {basis: mass, values: [0.7, 0.3]}
+    valid: false
+  - name: key that is not an id
+    data: {basis: mass, values: {Water: 1.0}}
+    valid: false
+  - name: unknown basis
+    data: {basis: volume, values: {water: 1.0}}
+    valid: false
+  - name: empty
+    data: {basis: mass, values: {}}
+    valid: false

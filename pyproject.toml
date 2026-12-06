@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "plant-formats"
+version = "0.1.0"
+description = "Shared, standards-based file formats for chemical plants as code: core types, models, JSON Schema and a conformance suite"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE-SPEC", "NOTICE"]
+requires-python = ">=3.10"
+authors = [{ name = "The plant-formats contributors" }]
+keywords = ["DEXPI", "CFIHOS", "IFC", "UCUM", "process engineering", "plant engineering", "pydantic", "JSON Schema"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Manufacturing",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = ["pydantic>=2.9", "pyyaml>=6.0"]
+
+[project.urls]
+Repository = "https://github.com/ChemE-as-Code/plant-formats"
+Issues = "https://github.com/ChemE-as-Code/plant-formats/issues"
+
+[project.scripts]
+plant-formats = "plant_formats.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "jsonschema>=4.23"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/plant_formats"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
