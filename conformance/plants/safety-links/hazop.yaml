@@ -1,0 +1,9 @@
+schema: pac/hazop/0.3
+nodes:
+  - {id: n1, title: Compressor, design_intent: Compress the gas., equipment: [K-1101, compressor_1]}
+safeguards:
+  - {id: sg1, title: I-1 trips the compressor, kind: sif, sif: sif_1, plant: [LSLL-1101, XV-1103]}
+  - {id: sg2, title: I-2 trips the compressor, kind: sif, sif: sif_2, plant: [TSHH-1102]}
+sifs:
+  - {id: sif_1, title: Level low-low, function: {ref: "cause_effect#functions[I-1]"}, sil: 1}
+  - {id: sif_2, title: Temperature high-high, function: {ref: "cause_effect#functions[I-2]"}, sil: 1}

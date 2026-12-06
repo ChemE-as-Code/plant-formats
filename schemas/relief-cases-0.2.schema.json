@@ -1,0 +1,1176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/relief-cases-0.2.schema.json",
+  "title": "ReliefCases",
+  "$defs": {
+    "Device": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "device": {
+          "description": "The relief device's tag.",
+          "pattern": "^\\S+$",
+          "title": "Device",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "protects": {
+          "description": "Tags of the equipment and lines it protects.",
+          "items": {
+            "pattern": "^\\S+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Protects",
+          "type": "array"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "enum": [
+                "conventional",
+                "balanced_bellows",
+                "pilot",
+                "rupture_disc",
+                "open_vent",
+                "breather"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type",
+          "x-pac": {
+            "mode": "value",
+            "standard": "API 520-1 sizing concepts"
+          }
+        },
+        "phase": {
+          "anyOf": [
+            {
+              "enum": [
+                "vapour",
+                "liquid",
+                "two-phase"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phase",
+          "x-pac": {
+            "mode": "value",
+            "standard": "API 520-1 sizing concepts"
+          }
+        },
+        "set": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Set pressure; the P&ID valve's where it has one.",
+          "x-pac": {
+            "mode": "value",
+            "standard": "API 520-1 sizing concepts"
+          }
+        },
+        "mawp": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure"
+            },
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The protected item's maximum allowable working pressure.",
+          "title": "Mawp",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "API 520-1 sizing concepts"
+          }
+        },
+        "relieving_scenarios": {
+          "items": {
+            "$ref": "#/$defs/ReliefScenario"
+          },
+          "title": "Relieving Scenarios",
+          "type": "array"
+        },
+        "governing_scenario": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Governing Scenario",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "relief_cases#devices[*].relieving_scenarios[*]"
+            ]
+          }
+        },
+        "required_relieving_rate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "mass_flow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The governing scenario's rate.",
+          "x-pac": {
+            "mode": "value",
+            "standard": "API 520-1 sizing concepts"
+          }
+        },
+        "accumulation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "API 520-1 sizing concepts"
+          }
+        },
+        "back_pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "API 520-1 sizing concepts"
+          }
+        },
+        "required_effective_area": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "area"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "API 520-1 sizing concepts"
+          }
+        },
+        "orifice": {
+          "anyOf": [
+            {
+              "enum": [
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "J",
+                "K",
+                "L",
+                "M",
+                "N",
+                "P",
+                "Q",
+                "R",
+                "T"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orifice",
+          "x-pac": {
+            "mode": "value",
+            "standard": "API 526 orifice letters"
+          }
+        },
+        "profile": {
+          "items": {
+            "$ref": "#/$defs/ProfilePoint"
+          },
+          "title": "Profile",
+          "type": "array"
+        },
+        "discharge": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where it discharges: atmosphere (and where), a header, a vent line.",
+          "title": "Discharge",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "device",
+        "protects"
+      ],
+      "title": "Device",
+      "type": "object"
+    },
+    "EmergencyVent": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "device": {
+          "anyOf": [
+            {
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Device"
+        },
+        "protects": {
+          "items": {
+            "pattern": "^\\S+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Protects",
+          "type": "array"
+        },
+        "side": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Side"
+        },
+        "required_relieving_rate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "mass_flow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "protects"
+      ],
+      "title": "EmergencyVent",
+      "type": "object"
+    },
+    "Header": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "anyOf": [
+            {
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "required_relieving_rate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "mass_flow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Header",
+      "type": "object"
+    },
+    "ProfilePoint": {
+      "additionalProperties": false,
+      "description": "A point of the inlet or outlet pressure profile.",
+      "properties": {
+        "at": {
+          "title": "At",
+          "type": "string"
+        },
+        "dp": {
+          "$ref": "#/$defs/Quantity",
+          "description": "Pressure drop to this point.",
+          "x-dimension": "pressure_difference",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "at",
+        "dp"
+      ],
+      "title": "ProfilePoint",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A value with its unit and where it came from.\n\n``provenance`` and ``status`` may be left out when an enclosing object or the document\nstates them; the validator then applies the nearest one, and reports a quantity that has\nnone. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Limits that belong to the value (operating window, design envelope), in its unit.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "Ref": {
+      "additionalProperties": false,
+      "description": "A reference to a value in another document: ``{ref: \"<alias>#<path>\"}``.\n\nThe alias is declared in the plant manifest; the path walks keys (``climate.wind``), quoted\nkeys (``'upper limit site ambient temperature'``), id selectors (``bunds[bd_tanks]``) and\nfilters (``lines[Fluid=steam]``). See ``plant_formats.refs``.",
+      "properties": {
+        "ref": {
+          "pattern": "^[a-z][a-z0-9_-]*#.+$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "title": "Ref",
+      "type": "object"
+    },
+    "ReliefScenario": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "blocked_outlet",
+            "fire",
+            "control_valve_failure",
+            "check_valve_failure",
+            "inadvertent_valve_opening",
+            "cooling_failure",
+            "reflux_failure",
+            "power_failure",
+            "instrument_air_failure",
+            "utility_failure",
+            "abnormal_heat_input",
+            "heat_exchanger_tube_rupture",
+            "thermal_expansion",
+            "chemical_reaction",
+            "gas_blowby",
+            "heat_leak",
+            "vacuum",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "API 521 causes of overpressure (concepts)"
+          }
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "required_relieving_rate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "mass_flow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "API 520-1 sizing concepts"
+          }
+        },
+        "relieving_pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "API 520-1 sizing concepts"
+          }
+        },
+        "relieving_temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "temperature"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "API 520-1 sizing concepts"
+          }
+        },
+        "credible": {
+          "default": true,
+          "description": "false: considered and not credible; say why in notes.",
+          "title": "Credible",
+          "type": "boolean",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "side": {
+          "anyOf": [
+            {
+              "enum": [
+                "pressure",
+                "vacuum"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A tank vent's case (API 2000 / ISO 28300 concepts).",
+          "title": "Side",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "title": "ReliefScenario",
+      "type": "object"
+    },
+    "Stack": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "diameter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Stack",
+      "type": "object"
+    },
+    "ThermalRelief": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "device": {
+          "anyOf": [
+            {
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Its tag, where it has one yet.",
+          "title": "Device",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "protects": {
+          "items": {
+            "pattern": "^\\S+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Protects",
+          "type": "array"
+        },
+        "relieving_scenario": {
+          "default": "thermal expansion of blocked-in liquid",
+          "title": "Relieving Scenario",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "API 521 causes of overpressure (concepts)"
+          }
+        },
+        "discharge": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Discharge"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "protects"
+      ],
+      "title": "ThermalRelief",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
+      "properties": {
+        "distribution": {
+          "enum": [
+            "normal",
+            "lognormal",
+            "uniform",
+            "triangular"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "relative": {
+          "default": true,
+          "title": "Relative",
+          "type": "boolean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "gsd2": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gsd2"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the uncertainty comes from (evidence, pedigree, source).",
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    },
+    "Vent": {
+      "additionalProperties": false,
+      "description": "A low-pressure tank's breathing (pressure and vacuum) vent.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "device": {
+          "anyOf": [
+            {
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Device"
+        },
+        "protects": {
+          "items": {
+            "pattern": "^\\S+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Protects",
+          "type": "array"
+        },
+        "relieving_scenarios": {
+          "items": {
+            "$ref": "#/$defs/ReliefScenario"
+          },
+          "title": "Relieving Scenarios",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "protects"
+      ],
+      "title": "Vent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A plant's relief cases (``relief-cases.yaml``).",
+  "properties": {
+    "schema": {
+      "const": "pac/relief-cases/0.2",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "devices": {
+      "items": {
+        "$ref": "#/$defs/Device"
+      },
+      "title": "Devices",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "API 520-1 / API 521 relieving scenarios; API 526 orifice letters"
+      }
+    },
+    "thermal_relief": {
+      "items": {
+        "$ref": "#/$defs/ThermalRelief"
+      },
+      "title": "Thermal Relief",
+      "type": "array"
+    },
+    "emergency_vents": {
+      "items": {
+        "$ref": "#/$defs/EmergencyVent"
+      },
+      "title": "Emergency Vents",
+      "type": "array"
+    },
+    "vents": {
+      "items": {
+        "$ref": "#/$defs/Vent"
+      },
+      "title": "Vents",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "API 2000 / ISO 28300 concepts (low-pressure tanks' breathing)"
+      }
+    },
+    "header": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Header"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "stack": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Stack"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}

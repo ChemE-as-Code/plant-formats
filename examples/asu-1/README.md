@@ -12,7 +12,9 @@ double-column process without an argon column, with liquid backup storage.
 | `components.yaml` | `pac/components/0.1`: the five components (DEXPI material components with CAS, ChEBI, formula, molar mass) that every composition is keyed by |
 | `simulation-basis.yaml` | `pac/simulation-basis/0.2`, profile `pac-process`: the DWSIM simulation's method (Peng-Robinson, the fitted Ar/O2 kij), its case, tear streams, convergence and the specifications of 19 process steps, keyed by the process model's ids, every value with a UCUM unit |
 | `pipe-classes.yaml` | `pac/pipe-classes/0.3`: 7 pipe classes and 3 insulation types, every value a quantity |
-| `equipment-list.yaml`, `line-list.yaml`, `instrument-list.yaml` | `pac/equipment-list`, `pac/line-list`, `pac/instrument-list` 0.1: 13 items, 15 lines, 12 instruments under DEXPI 2.0.1 attribute names; checked against `tagging.yaml`. They become derived from the P&ID once it is DEXPI YAML |
+| `equipment-list.yaml`, `line-list.yaml`, `instrument-list.yaml` | `pac/equipment-list`, `pac/line-list`, `pac/instrument-list` 0.1: all 40 equipment items and 81 lines of the library plant (the first ones converted by hand, the rest by script), 12 instruments, under DEXPI 2.0.1 attribute names; checked against `tagging.yaml`. They become derived from the P&ID once it is DEXPI YAML |
+| `hazop.yaml` | `pac/hazop/0.3`: the linked scenario model, part of HAZOP study H-03 with 7 scenarios and the screening LOPA of I-11, I-12, I-14 (RRF 100, SIL 2); HAZOP, LOPA and bow-tie views are generated from it |
+| `cause-effect.yaml`, `relief-cases.yaml`, `hazardous-areas.yaml` | `pac/cause-effect/0.4`, `pac/relief-cases/0.2`, `pac/hazardous-areas/0.2`: 6 C&E functions, 8 relief devices and vents, 9 oxygen-enriched or oxygen-deficient sources |
 | `datasheets/` | `pac/datasheet/0.3`: K-1101, C-3101, P-4101A and T-4101 under CFIHOS 2.0 property names; design conditions refer to the equipment list, ambient values to the design basis |
 
 ```sh

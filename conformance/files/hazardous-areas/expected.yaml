@@ -1,0 +1,22 @@
+# The findings each file must produce (rule and line), and no others.
+ha-derived-gas-group.yaml:
+  - {rule: pac.value-invalid, line: 5}
+ha-dust-zone-for-gas.yaml:
+  - {rule: pac.value-invalid, line: 1}
+ha-flammable-without-zone.yaml:
+  - {rule: pac.value-invalid, line: 1}
+ha-grade.yaml:
+  - {rule: pac.value-invalid, line: 11}
+ha-position-not-length.yaml:
+  - {rule: pac.value-invalid, line: 26}
+ha-source-nowhere.yaml:
+  - {rule: pac.value-invalid, line: 28}
+ha-sphere-without-radius.yaml:
+  - {rule: pac.value-invalid, line: 26}
+ha-unit-in-key.yaml:
+  - {rule: pac.field-unknown, line: 6}
+ha-unknown-source.yaml:
+  - {rule: pac.value-invalid, line: 1}
+ha-valid.yaml: []
+ha-zone-for-asphyxiant.yaml:
+  - {rule: pac.value-invalid, line: 1}

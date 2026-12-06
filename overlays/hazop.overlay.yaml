@@ -1,0 +1,205 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: hazop
+documents: [hazop]
+schemas: [pac/hazop/0.3]
+
+sections:
+  - {path: title, standard: pac}
+  - {path: scope, standard: pac}
+  - {path: risk_matrix, standard: pac}
+  - {path: tolerable_frequency, standard: CCPS LOPA concepts; IEC 61511-3 annex}
+  - {path: modes, standard: pac}
+  - {path: nodes, standard: IEC 61882 concepts}
+  - {path: deviations, standard: IEC 61882 concepts}
+  - {path: scenarios, standard: IEC 61882 concepts; CCPS LOPA concepts; IEC 61511-3 annex}
+  - {path: safeguards, standard: IEC 61882 concepts}
+  - {path: sifs, standard: IEC 61511-1 concepts}
+  - {path: recommendations, standard: IEC 61882 concepts}
+  - {path: obsolete, standard: pac}
+
+fields:
+  - {path: title, type: text, mode: value}
+  - {path: scope, type: text, mode: value}
+  - {path: risk_matrix, type: mapping, mode: value, note: The owner's matrix (PaC 0.2's severity section).}
+  - {path: risk_matrix.title, type: text, mode: value}
+  - {path: risk_matrix.source, type: text, mode: value}
+  - {path: risk_matrix.categories, type: list, mode: value}
+  - {path: 'risk_matrix.categories[*]', type: mapping, mode: value}
+  - {path: 'risk_matrix.categories[*].id', type: text, mode: value}
+  - {path: 'risk_matrix.categories[*].title', type: text, mode: value}
+  - {path: risk_matrix.severity, type: list, mode: value}
+  - {path: 'risk_matrix.severity[*]', type: mapping, mode: value}
+  - {path: 'risk_matrix.severity[*].code', type: text, mode: value}
+  - {path: 'risk_matrix.severity[*].title', type: text, mode: value}
+  - {path: 'risk_matrix.severity[*].description', type: text, mode: value}
+  - {path: 'risk_matrix.severity[*].descriptions', type: mapping, mode: value, note: 'Per category id, what the level means.'}
+  - {path: 'risk_matrix.severity[*].descriptions[*]', type: text, mode: value}
+  - {path: 'risk_matrix.severity[*].frequency', type: mapping, mode: value, note: A likelihood level's frequencies.}
+  - {path: 'risk_matrix.severity[*].frequency.min', type: quantity, dimension: frequency, mode: value}
+  - {path: 'risk_matrix.severity[*].frequency.max', type: quantity, dimension: frequency, mode: value}
+  - {path: risk_matrix.likelihood, type: list, mode: value}
+  - {path: 'risk_matrix.likelihood[*]', type: mapping, mode: value}
+  - {path: 'risk_matrix.likelihood[*].code', type: text, mode: value}
+  - {path: 'risk_matrix.likelihood[*].title', type: text, mode: value}
+  - {path: 'risk_matrix.likelihood[*].description', type: text, mode: value}
+  - {path: 'risk_matrix.likelihood[*].descriptions', type: mapping, mode: value, note: 'Per category id, what the level means.'}
+  - {path: 'risk_matrix.likelihood[*].descriptions[*]', type: text, mode: value}
+  - {path: 'risk_matrix.likelihood[*].frequency', type: mapping, mode: value, note: A likelihood level's frequencies.}
+  - {path: 'risk_matrix.likelihood[*].frequency.min', type: quantity, dimension: frequency, mode: value}
+  - {path: 'risk_matrix.likelihood[*].frequency.max', type: quantity, dimension: frequency, mode: value}
+  - {path: risk_matrix.bands, type: list, mode: value}
+  - {path: 'risk_matrix.bands[*]', type: mapping, mode: value}
+  - {path: 'risk_matrix.bands[*].code', type: text, mode: value}
+  - {path: 'risk_matrix.bands[*].title', type: text, mode: value}
+  - {path: 'risk_matrix.bands[*].description', type: text, mode: value}
+  - {path: 'risk_matrix.bands[*].requires_action', type: bool, mode: value, note: The owner's policy asks for a recommendation in this band.}
+  - {path: risk_matrix.cells, type: mapping, mode: value, note: 'severity code -> likelihood code -> band code, for every pair.'}
+  - {path: 'risk_matrix.cells[*]', type: mapping, mode: value}
+  - {path: 'risk_matrix.cells[*][*]', type: text, mode: value}
+  - {path: risk_matrix.notes, type: text, mode: value}
+  - {path: tolerable_frequency, type: mapping, mode: value, note: category -> severity code -> the owner's tolerable frequency.}
+  - {path: 'tolerable_frequency[*]', type: mapping, mode: value}
+  - {path: 'tolerable_frequency[*][*]', type: quantity, dimension: frequency, mode: value}
+  - {path: modes, type: list, mode: value, note: Operating modes the study covers.}
+  - {path: 'modes[*]', type: mapping, mode: value}
+  - {path: 'modes[*].id', type: text, mode: value}
+  - {path: 'modes[*].title', type: text, mode: value}
+  - {path: 'modes[*].description', type: text, mode: value}
+  - {path: nodes, type: list, mode: value}
+  - {path: 'nodes[*]', type: mapping, mode: value}
+  - {path: 'nodes[*].id', type: text, mode: value}
+  - {path: 'nodes[*].title', type: text, mode: value}
+  - {path: 'nodes[*].design_intent', standard: IEC 61882 concepts, type: text, mode: value}
+  - {path: 'nodes[*].equipment', type: list, mode: value, note: The tags of the node's equipment and instruments.}
+  - {path: 'nodes[*].equipment[*]', type: text, mode: value}
+  - {path: 'nodes[*].lines', type: list, mode: value, note: The line numbers of the node.}
+  - {path: 'nodes[*].lines[*]', type: text, mode: value}
+  - {path: 'nodes[*].modes', type: list, mode: value}
+  - path: nodes[*].modes[*]
+    type: id
+    of: ['hazop#modes[*]']
+    mode: value
+  - {path: 'nodes[*].status', type: text, mode: value}
+  - {path: 'nodes[*].notes', type: text, mode: value}
+  - {path: deviations, type: list, mode: value}
+  - {path: 'deviations[*]', type: mapping, mode: value}
+  - {path: 'deviations[*].id', type: text, mode: value}
+  - path: deviations[*].node
+    type: id
+    of: ['hazop#nodes[*]']
+    mode: value
+  - {path: 'deviations[*].guide_word', standard: IEC 61882 concepts, type: text, mode: value}
+  - {path: 'deviations[*].parameter', standard: IEC 61882 concepts, type: text, mode: value, note: 'flow, pressure, temperature, level, composition, speed, ...'}
+  - {path: 'deviations[*].description', type: text, mode: value}
+  - {path: 'deviations[*].not_credible', type: text, mode: value, note: Why the deviation has no credible cause (then no scenarios).}
+  - {path: 'deviations[*].status', type: text, mode: value}
+  - {path: 'deviations[*].notes', type: text, mode: value}
+  - {path: scenarios, type: list, mode: value}
+  - {path: 'scenarios[*]', type: mapping, mode: value}
+  - {path: 'scenarios[*].id', type: text, mode: value}
+  - path: scenarios[*].deviation
+    type: id
+    of: ['hazop#deviations[*]']
+    mode: value
+  - {path: 'scenarios[*].cause', standard: IEC 61882 concepts, type: text, mode: value}
+  - {path: 'scenarios[*].consequence', standard: IEC 61882 concepts, type: text, mode: value}
+  - {path: 'scenarios[*].plant', type: list, mode: value, note: Tags of the plant objects the scenario involves.}
+  - {path: 'scenarios[*].plant[*]', type: text, mode: value}
+  - {path: 'scenarios[*].modes', type: list, mode: value}
+  - path: scenarios[*].modes[*]
+    type: id
+    of: ['hazop#modes[*]']
+    mode: value
+  - {path: 'scenarios[*].safeguards', type: list, mode: value}
+  - path: scenarios[*].safeguards[*]
+    type: id
+    of: ['hazop#safeguards[*]']
+    mode: value
+  - {path: 'scenarios[*].recommendations', type: list, mode: value}
+  - path: scenarios[*].recommendations[*]
+    type: id
+    of: ['hazop#recommendations[*]']
+    mode: value
+  - {path: 'scenarios[*].risk', type: mapping, mode: value}
+  - {path: 'scenarios[*].risk.initial', type: list, mode: value, note: 'Before any safeguard is credited: the cause''s likelihood.'}
+  - {path: 'scenarios[*].risk.initial[*]', type: mapping, mode: value}
+  - path: scenarios[*].risk.initial[*].category
+    type: id
+    of: ['hazop#risk_matrix.categories[*]']
+    mode: value
+  - {path: 'scenarios[*].risk.initial[*].severity', type: text, mode: value}
+  - {path: 'scenarios[*].risk.initial[*].likelihood', type: text, mode: value}
+  - {path: 'scenarios[*].risk.initial[*].basis', type: text, mode: value, note: 'Why: the evidence and the safeguards credited.'}
+  - {path: 'scenarios[*].risk.initial[*].band', type: text, mode: derived, note: Looked up in the matrix; never written.}
+  - {path: 'scenarios[*].risk.residual', type: list, mode: value, note: With the safeguards the scenario names.}
+  - {path: 'scenarios[*].risk.residual[*]', type: mapping, mode: value}
+  - path: scenarios[*].risk.residual[*].category
+    type: id
+    of: ['hazop#risk_matrix.categories[*]']
+    mode: value
+  - {path: 'scenarios[*].risk.residual[*].severity', type: text, mode: value}
+  - {path: 'scenarios[*].risk.residual[*].likelihood', type: text, mode: value}
+  - {path: 'scenarios[*].risk.residual[*].basis', type: text, mode: value, note: 'Why: the evidence and the safeguards credited.'}
+  - {path: 'scenarios[*].risk.residual[*].band', type: text, mode: derived, note: Looked up in the matrix; never written.}
+  - path: scenarios[*].category
+    type: id
+    of: ['hazop#risk_matrix.categories[*]']
+    mode: value
+    note: The LOPA's category, for its target.
+  - {path: 'scenarios[*].severity', standard: CCPS LOPA concepts; IEC 61511-3 annex, type: text, mode: value, note: 'The LOPA''s severity code, for its target.'}
+  - {path: 'scenarios[*].initiating_event', standard: CCPS LOPA concepts; IEC 61511-3 annex, type: mapping, mode: value}
+  - {path: 'scenarios[*].initiating_event.cause', type: text, mode: value, note: Only where it differs from the scenario's cause.}
+  - {path: 'scenarios[*].initiating_event.frequency', standard: CCPS LOPA concepts; IEC 61511-3 annex, type: quantity, dimension: frequency, mode: value}
+  - {path: 'scenarios[*].conditional_modifiers', standard: CCPS LOPA concepts; IEC 61511-3 annex, type: mapping, mode: value, note: 'Probability of ignition, of presence, ..., each a fraction.'}
+  - {path: 'scenarios[*].conditional_modifiers[*]', type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'scenarios[*].independent_protection_layers', standard: CCPS LOPA concepts; IEC 61511-3 annex, type: list, mode: value}
+  - {path: 'scenarios[*].independent_protection_layers[*]', type: mapping, mode: value}
+  - path: scenarios[*].independent_protection_layers[*].safeguard
+    type: id
+    of: ['hazop#safeguards[*]']
+    mode: value
+  - {path: 'scenarios[*].independent_protection_layers[*].pfd', standard: CCPS LOPA concepts; IEC 61511-3 annex, type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'scenarios[*].independent_protection_layers[*].basis', type: text, mode: value}
+  - path: scenarios[*].sif
+    type: id
+    of: ['hazop#sifs[*]']
+    mode: value
+    note: The SIF whose SIL this scenario sets.
+  - {path: 'scenarios[*].target_frequency', standard: CCPS LOPA concepts; IEC 61511-3 annex, type: quantity, dimension: frequency, mode: value, note: 'Only where it is not tolerable_frequency[category][severity].'}
+  - {path: 'scenarios[*].result', mode: derived, note: 'The mitigated frequency, the gap and the required SIL (lopa_result).'}
+  - {path: 'scenarios[*].status', type: text, mode: value}
+  - {path: 'scenarios[*].notes', type: text, mode: value}
+  - {path: safeguards, type: list, mode: value}
+  - {path: 'safeguards[*]', type: mapping, mode: value}
+  - {path: 'safeguards[*].id', type: text, mode: value}
+  - {path: 'safeguards[*].title', type: text, mode: value}
+  - {path: 'safeguards[*].kind', type: text, mode: value}
+  - {path: 'safeguards[*].plant', type: list, mode: value, note: 'Tags of the instruments, valves and equipment it consists of.'}
+  - {path: 'safeguards[*].plant[*]', type: text, mode: value}
+  - path: safeguards[*].sif
+    type: id
+    of: ['hazop#sifs[*]']
+    mode: value
+    note: A kind sif safeguard's function.
+  - {path: 'safeguards[*].barrier', type: text, mode: value, note: 'Bow-tie side: prevention stops the cause becoming the deviation; mitigation acts once it exists.'}
+  - {path: 'safeguards[*].status', type: text, mode: value}
+  - {path: 'safeguards[*].notes', type: text, mode: value}
+  - {path: sifs, type: list, mode: value}
+  - {path: 'sifs[*]', type: mapping, mode: value}
+  - {path: 'sifs[*].id', type: text, mode: value}
+  - {path: 'sifs[*].title', type: text, mode: value}
+  - {path: 'sifs[*].number', type: text, mode: value, note: 'The C&E number on the drawings, e.g. I-11.'}
+  - {path: 'sifs[*].function', type: ref, mode: ref, note: 'The cause and effect function, cause_effect#functions[<key>].'}
+  - {path: 'sifs[*].sil', standard: IEC 61511-1 concepts, type: number, mode: value, note: The SIL allocated.}
+  - {path: 'sifs[*].demand_mode', standard: IEC 61511-1 concepts, type: text, mode: value}
+  - {path: 'sifs[*].pfd_avg', standard: IEC 61511-1 concepts, type: quantity, dimension: dimensionless, mode: value, note: From the SIL verification.}
+  - {path: 'sifs[*].notes', type: text, mode: value}
+  - {path: recommendations, type: list, mode: value}
+  - {path: 'recommendations[*]', type: mapping, mode: value}
+  - {path: 'recommendations[*].id', type: text, mode: value}
+  - {path: 'recommendations[*].text', type: text, mode: value}
+  - {path: 'recommendations[*].owner', type: text, mode: value}
+  - {path: 'recommendations[*].state', type: text, mode: value}
+  - {path: 'recommendations[*].response', type: text, mode: value}
+  - {path: obsolete, mode: value, note: Not modelled in 0.3; accepted as written.}

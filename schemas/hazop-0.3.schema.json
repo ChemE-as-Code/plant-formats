@@ -1,0 +1,1718 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/hazop-0.3.schema.json",
+  "title": "Hazop",
+  "$defs": {
+    "Band": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "requires_action": {
+          "default": false,
+          "description": "The owner's policy asks for a recommendation in this band.",
+          "title": "Requires Action",
+          "type": "boolean",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "code",
+        "title"
+      ],
+      "title": "Band",
+      "type": "object"
+    },
+    "Category": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "Category",
+      "type": "object"
+    },
+    "Deviation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "node": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Node",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazop#nodes[*]"
+            ]
+          }
+        },
+        "guide_word": {
+          "enum": [
+            "no",
+            "more",
+            "less",
+            "as-well-as",
+            "part-of",
+            "reverse",
+            "other-than",
+            "early",
+            "late",
+            "before",
+            "after"
+          ],
+          "title": "Guide Word",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61882 concepts"
+          }
+        },
+        "parameter": {
+          "description": "flow, pressure, temperature, level, composition, speed, ...",
+          "title": "Parameter",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61882 concepts"
+          }
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "not_credible": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why the deviation has no credible cause (then no scenarios).",
+          "title": "Not Credible",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "node",
+        "guide_word",
+        "parameter"
+      ],
+      "title": "Deviation",
+      "type": "object"
+    },
+    "FrequencyBand": {
+      "additionalProperties": false,
+      "description": "A likelihood level's band of frequencies: from ``min`` up to ``max``; one may be open.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "frequency"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "frequency"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "FrequencyBand",
+      "type": "object"
+    },
+    "InitiatingEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "cause": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only where it differs from the scenario's cause.",
+          "title": "Cause",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "frequency": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "frequency",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CCPS LOPA concepts; IEC 61511-3 annex"
+          }
+        }
+      },
+      "required": [
+        "frequency"
+      ],
+      "title": "InitiatingEvent",
+      "type": "object"
+    },
+    "Level": {
+      "additionalProperties": false,
+      "description": "A severity or likelihood level of the owner's matrix.",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "descriptions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Per category id, what the level means.",
+          "title": "Descriptions",
+          "type": "object",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "frequency": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FrequencyBand"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A likelihood level's frequencies.",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "code",
+        "title"
+      ],
+      "title": "Level",
+      "type": "object"
+    },
+    "Mode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "Mode",
+      "type": "object"
+    },
+    "Node": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "design_intent": {
+          "title": "Design Intent",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61882 concepts"
+          }
+        },
+        "equipment": {
+          "description": "The tags of the node's equipment and instruments.",
+          "items": {
+            "pattern": "^\\S+$",
+            "type": "string"
+          },
+          "title": "Equipment",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "lines": {
+          "description": "The line numbers of the node.",
+          "items": {
+            "pattern": "^\\S+$",
+            "type": "string"
+          },
+          "title": "Lines",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "modes": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Modes",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazop#modes[*]"
+            ]
+          }
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "design_intent"
+      ],
+      "title": "Node",
+      "type": "object"
+    },
+    "ProtectionLayer": {
+      "additionalProperties": false,
+      "description": "A safeguard credited as an independent protection layer, with its probability of failure\non demand in this scenario.",
+      "properties": {
+        "safeguard": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Safeguard",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazop#safeguards[*]"
+            ]
+          }
+        },
+        "pfd": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "dimensionless",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CCPS LOPA concepts; IEC 61511-3 annex"
+          }
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "safeguard",
+        "pfd"
+      ],
+      "title": "ProtectionLayer",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A value with its unit and where it came from.\n\n``provenance`` and ``status`` may be left out when an enclosing object or the document\nstates them; the validator then applies the nearest one, and reports a quantity that has\nnone. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Limits that belong to the value (operating window, design envelope), in its unit.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "Rating": {
+      "additionalProperties": false,
+      "description": "One rating of a scenario in one category of the matrix.",
+      "properties": {
+        "category": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Category",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazop#risk_matrix.categories[*]"
+            ]
+          }
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "likelihood": {
+          "title": "Likelihood",
+          "type": "string"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why: the evidence and the safeguards credited.",
+          "title": "Basis",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "band": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Looked up in the matrix; never written.",
+          "title": "Band",
+          "x-pac": {
+            "mode": "derived"
+          }
+        }
+      },
+      "required": [
+        "category",
+        "severity",
+        "likelihood"
+      ],
+      "title": "Rating",
+      "type": "object"
+    },
+    "Recommendation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner"
+        },
+        "state": {
+          "default": "proposed",
+          "enum": [
+            "proposed",
+            "open",
+            "closed",
+            "rejected"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "response": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "Recommendation",
+      "type": "object"
+    },
+    "Ref": {
+      "additionalProperties": false,
+      "description": "A reference to a value in another document: ``{ref: \"<alias>#<path>\"}``.\n\nThe alias is declared in the plant manifest; the path walks keys (``climate.wind``), quoted\nkeys (``'upper limit site ambient temperature'``), id selectors (``bunds[bd_tanks]``) and\nfilters (``lines[Fluid=steam]``). See ``plant_formats.refs``.",
+      "properties": {
+        "ref": {
+          "pattern": "^[a-z][a-z0-9_-]*#.+$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "title": "Ref",
+      "type": "object"
+    },
+    "Risk": {
+      "additionalProperties": false,
+      "properties": {
+        "initial": {
+          "description": "Before any safeguard is credited: the cause's likelihood.",
+          "items": {
+            "$ref": "#/$defs/Rating"
+          },
+          "title": "Initial",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "residual": {
+          "description": "With the safeguards the scenario names.",
+          "items": {
+            "$ref": "#/$defs/Rating"
+          },
+          "title": "Residual",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "title": "Risk",
+      "type": "object"
+    },
+    "RiskMatrix": {
+      "additionalProperties": false,
+      "description": "The plant's risk matrix, as the owner writes it (IEC 61882 leaves the criteria to the\norganisation). Levels and bands are listed from the least to the most: severity least severe\nfirst, likelihood least likely first, bands lowest risk first.",
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/$defs/Category"
+          },
+          "minItems": 1,
+          "title": "Categories",
+          "type": "array"
+        },
+        "severity": {
+          "items": {
+            "$ref": "#/$defs/Level"
+          },
+          "minItems": 1,
+          "title": "Severity",
+          "type": "array"
+        },
+        "likelihood": {
+          "items": {
+            "$ref": "#/$defs/Level"
+          },
+          "minItems": 1,
+          "title": "Likelihood",
+          "type": "array"
+        },
+        "bands": {
+          "items": {
+            "$ref": "#/$defs/Band"
+          },
+          "minItems": 1,
+          "title": "Bands",
+          "type": "array"
+        },
+        "cells": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "description": "severity code -> likelihood code -> band code, for every pair.",
+          "title": "Cells",
+          "type": "object",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "categories",
+        "severity",
+        "likelihood",
+        "bands",
+        "cells"
+      ],
+      "title": "RiskMatrix",
+      "type": "object"
+    },
+    "Safeguard": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "control",
+            "alarm",
+            "interlock",
+            "sif",
+            "relief",
+            "check_valve",
+            "mechanical",
+            "procedure",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "plant": {
+          "description": "Tags of the instruments, valves and equipment it consists of.",
+          "items": {
+            "pattern": "^\\S+$",
+            "type": "string"
+          },
+          "title": "Plant",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "sif": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A kind sif safeguard's function.",
+          "title": "Sif",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazop#sifs[*]"
+            ]
+          }
+        },
+        "barrier": {
+          "default": "mitigation",
+          "description": "Bow-tie side: prevention stops the cause becoming the deviation; mitigation acts once it exists.",
+          "enum": [
+            "prevention",
+            "mitigation"
+          ],
+          "title": "Barrier",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "kind"
+      ],
+      "title": "Safeguard",
+      "type": "object"
+    },
+    "Scenario": {
+      "additionalProperties": false,
+      "description": "One cause and one consequence of a deviation: a worksheet row, a LOPA row, a path of the\nbow-tie.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "deviation": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Deviation",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazop#deviations[*]"
+            ]
+          }
+        },
+        "cause": {
+          "title": "Cause",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61882 concepts"
+          }
+        },
+        "consequence": {
+          "title": "Consequence",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61882 concepts"
+          }
+        },
+        "plant": {
+          "description": "Tags of the plant objects the scenario involves.",
+          "items": {
+            "pattern": "^\\S+$",
+            "type": "string"
+          },
+          "title": "Plant",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "modes": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Modes",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazop#modes[*]"
+            ]
+          }
+        },
+        "safeguards": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Safeguards",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazop#safeguards[*]"
+            ]
+          }
+        },
+        "recommendations": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Recommendations",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazop#recommendations[*]"
+            ]
+          }
+        },
+        "risk": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Risk"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "category": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The LOPA's category, for its target.",
+          "title": "Category",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazop#risk_matrix.categories[*]"
+            ]
+          }
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The LOPA's severity code, for its target.",
+          "title": "Severity",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CCPS LOPA concepts; IEC 61511-3 annex"
+          }
+        },
+        "initiating_event": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InitiatingEvent"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CCPS LOPA concepts; IEC 61511-3 annex"
+          }
+        },
+        "conditional_modifiers": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Quantity",
+            "x-dimension": "dimensionless"
+          },
+          "description": "Probability of ignition, of presence, ..., each a fraction.",
+          "title": "Conditional Modifiers",
+          "type": "object",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CCPS LOPA concepts; IEC 61511-3 annex"
+          }
+        },
+        "independent_protection_layers": {
+          "items": {
+            "$ref": "#/$defs/ProtectionLayer"
+          },
+          "title": "Independent Protection Layers",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CCPS LOPA concepts; IEC 61511-3 annex"
+          }
+        },
+        "sif": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The SIF whose SIL this scenario sets.",
+          "title": "Sif",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazop#sifs[*]"
+            ]
+          }
+        },
+        "target_frequency": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "frequency"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only where it is not tolerable_frequency[category][severity].",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CCPS LOPA concepts; IEC 61511-3 annex"
+          }
+        },
+        "result": {
+          "default": null,
+          "description": "The mitigated frequency, the gap and the required SIL (lopa_result).",
+          "title": "Result",
+          "x-pac": {
+            "mode": "derived"
+          }
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "deviation",
+        "cause",
+        "consequence"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    },
+    "Sif": {
+      "additionalProperties": false,
+      "description": "A safety instrumented function and its SIL (IEC 61511). Its sensors, logic and final\nelements are the cause and effect's function it names.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The C&E number on the drawings, e.g. I-11.",
+          "title": "Number",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "function": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The cause and effect function, cause_effect#functions[<key>].",
+          "x-pac": {
+            "mode": "ref"
+          }
+        },
+        "sil": {
+          "description": "The SIL allocated.",
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "title": "Sil",
+          "type": "integer",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61511-1 concepts"
+          }
+        },
+        "demand_mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "low",
+                "high",
+                "continuous"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Demand Mode",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61511-1 concepts"
+          }
+        },
+        "pfd_avg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "From the SIL verification.",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61511-1 concepts"
+          }
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "sil"
+      ],
+      "title": "Sif",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
+      "properties": {
+        "distribution": {
+          "enum": [
+            "normal",
+            "lognormal",
+            "uniform",
+            "triangular"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "relative": {
+          "default": true,
+          "title": "Relative",
+          "type": "boolean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "gsd2": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gsd2"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the uncertainty comes from (evidence, pedigree, source).",
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A hazard study (``hazop.yaml``): the linked scenario model.",
+  "properties": {
+    "schema": {
+      "const": "pac/hazop/0.3",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scope"
+    },
+    "risk_matrix": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RiskMatrix"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The owner's matrix (PaC 0.2's severity section).",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "tolerable_frequency": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "frequency"
+        },
+        "type": "object"
+      },
+      "description": "category -> severity code -> the owner's tolerable frequency.",
+      "title": "Tolerable Frequency",
+      "type": "object",
+      "x-pac": {
+        "mode": "value",
+        "standard": "CCPS LOPA concepts; IEC 61511-3 annex"
+      }
+    },
+    "modes": {
+      "description": "Operating modes the study covers.",
+      "items": {
+        "$ref": "#/$defs/Mode"
+      },
+      "title": "Modes",
+      "type": "array",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/Node"
+      },
+      "title": "Nodes",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 61882 concepts"
+      }
+    },
+    "deviations": {
+      "items": {
+        "$ref": "#/$defs/Deviation"
+      },
+      "title": "Deviations",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 61882 concepts"
+      }
+    },
+    "scenarios": {
+      "items": {
+        "$ref": "#/$defs/Scenario"
+      },
+      "title": "Scenarios",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 61882 concepts; CCPS LOPA concepts; IEC 61511-3 annex"
+      }
+    },
+    "safeguards": {
+      "items": {
+        "$ref": "#/$defs/Safeguard"
+      },
+      "title": "Safeguards",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 61882 concepts"
+      }
+    },
+    "sifs": {
+      "items": {
+        "$ref": "#/$defs/Sif"
+      },
+      "title": "Sifs",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 61511-1 concepts"
+      }
+    },
+    "recommendations": {
+      "items": {
+        "$ref": "#/$defs/Recommendation"
+      },
+      "title": "Recommendations",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 61882 concepts"
+      }
+    },
+    "obsolete": {
+      "default": null,
+      "description": "Not modelled in 0.3; accepted as written.",
+      "title": "Obsolete",
+      "x-pac": {
+        "mode": "value"
+      }
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}

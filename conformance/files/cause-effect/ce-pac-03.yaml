@@ -1,0 +1,8 @@
+schema: pac/cause-effect/0.3
+causes:
+  C-1011H: {title: TK-101 high level, initiators: [{function: pif_1011, trip_point: {above: {value: 90, unit: "%", provenance: specified}}}]}
+  C-2104: {title: R-201 jacket condensate block closed, initiators: [{function: pif_2101, healthy: XV-2104 closed and TV-2101 closed}]}
+effects:
+  E-XV1011: {final_elements: [xv_1011], action: close, dcs_operated: true}
+functions:
+  F-1011: {title: TK-101 high level, class: process, causes: [C-1011H], effects: {E-XV1011: {}}}

@@ -1,0 +1,4 @@
+schema: pac/tagging/0.1
+equipment_tag: {pattern: "^(?<code>[A-Z]{1,2})-(?<unit>[1-9])(?<seq>[0-9]{3})$"}
+instrument_tag: {pattern: "^(?<letters>[A-Z]{2,6})-(?<loop>[1-9][0-9]{3})$"}
+line_number: {pattern: "^(?<fluid>[A-Z]{2,4})-(?<unit>[1-9])(?<seq>[0-9]{3})$"}

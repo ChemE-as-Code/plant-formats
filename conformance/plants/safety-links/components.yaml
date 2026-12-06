@@ -1,0 +1,4 @@
+schema: pac/components/0.1
+provenance: given
+components:
+  - {id: nitrogen, Label: Nitrogen, CASRegistryNumber: 7727-37-9}

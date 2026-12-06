@@ -1,0 +1,101 @@
+# ASU-1 relief cases, eight of its relief devices and vents, in pac/relief-cases/0.2: what each
+# protects, the scenarios it was checked against, the governing one, and the protected item's
+# design pressure as a reference into the equipment list.
+# From the ChemE-as-Code process library (processes/asu-1: DESIGN.md section 4 "Relief case list",
+# D-011, D-083, D-090; piping/special-items.yaml; equipment/datasheets/C-1102.yaml), CC BY 4.0.
+#
+# The case list is preliminary (ASSUMED in the library): relieving rates and set pressures come
+# with the sizing in detail engineering, so they are TBD in this draft. The one rate the library
+# has calculated is the C-1102 air blow-by through its open vent (D-083, D-090).
+schema: pac/relief-cases/0.2
+provenance: assumed
+status: draft
+
+devices:
+  - id: psv_1109
+    device: PSV-1109
+    protects: [C-1101, AIR-1002]
+    type: conventional
+    phase: vapour
+    relieving_scenarios:
+      - {id: blocked_outlet, kind: blocked_outlet, description: "MAC at surge or maximum IGV with AIR-1004 blocked; backup to UIC-1102.", required_relieving_rate: {value: TBD, unit: kg/h}}
+      - {id: fire, kind: fire, description: Fire case of the packed column., required_relieving_rate: {value: TBD, unit: kg/h}}
+    discharge: Atmosphere, local (air).
+  - id: psv_3114
+    device: PSV-3114
+    protects: [C-3102]
+    type: conventional
+    phase: vapour
+    relieving_scenarios:
+      - id: blocked_outlet
+        kind: blocked_outlet
+        description: Waste N2 outlet blocked (PIC-3110 failure) with the expander and the JT valves running.
+        required_relieving_rate: {value: TBD, unit: kg/h}
+    governing_scenario: blocked_outlet
+    discharge: Outside the cold box, elevated through VNT-3002 (O2-rich, safe location).
+  - id: psv_3116
+    device: PSV-3116
+    protects: [C-3101]
+    type: conventional
+    phase: vapour
+    mawp: {ref: "equipment_list#equipment[eq_c3101].UpperLimitDesignPressure"}
+    relieving_scenarios:
+      - {id: blocked_outlet, kind: blocked_outlet, description: MAC deadhead feed with the GAN and liquid outlets blocked., required_relieving_rate: {value: TBD, unit: kg/h}}
+    governing_scenario: blocked_outlet
+    discharge: Outside the cold box, elevated through VNT-3003 (N2).
+  - id: psv_3119
+    device: PSV-3119
+    protects: [K-3101, E-3104, AIR-3002]
+    type: conventional
+    phase: vapour
+    relieving_scenarios:
+      - {id: blocked_outlet, kind: blocked_outlet, description: K-3101 discharge blocked (KT-3101 inlet XV-3117 closed)., required_relieving_rate: {value: TBD, unit: kg/h}}
+    governing_scenario: blocked_outlet
+    discharge: Atmosphere (air), local.
+  - id: psv_4122
+    device: PSV-4122
+    protects: [K-4101, E-4102]
+    type: conventional
+    phase: vapour
+    mawp: {ref: "equipment_list#equipment[eq_k4101].UpperLimitDesignPressure"}
+    relieving_scenarios:
+      - {id: blocked_outlet, kind: blocked_outlet, description: K-4101 blocked outlet at maximum speed (ESD XV-4118 closed)., required_relieving_rate: {value: TBD, unit: kg/h}}
+    governing_scenario: blocked_outlet
+    discharge: To VNT-4002 through the silencer S-4101.
+  - id: wn_1002_vent
+    device: WN-1002
+    protects: [C-1102]
+    type: open_vent
+    phase: vapour
+    mawp: {value: 1, unit: "bar{g}", provenance: specified, source: C-1102 design pressure (equipment list)}
+    relieving_scenarios:
+      - id: air_blowby
+        kind: gas_blowby
+        description: >-
+          Air blow-by through CHWR-1001 when the DCAC chimney tray loses its seal, until I-03 trips:
+          choked air at 5.92 bara through the full DN150 bore.
+        required_relieving_rate: {value: 95.1, unit: t/h, provenance: calculated, origin: correlation, source: "D-090; C-1102 datasheet"}
+    governing_scenario: air_blowby
+    required_relieving_rate: {value: 95.1, unit: t/h, provenance: calculated, origin: correlation}
+    discharge: >-
+      The open top vent (DN900, no valve), elevated; with the design gas it passes 154.1 t/h at about
+      26 kPa(g) against the 1 bar(g) design, so no relief device is fitted (D-083).
+
+thermal_relief:
+  - {id: tsv_4140, device: TSV-4140, protects: [LOX-3001], relieving_scenario: Heat-in of LOX blocked between FV-3111 and the tank inlet valve., discharge: "Atmosphere, safe location."}
+  - {id: tsv_4141, device: TSV-4141, protects: [LIN-3001], relieving_scenario: Heat-in of LIN blocked between the P-03 control valve and the manual tank inlet valve.}
+
+vents:
+  - id: t4101_pressure
+    device: PSV-4123
+    protects: [T-4101]
+    relieving_scenarios:
+      - {id: heat_leak, kind: heat_leak, side: pressure, description: "Heat-leak increase (perlite settling or wetting, outer-tank damage).", required_relieving_rate: {value: TBD, unit: kg/h}}
+      - {id: fire, kind: fire, side: pressure, required_relieving_rate: {value: TBD, unit: kg/h}}
+      - {id: fill_overpressure, kind: other, side: pressure, description: Fill overpressure and roll-over., required_relieving_rate: {value: TBD, unit: kg/h}}
+    notes: To VNT-4001, a safe location (O2).
+  - id: t4101_vacuum
+    device: PSV-4142
+    protects: [T-4101]
+    relieving_scenarios:
+      - {id: draw_off, kind: vacuum, side: vacuum, description: Vacuum on fast draw-off (vacuum breaker)., required_relieving_rate: {value: TBD, unit: kg/h}}

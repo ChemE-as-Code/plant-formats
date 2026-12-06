@@ -1,0 +1,1400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/hazardous-areas-0.2.schema.json",
+  "title": "HazardousAreas",
+  "$defs": {
+    "ClassificationBasis": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "standards": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Standards",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "title": "ClassificationBasis",
+      "type": "object"
+    },
+    "ExMarking": {
+      "additionalProperties": false,
+      "description": "A marking (IEC 60079-0) for what has no datasheet: a board, or a device by tag.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item"
+        },
+        "designation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Designation"
+        },
+        "ex": {
+          "description": "As on the nameplate, e.g. Ex db IIB T4 Gb.",
+          "title": "Ex",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 60079-0 marking"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "ex"
+      ],
+      "title": "ExMarking",
+      "type": "object"
+    },
+    "Extent": {
+      "additionalProperties": false,
+      "description": "The volume a source classifies. ``centre`` defaults to the source's point (or its item);\n``inside``: the inside of the item; ``room``: the whole room; ``margin``: a distance round the\nitem.",
+      "properties": {
+        "shape": {
+          "enum": [
+            "sphere",
+            "hemisphere",
+            "cylinder",
+            "box",
+            "margin",
+            "inside",
+            "room"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "above": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "below": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "to_floor": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Floor"
+        },
+        "distance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "centre": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the extent comes from: a calculation, a table, a code's figure.",
+          "title": "Basis",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "shape"
+      ],
+      "title": "Extent",
+      "type": "object"
+    },
+    "Position": {
+      "additionalProperties": false,
+      "description": "A point in the plant frame, in one length unit: ``{x: 190, y: 114, z: 8, unit: m}``.",
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "title": "Z",
+          "type": "number"
+        },
+        "unit": {
+          "description": "A UCUM length unit.",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z",
+        "unit"
+      ],
+      "title": "Position",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A value with its unit and where it came from.\n\n``provenance`` and ``status`` may be left out when an enclosing object or the document\nstates them; the validator then applies the nearest one, and reports a quantity that has\nnone. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Limits that belong to the value (operating window, design envelope), in its unit.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "Ref": {
+      "additionalProperties": false,
+      "description": "A reference to a value in another document: ``{ref: \"<alias>#<path>\"}``.\n\nThe alias is declared in the plant manifest; the path walks keys (``climate.wind``), quoted\nkeys (``'upper limit site ambient temperature'``), id selectors (``bunds[bd_tanks]``) and\nfilters (``lines[Fluid=steam]``). See ``plant_formats.refs``.",
+      "properties": {
+        "ref": {
+          "pattern": "^[a-z][a-z0-9_-]*#.+$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "title": "Ref",
+      "type": "object"
+    },
+    "Room": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "room": {
+          "description": "The building's room (IfcSpace) id.",
+          "title": "Room",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "enum": [
+                0,
+                1,
+                2,
+                20,
+                21,
+                22
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone"
+        },
+        "substance": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Substance",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazardous_areas#substances[*]"
+            ]
+          }
+        },
+        "pressurised": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pressurised"
+        },
+        "electrical": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Electrical"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "id",
+        "room"
+      ],
+      "title": "Room",
+      "type": "object"
+    },
+    "SourceOfRelease": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "substance": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Substance",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazardous_areas#substances[*]"
+            ]
+          }
+        },
+        "grade_of_release": {
+          "enum": [
+            "continuous",
+            "primary",
+            "secondary"
+          ],
+          "title": "Grade Of Release",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 60079-10-1 concepts"
+          }
+        },
+        "item": {
+          "anyOf": [
+            {
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The equipment or line tag the release comes from.",
+          "title": "Item",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "nozzle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A nozzle of the item.",
+          "title": "Nozzle",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Position"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where, where the item does not say.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "room": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The building's room id.",
+          "title": "Room",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "type": {
+          "anyOf": [
+            {
+              "enum": [
+                "pump_seal",
+                "compressor_seal",
+                "flange",
+                "vent",
+                "psv_outlet",
+                "tank_vent",
+                "loading_arm",
+                "sample_point",
+                "interior",
+                "dust_interior",
+                "dust_filter",
+                "dust_transfer",
+                "dust_leak",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        },
+        "ventilation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ventilation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 60079-10-1 concepts"
+          }
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "enum": [
+                0,
+                1,
+                2,
+                20,
+                21,
+                22
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "None for a source that is not explosive (oxidant, asphyxiant, toxic).",
+          "title": "Zone",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 60079-10-1 concepts"
+          }
+        },
+        "extent": {
+          "items": {
+            "$ref": "#/$defs/Extent"
+          },
+          "title": "Extent",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 60079-10-1 concepts"
+          }
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "id",
+        "substance",
+        "grade_of_release"
+      ],
+      "title": "SourceOfRelease",
+      "type": "object"
+    },
+    "Substance": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "component": {
+          "description": "The process model's component id (its data: the simulation basis's).",
+          "title": "Component",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "flammable_gas",
+                "flammable_liquid",
+                "combustible_dust",
+                "oxidant",
+                "asphyxiant",
+                "toxic"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only where it is not the component's (oxidant, asphyxiant, toxic added in 0.2).",
+          "title": "Kind",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "temperature_class": {
+          "anyOf": [
+            {
+              "enum": [
+                "T1",
+                "T2",
+                "T3",
+                "T4",
+                "T5",
+                "T6"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature Class",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 60079-0"
+          }
+        },
+        "vapour_density": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Relative to air, where the component has no molar mass.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "layer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A dust layer's thickness (0.1's layer_mm).",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The process model's label.",
+          "title": "Name",
+          "x-pac": {
+            "mode": "derived"
+          }
+        },
+        "gas_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The component's.",
+          "title": "Gas Group",
+          "x-pac": {
+            "mode": "derived",
+            "standard": "IEC 60079-20-1"
+          }
+        },
+        "auto_ignition_temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "temperature"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The component's (0.1's auto_ignition_c).",
+          "x-pac": {
+            "mode": "derived"
+          }
+        },
+        "flash_point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "temperature"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The component's (0.1's flash_point_c).",
+          "x-pac": {
+            "mode": "derived"
+          }
+        },
+        "lower_explosion_limit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The component's (0.1's lel_vol_pct).",
+          "x-pac": {
+            "mode": "derived"
+          }
+        },
+        "dust_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dust Group",
+          "x-pac": {
+            "mode": "derived",
+            "standard": "IEC 60079-10-2"
+          }
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "id",
+        "component"
+      ],
+      "title": "Substance",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
+      "properties": {
+        "distribution": {
+          "enum": [
+            "normal",
+            "lognormal",
+            "uniform",
+            "triangular"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "relative": {
+          "default": true,
+          "title": "Relative",
+          "type": "boolean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "gsd2": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gsd2"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the uncertainty comes from (evidence, pedigree, source).",
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    },
+    "Ventilation": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "outdoor, indoor-natural, indoor-artificial, ...",
+          "title": "Type",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 60079-10-1 concepts"
+          }
+        },
+        "degree": {
+          "anyOf": [
+            {
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Degree of dilution.",
+          "title": "Degree",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 60079-10-1 concepts"
+          }
+        },
+        "availability": {
+          "anyOf": [
+            {
+              "enum": [
+                "good",
+                "fair",
+                "poor"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Availability",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 60079-10-1 concepts"
+          }
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Ventilation",
+      "type": "object"
+    },
+    "ZoneArea": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "zone": {
+          "enum": [
+            0,
+            1,
+            2,
+            20,
+            21,
+            22
+          ],
+          "title": "Zone",
+          "type": "integer",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 60079-10-1 concepts"
+          }
+        },
+        "substance": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Substance",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazardous_areas#substances[*]"
+            ]
+          }
+        },
+        "bund": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The layout's bund, building#structures.bunds[<id>].",
+          "x-pac": {
+            "mode": "ref"
+          }
+        },
+        "box": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Extent"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A volume that is not a bund (shape box).",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "sources": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "hazardous_areas#sources_of_release[*]"
+            ]
+          }
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "id",
+        "zone",
+        "substance"
+      ],
+      "title": "ZoneArea",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A plant's area classification (``hazardous-areas.yaml``).",
+  "properties": {
+    "schema": {
+      "const": "pac/hazardous-areas/0.2",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "classification_basis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ClassificationBasis"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 60079-10-1 / -10-2; NEC 505/506; ATEX 1999/92/EC"
+      }
+    },
+    "substances": {
+      "items": {
+        "$ref": "#/$defs/Substance"
+      },
+      "title": "Substances",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 60079-10-1 concepts"
+      }
+    },
+    "sources_of_release": {
+      "items": {
+        "$ref": "#/$defs/SourceOfRelease"
+      },
+      "title": "Sources Of Release",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 60079-10-1 concepts"
+      }
+    },
+    "zones": {
+      "items": {
+        "$ref": "#/$defs/ZoneArea"
+      },
+      "title": "Zones",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 60079-10-1 zones 0/1/2; IEC 60079-10-2 zones 20/21/22"
+      }
+    },
+    "rooms": {
+      "items": {
+        "$ref": "#/$defs/Room"
+      },
+      "title": "Rooms",
+      "type": "array",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "ex": {
+      "items": {
+        "$ref": "#/$defs/ExMarking"
+      },
+      "title": "Ex",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 60079-0"
+      }
+    },
+    "ex_by_kind": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "A marking per field device kind of the I/O list.",
+      "title": "Ex By Kind",
+      "type": "object",
+      "x-pac": {
+        "mode": "value"
+      }
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}
