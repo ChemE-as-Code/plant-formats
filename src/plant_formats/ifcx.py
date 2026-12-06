@@ -39,7 +39,7 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 
-from .core import Id, Strict, _Dimension, meta, quantity
+from .core import Id, Quantity, Strict, _Dimension, meta, quantity
 from .findings import Finding
 from .layout import (
     KEEP_CLEAR,
@@ -329,7 +329,9 @@ def namespace() -> Namespace:
         model = attribute.type.__args__[0] if is_list else attribute.type
         walker = _Walker()
         walker.model(model, "[*]" if is_list else "", False, "value", ())
-        fields = _collapse_quantities([{k: v for k, v in f.items() if k not in ("mode",)} for f in walker.fields], _dimensions(model, "[*]" if is_list else ""))
+        prefix = "[*]" if is_list else ""
+        fields = _collapse_quantities([{k: v for k, v in f.items() if k not in ("mode",)} for f in walker.fields],
+                                      _dimensions(model, prefix), _vector_paths(model, prefix))
         out.append(NamespaceAttribute(name=attribute.name, type="array" if is_list else "object", meaning=attribute.meaning, fields=fields))
     return Namespace(version=NAMESPACE_VERSION, attributes=out)
 
@@ -348,11 +350,23 @@ def _dimensions(model: type[BaseModel], prefix: str) -> dict[str, str]:
     return out
 
 
-def _collapse_quantities(fields: list[dict[str, Any]], dimensions: dict[str, str]) -> list[dict[str, Any]]:
-    """A vector quantity (``Lengths``, ``Polyline``) walks as a mapping with the quantity's own
-    fields; list it as one ``quantity`` entry, as a scalar quantity is."""
+def _vector_paths(model: type[BaseModel], prefix: str) -> set[str]:
+    """The fields of ``model`` that hold a vector quantity (a ``Quantity`` subclass such as
+    ``Lengths`` or ``Polyline``), by path."""
+    out = set()
+    for name, info in model.model_fields.items():
+        for arg in (info.annotation, *getattr(info.annotation, "__args__", ())):
+            base = getattr(arg, "__origin__", arg)
+            if isinstance(base, type) and issubclass(base, Quantity) and base is not Quantity:
+                out.add(f"{prefix}.{info.alias or name}" if prefix else info.alias or name)
+    return out
+
+
+def _collapse_quantities(fields: list[dict[str, Any]], dimensions: dict[str, str], vectors: set[str] = frozenset()) -> list[dict[str, Any]]:
+    """List a vector quantity (``Lengths``, ``Polyline``) as one ``quantity`` entry with
+    ``value: list``, whether the walker gave it as one entry or as a mapping of its own fields."""
     paths = {f["path"] for f in fields}
-    vectors = {p for p in paths if f"{p}.value" in paths and f"{p}.unit" in paths}
+    vectors = set(vectors) | {p for p in paths if f"{p}.value" in paths and f"{p}.unit" in paths}
     out = []
     for f in fields:
         if any(f["path"].startswith(f"{v}.") for v in vectors):

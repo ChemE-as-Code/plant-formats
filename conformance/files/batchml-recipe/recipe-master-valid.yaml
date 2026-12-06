@@ -1,0 +1,26 @@
+schema: pac/batchml-recipe/0.2
+provenance: assumed
+MasterRecipe:
+  ID: rcp_demo
+  LifeCycleState: Draft
+  Header:
+    ProductID: prd_x
+    BatchSize: {value: 10, unit: t, range: {min: 8, max: 12}}
+  Formula:
+    Parameter:
+      - {ID: feed, ParameterType: ProcessInput, MaterialID: rm_a, Value: {value: 11, unit: t}}
+      - {ID: product, ParameterType: ProcessOutput, MaterialID: prd_x, Value: {value: 10, unit: t}}
+      - {ID: temperature, ParameterType: ProcessParameter, Value: {value: 60, unit: Cel}}
+  RecipeElement:
+    - ID: procedure
+      RecipeElementType: Procedure
+      RecipeElement:
+        - ID: react
+          RecipeElementType: UnitProcedure
+          EquipmentRequirement:
+            - {ID: er_reactor, EquipmentClassID: Vessel, EquipmentID: [eq_r101], Constraint: [{ID: c_volume, Condition: "volume >= 15 m3"}]}
+          RecipeElement:
+            - ID: charge
+              RecipeElementType: Operation
+              RecipeElement:
+                - {ID: dose, RecipeElementType: Phase, Parameter: [{ID: duration, Value: {value: 30, unit: min}}]}

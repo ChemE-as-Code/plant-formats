@@ -72,8 +72,8 @@
         {
           "path": "size",
           "type": "quantity",
-          "note": "A box's [length, width, height].",
           "dimension": "length",
+          "note": "A box's [length, width, height].",
           "value": "list"
         },
         {
@@ -125,15 +125,15 @@
         {
           "path": "[*].min",
           "type": "quantity",
-          "note": "A box corner [x, y, z] in the element's own frame.",
           "dimension": "length",
+          "note": "A box corner [x, y, z] in the element's own frame.",
           "value": "list"
         },
         {
           "path": "[*].max",
           "type": "quantity",
-          "note": "The opposite corner.",
           "dimension": "length",
+          "note": "The opposite corner.",
           "value": "list"
         }
       ]
@@ -202,15 +202,15 @@
         {
           "path": "x",
           "type": "quantity",
-          "note": "Column lines along x, plant frame.",
           "dimension": "length",
+          "note": "Column lines along x, plant frame.",
           "value": "list"
         },
         {
           "path": "y",
           "type": "quantity",
-          "note": "Column lines along y, plant frame.",
           "dimension": "length",
+          "note": "Column lines along y, plant frame.",
           "value": "list"
         },
         {

@@ -1,0 +1,6 @@
+schema: pac/batchml-recipe/0.2
+provenance: specified
+MasterRecipe:
+  ID: rcp_demo
+  Header:
+    BatchSize: {value: 2, unit: h}

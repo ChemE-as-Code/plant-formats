@@ -1,0 +1,1164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/bcf-review-0.2.schema.json",
+  "title": "BcfReview",
+  "$defs": {
+    "Comment": {
+      "additionalProperties": false,
+      "description": "A comment on a topic (BCF Comment); the lead's disposition fields are Plant as Code's.",
+      "properties": {
+        "Author": {
+          "title": "Author",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Comment": {
+          "title": "Comment",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "disposition": {
+          "anyOf": [
+            {
+              "enum": [
+                "accept",
+                "accept-simplified",
+                "defer",
+                "reject"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disposition"
+        },
+        "action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What is done about it.",
+          "title": "Action",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "duplicates": {
+          "description": "ServerAssignedIds of topics this one repeats.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Duplicates",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "closed_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The commit or document that closes it.",
+          "title": "Closed By",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "work_package": {
+          "anyOf": [
+            {
+              "pattern": "^(none|later:.+)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Outside a work package: none, or later:<phase>.",
+          "title": "Work Package",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "phase": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phase"
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        }
+      },
+      "required": [
+        "Author",
+        "Comment"
+      ],
+      "title": "Comment",
+      "type": "object"
+    },
+    "Component": {
+      "additionalProperties": false,
+      "description": "A selected object: ``AuthoringToolId`` is the plant object's id or tag; ``IfcGuid`` an IFC\nobject's GlobalId.",
+      "properties": {
+        "IfcGuid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ifcguid",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "OriginatingSystem": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Originatingsystem",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "AuthoringToolId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The object's id or tag.",
+          "title": "Authoringtoolid",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        }
+      },
+      "title": "Component",
+      "type": "object"
+    },
+    "ComponentsData": {
+      "additionalProperties": false,
+      "properties": {
+        "Selection": {
+          "items": {
+            "$ref": "#/$defs/Component"
+          },
+          "title": "Selection",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        }
+      },
+      "title": "ComponentsData",
+      "type": "object"
+    },
+    "DocumentReference": {
+      "additionalProperties": false,
+      "properties": {
+        "Url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A link, or a path in the plant repository.",
+          "title": "Url",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "DocumentGuid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Documentguid",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        }
+      },
+      "title": "DocumentReference",
+      "type": "object"
+    },
+    "ExtensionsData": {
+      "additionalProperties": false,
+      "description": "The values a project allows (BCF 3.0 extensions.xml). A list given here replaces the\ndefault; a list left out leaves the field free (types and statuses: Plant as Code's).",
+      "properties": {
+        "TopicTypes": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Topictypes",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "TopicStatuses": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Topicstatuses",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Priorities": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Priorities",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Users": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Users",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Stages": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stages",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        }
+      },
+      "title": "ExtensionsData",
+      "type": "object"
+    },
+    "Seal": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        }
+      },
+      "required": [
+        "sha256"
+      ],
+      "title": "Seal",
+      "type": "object"
+    },
+    "Topic": {
+      "additionalProperties": false,
+      "description": "One finding (BCF Topic).",
+      "properties": {
+        "ServerAssignedId": {
+          "description": "The finding's id, unique across the plant, e.g. <review>#<n>.",
+          "title": "Serverassignedid",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Guid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Derived from the review and ServerAssignedId (topic_guid).",
+          "title": "Guid",
+          "x-pac": {
+            "mode": "derived",
+            "standard": "BCF 3.0"
+          }
+        },
+        "TopicType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Issue | Deviation, or the project's extensions.",
+          "title": "Topictype",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "TopicStatus": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Open | Accepted | Accepted simplified | Deferred | Rejected | Closed, or the project's.",
+          "title": "Topicstatus",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Title": {
+          "title": "Title",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Priority": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Priority",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Labels": {
+          "description": "The work packages that resolve it.",
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "review_actions#work_packages[*]"
+            ],
+            "standard": "BCF 3.0"
+          }
+        },
+        "CreationDate": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Default: the review's.",
+          "title": "Creationdate",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "CreationAuthor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Default: the review's.",
+          "title": "Creationauthor",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "ModifiedDate": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modifieddate",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "ModifiedAuthor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modifiedauthor",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "DueDate": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duedate",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "AssignedTo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assignedto",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Stage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Default: the review's.",
+          "title": "Stage",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "DocumentReferences": {
+          "items": {
+            "$ref": "#/$defs/DocumentReference"
+          },
+          "title": "Documentreferences",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "RelatedTopics": {
+          "description": "ServerAssignedIds of related topics.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Relatedtopics",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "ReferenceLinks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Referencelinks",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Comments": {
+          "items": {
+            "$ref": "#/$defs/Comment"
+          },
+          "title": "Comments",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Viewpoints": {
+          "items": {
+            "$ref": "#/$defs/Viewpoint"
+          },
+          "title": "Viewpoints",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        },
+        "recommendation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recommendation"
+        },
+        "deviation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TopicDeviation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "ServerAssignedId",
+        "Title"
+      ],
+      "title": "Topic",
+      "type": "object"
+    },
+    "TopicDeviation": {
+      "additionalProperties": false,
+      "description": "On a deviation review's topic: the finding the topic grades.",
+      "properties": {
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "enum": [
+                "accept",
+                "reject"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verdict"
+        }
+      },
+      "required": [
+        "rule"
+      ],
+      "title": "TopicDeviation",
+      "type": "object"
+    },
+    "Viewpoint": {
+      "additionalProperties": false,
+      "description": "A view of the topic: the selected objects, and optionally a camera file and a snapshot\n(BCF's markup ViewPoint with its visualization's Components inline).",
+      "properties": {
+        "Guid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Guid",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Viewpoint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The .bcfv file, if any.",
+          "title": "Viewpoint",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Snapshot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "An image file, e.g. a rendered crop of a sheet.",
+          "title": "Snapshot",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Index",
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        },
+        "Components": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ComponentsData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "BCF 3.0"
+          }
+        }
+      },
+      "title": "Viewpoint",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A review record (``review-<topic>.yaml``): its header and its topics.",
+  "properties": {
+    "schema": {
+      "enum": [
+        "pac/bcf-review/0.2",
+        "pac/bcf-review/0.1"
+      ],
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "Stage": {
+      "description": "The gate the review is for.",
+      "title": "Stage",
+      "type": "string",
+      "x-pac": {
+        "mode": "value",
+        "standard": "BCF 3.0"
+      }
+    },
+    "CreationAuthor": {
+      "description": "The reviewer: every topic's author.",
+      "title": "Creationauthor",
+      "type": "string",
+      "x-pac": {
+        "mode": "value",
+        "standard": "BCF 3.0"
+      }
+    },
+    "CreationDate": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Creationdate",
+      "x-pac": {
+        "mode": "value",
+        "standard": "BCF 3.0"
+      }
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "enum": [
+            "full",
+            "delta",
+            "deviations"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Kind"
+    },
+    "aspect": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "e.g. hvac, routing, supports",
+      "title": "Aspect",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "piping_scope": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Piping Scope",
+      "x-pac": {
+        "mode": "value",
+        "of": [
+          "routing#scopes[*]"
+        ]
+      }
+    },
+    "follows": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "A delta review: the alias of the review it follows.",
+      "title": "Follows",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "basis": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The commit reviewed.",
+      "title": "Basis",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "scope": {
+      "description": "The files or directories reviewed (added in 0.2).",
+      "items": {
+        "type": "string"
+      },
+      "title": "Scope",
+      "type": "array",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "reviewer_kind": {
+      "anyOf": [
+        {
+          "enum": [
+            "human",
+            "agent",
+            "self"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "An independent person or agent, or the author's own review (added in 0.2).",
+      "title": "Reviewer Kind",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "approved_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Who approved a self review (added in 0.2).",
+      "title": "Approved By",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "sealed": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Seal"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "summary": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Summary"
+    },
+    "Extensions": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ExtensionsData"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Added in 0.2.",
+      "x-pac": {
+        "mode": "value",
+        "standard": "BCF 3.0 extensions.xml"
+      }
+    },
+    "Topics": {
+      "items": {
+        "$ref": "#/$defs/Topic"
+      },
+      "title": "Topics",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "BCF 3.0"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "Stage",
+    "CreationAuthor"
+  ],
+  "type": "object"
+}

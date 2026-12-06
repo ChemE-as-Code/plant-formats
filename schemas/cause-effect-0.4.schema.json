@@ -1,0 +1,992 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/cause-effect-0.4.schema.json",
+  "title": "CauseEffect",
+  "$defs": {
+    "Bypass": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "none",
+            "maintenance_bypass",
+            "startup_override"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_duration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Bypass",
+      "type": "object"
+    },
+    "Cause": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "initiators": {
+          "items": {
+            "$ref": "#/$defs/Initiator"
+          },
+          "minItems": 1,
+          "title": "Initiators",
+          "type": "array"
+        },
+        "voting": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "MooN, e.g. 2oo3.",
+          "title": "Voting",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61511-1 concepts"
+          }
+        },
+        "on_detected_fault": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "trip, alarm or MooN (degraded voting).",
+          "title": "On Detected Fault",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61511-1 concepts"
+          }
+        },
+        "delay": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "logic": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logic"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "title",
+        "initiators"
+      ],
+      "title": "Cause",
+      "type": "object"
+    },
+    "Effect": {
+      "additionalProperties": false,
+      "properties": {
+        "final_elements": {
+          "description": "Tags of the valves and equipment, or a package signal's number.",
+          "items": {
+            "pattern": "^\\S+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Final Elements",
+          "type": "array"
+        },
+        "action": {
+          "description": "close, open, hold (a valve); trip, stop, start, hold (equipment); a package's command.",
+          "title": "Action",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "dcs_operated": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dcs Operated"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "final_elements",
+        "action"
+      ],
+      "title": "Effect",
+      "type": "object"
+    },
+    "Function": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "class": {
+          "description": "What the function is.",
+          "enum": [
+            "sif",
+            "bpcs_protection_layer",
+            "equipment",
+            "process"
+          ],
+          "title": "Class",
+          "type": "string"
+        },
+        "causes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Causes",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "cause_effect#causes[*]"
+            ]
+          }
+        },
+        "effects": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FunctionEffect"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": "Effect key -> its delay, if any.",
+          "title": "Effects",
+          "type": "object",
+          "x-pac": {
+            "mode": "value",
+            "of": [
+              "cause_effect#effects[*]"
+            ]
+          }
+        },
+        "logic": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logic"
+        },
+        "reset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reset"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61511-1 concepts"
+          }
+        },
+        "bypass": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bypass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61511-1 concepts"
+          }
+        },
+        "response_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61511-1 concepts"
+          }
+        },
+        "proof_test_interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61511-1 concepts"
+          }
+        },
+        "demand_mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "low",
+                "high",
+                "continuous"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Demand Mode",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61511-1 concepts"
+          }
+        },
+        "sheet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The P&ID sheet that shows it.",
+          "title": "Sheet",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "sil": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The hazard study's sifs[*].sil (pac/hazop): never written here.",
+          "title": "Sil",
+          "x-pac": {
+            "mode": "derived"
+          }
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "title",
+        "class",
+        "causes",
+        "effects"
+      ],
+      "title": "Function",
+      "type": "object"
+    },
+    "FunctionEffect": {
+      "additionalProperties": false,
+      "properties": {
+        "delayed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "FunctionEffect",
+      "type": "object"
+    },
+    "Initiator": {
+      "additionalProperties": false,
+      "properties": {
+        "function": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The P&ID model's ProcessInstrumentationFunction id (pif_<number>).",
+          "title": "Function",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "tag": {
+          "anyOf": [
+            {
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The initiating instrument's tag (added in 0.4).",
+          "title": "Tag",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ISA-5.1 letters or words, e.g. LSLL, HH (added in 0.4).",
+          "title": "Condition",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "trip_point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Limit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "IEC 61511-1 concepts"
+          }
+        },
+        "healthy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Limit"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The healthy state, as a limit or in words.",
+          "title": "Healthy",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "title": "Initiator",
+      "type": "object"
+    },
+    "Limit": {
+      "additionalProperties": false,
+      "description": "A trip point or healthy state: exactly one comparison with its value.",
+      "properties": {
+        "above": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "at_or_above": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "below": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "at_or_below": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Limit",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A value with its unit and where it came from.\n\n``provenance`` and ``status`` may be left out when an enclosing object or the document\nstates them; the validator then applies the nearest one, and reports a quantity that has\nnone. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Limits that belong to the value (operating window, design envelope), in its unit.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "Reset": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "manual",
+            "auto"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "enum": [
+                "field",
+                "control_room",
+                "both"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "Reset",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
+      "properties": {
+        "distribution": {
+          "enum": [
+            "normal",
+            "lognormal",
+            "uniform",
+            "triangular"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "relative": {
+          "default": true,
+          "title": "Relative",
+          "type": "boolean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "gsd2": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gsd2"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the uncertainty comes from (evidence, pedigree, source).",
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A plant's cause and effect matrix (``cause-effect.yaml``).",
+  "properties": {
+    "schema": {
+      "enum": [
+        "pac/cause-effect/0.4",
+        "pac/cause-effect/0.3"
+      ],
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "causes": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Cause"
+      },
+      "title": "Causes",
+      "type": "object",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 62881 concepts (cause and effect matrix) rows; IEC 61511-1 concepts"
+      }
+    },
+    "effects": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Effect"
+      },
+      "title": "Effects",
+      "type": "object",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 62881 concepts (cause and effect matrix) columns; IEC 61511-1 concepts final elements"
+      }
+    },
+    "functions": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Function"
+      },
+      "title": "Functions",
+      "type": "object",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IEC 61511-1 concepts"
+      }
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,40 @@
+schema: pac/hazardous-areas/0.2
+provenance: assumed
+classification_basis: {method: "IEC 60079-10-1 zones; outdoor, natural ventilation", standards: [IEC 60079-10-1]}
+substances:
+  - {id: meoh, component: methanol, kind: flammable_liquid, temperature_class: T2}
+  - {id: flour, component: flour, kind: combustible_dust, layer: {value: 5, unit: mm}}
+  - {id: n2, component: nitrogen, kind: asphyxiant}
+sources_of_release:
+  - id: p101_seal
+    substance: meoh
+    grade_of_release: secondary
+    item: P-101
+    type: pump_seal
+    ventilation: {type: outdoor, degree: medium, availability: good}
+    zone: 2
+    extent:
+      - {shape: cylinder, radius: {value: 3, unit: m}, above: {value: 1, unit: m}, to_floor: true}
+  - id: tk101_vent
+    substance: meoh
+    grade_of_release: primary
+    item: TK-101
+    nozzle: n_vent
+    type: tank_vent
+    zone: 1
+    extent:
+      - {shape: sphere, centre: {x: 12.0, y: 40.5, z: 9.0, unit: m}}
+  - {id: silo_in, substance: flour, grade_of_release: continuous, item: V-201, type: dust_interior, zone: 20, extent: [{shape: inside}]}
+  - {id: n2_vent, substance: n2, grade_of_release: primary, point: {x: 3000, y: 2000, z: 12000, unit: mm}, type: vent, extent: [{shape: sphere, radius: {value: 5, unit: m}}]}
+zones:
+  - {id: z_bund, zone: 2, substance: meoh, bund: {ref: "building#structures.bunds[bd_tanks]"}}
+  - id: z_pumps
+    zone: 2
+    substance: meoh
+    box: {shape: box, min: {x: 0, y: 0, z: 0, unit: m}, max: {x: 10, y: 6, z: 2, unit: m}}
+    sources: [p101_seal]
+rooms:
+  - {id: r_mcc, room: sp_mcc, pressurised: true, electrical: true}
+ex:
+  - {id: jb_1, item: JB-101, ex: Ex eb IIB T4 Gb}
+ex_by_kind: {transmitter: Ex ia IIB T3 Ga}

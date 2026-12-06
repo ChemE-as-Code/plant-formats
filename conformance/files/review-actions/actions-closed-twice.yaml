@@ -1,0 +1,4 @@
+schema: pac/review-actions/0.2
+work_packages:
+  - {id: wp_a, title: First, closes: ["r#1"]}
+  - {id: wp_b, title: Second, closes: ["r#1"]}

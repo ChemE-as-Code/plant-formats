@@ -1,0 +1,28 @@
+# The actions that answered ASU-1 layout review 14, in pac/review-actions/0.2: one work package per
+# finding, from the review's proposed actions; status and closing commit from the later reviews
+# that closed them (layout-review15 for #2, layout-review17 for #1).
+# From the ChemE-as-Code process library (processes/asu-1/reviews/), CC BY 4.0.
+schema: pac/review-actions/0.2
+date: 2026-10-24
+work_packages:
+  - id: wp_i03_supplier_entries
+    order: 1
+    title: The I-03 supplier requirements on the entries the suppliers read
+    change: >-
+      control/instrument-list.yaml LIC-1114: LV-1114 fully open passes at most 2 x 34.4 = 69 m3/h,
+      no larger trim (D-088 (4), D-090); equipment/datasheets/C-1101.yaml N7: the vortex breaker.
+    size: S
+    closes: [2026-10-24-layout-review14#1]
+    status: closed
+    closed_by: 0561b70
+  - id: wp_front_end_budget
+    order: 2
+    title: Answer D-080 (1) and lift the K-1101 hold
+    change: >-
+      S3 -> S4 32 kPa, S3 5.92 / S2 6.02 bara in process/flowsheet.yaml (D-089, 543e898); the
+      K-1101 datasheet outlet_pressure 6.02 bara citing D-089, the hold lifted (98218e4).
+    size: M
+    closes: [2026-10-24-layout-review14#2]
+    also_touches: [process/simulation.yaml, equipment/datasheets/K-1101.yaml]
+    status: closed
+    closed_by: 98218e4

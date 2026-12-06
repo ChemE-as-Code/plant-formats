@@ -1,0 +1,14 @@
+schema: pac/bcf-review/0.2
+Stage: basic
+CreationAuthor: reviewer
+Topics:
+  - ServerAssignedId: r#1
+    Title: Reactor jacket not drawn
+    Labels: [wp_jacket]
+    Viewpoints:
+      - Components: {Selection: [{AuthoringToolId: R-101}, {AuthoringToolId: eq_r101}]}
+  - ServerAssignedId: r#2
+    Title: Agitator seal not specified
+    Labels: [wp_seal]
+    Viewpoints:
+      - Components: {Selection: [{AuthoringToolId: A-101}, {AuthoringToolId: eq_a101}]}

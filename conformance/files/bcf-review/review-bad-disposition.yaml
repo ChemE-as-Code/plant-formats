@@ -1,0 +1,8 @@
+schema: pac/bcf-review/0.2
+Stage: basic
+CreationAuthor: reviewer
+Topics:
+  - ServerAssignedId: r#1
+    Title: A finding
+    Comments:
+      - {Author: lead, Comment: Later., disposition: postpone}

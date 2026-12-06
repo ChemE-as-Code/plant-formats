@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import __version__, overlay, schema
+from . import __version__, ifcx, overlay, schema
 from .validate import validate_file
 
 
@@ -60,6 +60,9 @@ def main(argv: list[str] | None = None) -> int:
     o.add_argument("--out", default="overlays")
     o.add_argument("--check", action="store_true", help="exit 1 if the files differ from the models")
     o.set_defaults(run=_overlay)
+    x = sub.add_parser("ifcx", help="check IFCX files, write IFCX from a layout, write the pac:: namespace", add_help=False)
+    x.add_argument("rest", nargs=argparse.REMAINDER)
+    x.set_defaults(run=lambda a: ifcx.main(a.rest or ["--help"]))
     args = parser.parse_args(argv)
     return args.run(args)
 

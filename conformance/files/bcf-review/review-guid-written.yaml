@@ -1,0 +1,7 @@
+schema: pac/bcf-review/0.2
+Stage: basic
+CreationAuthor: reviewer
+Topics:
+  - ServerAssignedId: r#1
+    Guid: 5f0e3c1a-0000-4000-8000-000000000001
+    Title: A finding

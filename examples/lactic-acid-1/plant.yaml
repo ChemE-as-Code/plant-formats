@@ -1,0 +1,10 @@
+# lactic-acid-1: lactic acid by batch fermentation, in the shared formats.
+# From the ChemE-as-Code process library (processes/lactic-acid-1), CC BY 4.0; see README.md.
+schema: pac/plant/0.1
+name: lactic-acid-1 (lactic acid by fermentation, 100 000 t/a)
+documents:
+  design_basis: design-basis.yaml
+  equipment: equipment.yaml
+  recipe: fermentation.batchml.yaml
+# The recipe refers to the design basis and names materials and equipment upstream of it.
+order: [design_basis, equipment, recipe]

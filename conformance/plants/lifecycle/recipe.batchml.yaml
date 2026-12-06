@@ -1,0 +1,16 @@
+schema: pac/batchml-recipe/0.2
+provenance: assumed
+MasterRecipe:
+  ID: rcp_x
+  Header: {ProductID: prd_x}
+  Formula:
+    Parameter:
+      - {ID: feed, ParameterType: ProcessInput, MaterialID: rm_b}
+  RecipeElement:
+    - ID: procedure
+      RecipeElementType: Procedure
+      RecipeElement:
+        - ID: react
+          RecipeElementType: UnitProcedure
+          EquipmentRequirement:
+            - {ID: er_reactor, EquipmentID: [eq_r101, eq_r102]}

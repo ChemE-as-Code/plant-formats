@@ -1,0 +1,19 @@
+# The findings each file must produce (rule and line), and no others.
+review-bad-disposition.yaml:
+  - {rule: pac.value-invalid, line: 8}
+review-component-empty.yaml:
+  - {rule: pac.value-invalid, line: 8}
+review-delta-without-follows.yaml:
+  - {rule: pac.value-invalid, line: 1}
+review-duplicate-topic.yaml:
+  - {rule: pac.value-invalid, line: 1}
+review-guid-written.yaml:
+  - {rule: pac.value-invalid, line: 5}
+review-no-title.yaml:
+  - {rule: pac.field-missing, line: 5}
+review-pac-01.yaml: []
+review-priority-not-in-extensions.yaml:
+  - {rule: pac.value-invalid, line: 1}
+review-status-unknown.yaml:
+  - {rule: pac.value-invalid, line: 1}
+review-valid.yaml: []

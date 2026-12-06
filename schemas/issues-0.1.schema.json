@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/issues-0.1.schema.json",
+  "title": "Issues",
+  "$defs": {
+    "HoldAccepted": {
+      "additionalProperties": false,
+      "description": "A hold the issue goes out with, still open.",
+      "properties": {
+        "value": {
+          "description": "The hold: its id, or its target as the holds file writes it.",
+          "title": "Value",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "accepted_by": {
+          "title": "Accepted By",
+          "type": "string"
+        },
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "proposed_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proposed By"
+        }
+      },
+      "required": [
+        "value",
+        "accepted_by",
+        "date"
+      ],
+      "title": "HoldAccepted",
+      "type": "object"
+    },
+    "Issue": {
+      "additionalProperties": false,
+      "properties": {
+        "revision": {
+          "description": "e.g. A, B, 0",
+          "title": "Revision",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "IFR",
+            "IFA",
+            "AFD",
+            "AFC",
+            "ASB"
+          ],
+          "title": "Status",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS-style document status"
+          }
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required for AFD, AFC and ASB.",
+          "title": "Approved By",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "documents": {
+          "description": "Document aliases or plant-relative paths.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Documents",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "holds_accepted": {
+          "items": {
+            "$ref": "#/$defs/HoldAccepted"
+          },
+          "title": "Holds Accepted",
+          "type": "array"
+        }
+      },
+      "required": [
+        "revision",
+        "date",
+        "status"
+      ],
+      "title": "Issue",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The plant's issue register (``issues.yaml``), oldest issue first.",
+  "properties": {
+    "schema": {
+      "const": "pac/issues/0.1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/Issue"
+      },
+      "title": "Issues",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}

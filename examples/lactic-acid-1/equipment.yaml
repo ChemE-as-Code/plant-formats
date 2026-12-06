@@ -1,0 +1,23 @@
+# lactic-acid-1 equipment, the 16 production fermenters R-201A to P, in the shared notation:
+# tags, DEXPI class names, quantities with units and provenance.
+# From the ChemE-as-Code process library (processes/lactic-acid-1/equipment/equipment-list.yaml),
+# CC BY 4.0. Design pressures and temperatures are concept values (ASSUMED in the library, D-016).
+provenance: assumed
+
+equipment:
+  - {id: eq_r201a, tag: R-201A, class: Vessel, service: "Production fermenter A (typical), batch, 323 K, pH 5 to 6 with milk of lime, not aerated", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201b, tag: R-201B, class: Vessel, service: "Production fermenter B, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201c, tag: R-201C, class: Vessel, service: "Production fermenter C, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201d, tag: R-201D, class: Vessel, service: "Production fermenter D, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201e, tag: R-201E, class: Vessel, service: "Production fermenter E, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201f, tag: R-201F, class: Vessel, service: "Production fermenter F, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201g, tag: R-201G, class: Vessel, service: "Production fermenter G, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201h, tag: R-201H, class: Vessel, service: "Production fermenter H, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201i, tag: R-201I, class: Vessel, service: "Production fermenter I, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201j, tag: R-201J, class: Vessel, service: "Production fermenter J, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201k, tag: R-201K, class: Vessel, service: "Production fermenter K, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201l, tag: R-201L, class: Vessel, service: "Production fermenter L, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201m, tag: R-201M, class: Vessel, service: "Production fermenter M, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201n, tag: R-201N, class: Vessel, service: "Production fermenter N, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201o, tag: R-201O, class: Vessel, service: "Production fermenter O, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}
+  - {id: eq_r201p, tag: R-201P, class: Vessel, service: "Production fermenter P, as R-201A", design_pressure: {value: 2.5, unit: "bar{g}"}, design_temperature: {value: 150, unit: Cel}}

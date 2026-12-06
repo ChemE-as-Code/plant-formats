@@ -1,0 +1,22 @@
+schema: pac/bcf-review/0.2
+Stage: basic
+CreationAuthor: reviewer
+CreationDate: 2026-10-24
+kind: full
+reviewer_kind: human
+Topics:
+  - ServerAssignedId: design-review#1
+    TopicType: Issue
+    TopicStatus: Open
+    Priority: major
+    Title: No suction strainer on P-101A/B
+    Labels: [wp_strainers]
+    Viewpoints:
+      - Components: {Selection: [{AuthoringToolId: P-101A}, {AuthoringToolId: P-101B}]}
+    Comments:
+      - {Author: lead, Comment: Add temporary strainers., Date: 2026-10-25, disposition: accept, work_package: none}
+  - ServerAssignedId: design-review#2
+    TopicType: Deviation
+    TopicStatus: Accepted
+    Title: Line crossing on P-04
+    deviation: {rule: cheme.line-crossing, target: Line_A+Line_B, verdict: accept}

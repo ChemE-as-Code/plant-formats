@@ -1,0 +1,3 @@
+schema: pac/deviations/0.4
+deviations:
+  - {rule: pac.unit-legacy, key: not-a-key, reason: as written, status: proposed}

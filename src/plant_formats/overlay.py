@@ -85,7 +85,7 @@ def _shape(annotation: Any, extras: Sequence[Any] = ()) -> _Shape:
         if issubclass(origin, Sequence | set | frozenset) and not issubclass(origin, str):
             homogeneous = len(args) == 1 or (len(args) == 2 and args[1] is Ellipsis)
             return _Shape("list", item=args[0] if args and homogeneous else Any)
-    if annotation is Quantity:
+    if isinstance(annotation, type) and issubclass(annotation, Quantity):
         return _Shape("quantity", _dimension(extras))
     if annotation is Ref:
         return _Shape("ref", ref=True)

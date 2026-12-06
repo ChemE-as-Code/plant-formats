@@ -1,0 +1,33 @@
+schema: pac/relief-cases/0.2
+provenance: calculated
+status: checked
+devices:
+  - id: psv_101
+    device: PSV-101
+    protects: [V-101]
+    type: conventional
+    phase: vapour
+    set: {value: 10, unit: "bar{g}", provenance: specified}
+    mawp: {value: 10, unit: "bar{g}", provenance: specified}
+    relieving_scenarios:
+      - {id: blocked, kind: blocked_outlet, required_relieving_rate: {value: 12.5, unit: t/h}}
+      - {id: fire, kind: fire, required_relieving_rate: {value: 9800, unit: kg/h}, relieving_pressure: {value: 13.1, unit: "bar{a}"}}
+      - {id: cw, kind: cooling_failure, credible: false, notes: No cooling water on this vessel.}
+    governing_scenario: blocked
+    required_relieving_rate: {value: 12500, unit: kg/h}
+    accumulation: {value: 10, unit: "%"}
+    back_pressure: {value: 0.5, unit: "bar{g}"}
+    required_effective_area: {value: TBD, unit: cm2}
+    orifice: J
+    profile: [{at: inlet, dp: {value: 0.2, unit: bar}}]
+thermal_relief:
+  - {id: tsv_102, device: TSV-102, protects: [CW-1002]}
+vents:
+  - id: tk_201_breathing
+    device: PVV-201
+    protects: [TK-201]
+    relieving_scenarios:
+      - {id: out, kind: other, side: pressure, description: Filling., required_relieving_rate: {value: 120, unit: kg/h}}
+      - {id: in, kind: vacuum, side: vacuum, description: Emptying., required_relieving_rate: {value: 90, unit: kg/h}}
+header: {line: FL-1001, required_relieving_rate: {value: 12.5, unit: t/h}}
+stack: {height: {value: 30, unit: m}, diameter: {value: 0.3, unit: m}}

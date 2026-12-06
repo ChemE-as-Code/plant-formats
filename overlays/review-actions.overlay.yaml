@@ -1,0 +1,42 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: review-actions
+documents: [review_actions]
+schemas: [pac/review-actions/0.1, pac/review-actions/0.2]
+
+sections:
+  - {path: date, standard: pac}
+  - {path: lead, standard: pac}
+  - {path: work_packages, standard: pac}
+  - {path: not_in_a_package, standard: pac}
+  - {path: deferred_to_later_phases, standard: pac}
+
+fields:
+  - {path: date, type: text, mode: value}
+  - {path: lead, type: text, mode: value, note: The author of the disposition comments.}
+  - {path: work_packages, type: list, mode: value}
+  - {path: 'work_packages[*]', type: mapping, mode: value}
+  - {path: 'work_packages[*].id', type: text, mode: value}
+  - {path: 'work_packages[*].order', type: number, mode: value, note: The order the packages are worked in.}
+  - {path: 'work_packages[*].title', type: text, mode: value}
+  - {path: 'work_packages[*].change', type: text, mode: value, note: 'What changes, in which files.'}
+  - {path: 'work_packages[*].depends_on', type: list, mode: value}
+  - path: work_packages[*].depends_on[*]
+    type: id
+    of: ['review_actions#work_packages[*]']
+    mode: value
+  - {path: 'work_packages[*].size', type: text, mode: value}
+  - {path: 'work_packages[*].closes', type: list, mode: value, note: The topics' ServerAssignedIds.}
+  - {path: 'work_packages[*].closes[*]', type: text, mode: value}
+  - {path: 'work_packages[*].also_touches', type: list, mode: value, note: Files or topics it touches without closing them.}
+  - {path: 'work_packages[*].also_touches[*]', type: text, mode: value}
+  - {path: 'work_packages[*].status', type: text, mode: value, note: An action tracker's status (added in 0.2).}
+  - {path: 'work_packages[*].gate', type: text, mode: value, note: The stage gate it must be closed before (added in 0.2).}
+  - {path: 'work_packages[*].closed_by', type: text, mode: value, note: 'The commit that closes it, verified (added in 0.2).'}
+  - {path: not_in_a_package, type: mapping, mode: value, note: 'Topics no package closes, by work_package value: none, later:<phase>.'}
+  - {path: 'not_in_a_package[*]', type: list, mode: value}
+  - {path: 'not_in_a_package[*][*]', type: text, mode: value}
+  - {path: deferred_to_later_phases, type: list, mode: value}
+  - {path: 'deferred_to_later_phases[*]', type: mapping, mode: value}
+  - {path: 'deferred_to_later_phases[*].phase', type: text, mode: value}
+  - {path: 'deferred_to_later_phases[*].items', type: text, mode: value}

@@ -1,0 +1,25 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: issues
+documents: [issues]
+schemas: [pac/issues/0.1]
+
+sections:
+  - {path: issues, standard: pac}
+
+fields:
+  - {path: issues, type: list, mode: value}
+  - {path: 'issues[*]', type: mapping, mode: value}
+  - {path: 'issues[*].revision', type: text, mode: value, note: 'e.g. A, B, 0'}
+  - {path: 'issues[*].date', type: text, mode: value}
+  - {path: 'issues[*].status', standard: CFIHOS-style document status, type: text, mode: value}
+  - {path: 'issues[*].description', type: text, mode: value}
+  - {path: 'issues[*].approved_by', type: text, mode: value, note: 'Required for AFD, AFC and ASB.'}
+  - {path: 'issues[*].documents', type: list, mode: value, note: Document aliases or plant-relative paths.}
+  - {path: 'issues[*].documents[*]', type: text, mode: value}
+  - {path: 'issues[*].holds_accepted', type: list, mode: value}
+  - {path: 'issues[*].holds_accepted[*]', type: mapping, mode: value}
+  - {path: 'issues[*].holds_accepted[*].value', type: text, mode: value, note: 'The hold: its id, or its target as the holds file writes it.'}
+  - {path: 'issues[*].holds_accepted[*].accepted_by', type: text, mode: value}
+  - {path: 'issues[*].holds_accepted[*].date', type: text, mode: value}
+  - {path: 'issues[*].holds_accepted[*].proposed_by', type: text, mode: value}

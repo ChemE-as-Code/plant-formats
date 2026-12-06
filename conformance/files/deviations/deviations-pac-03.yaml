@@ -1,0 +1,3 @@
+schema: pac/deviations/0.3
+deviations:
+  - {rule: pac-pid/line-crossing, target: P-04 Line_A, reason: unavoidable, status: accepted, reason_kind: other_means, accepted_by: lead}

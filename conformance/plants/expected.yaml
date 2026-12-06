@@ -16,6 +16,18 @@ layout-checks:
   - {file: layout-requirements.yaml, rule: pac.id-unresolved, line: 7}
   - {file: layout-requirements.yaml, rule: pac.layout-requirement-unmet, line: 5}
   - {file: routing.yaml, rule: pac.id-unresolved, line: 5}
+lifecycle:
+  - {file: recipe.batchml.yaml, rule: pac.id-unresolved, line: 8}
+  - {file: recipe.batchml.yaml, rule: pac.id-unresolved, line: 16}
+  - {file: review.yaml, rule: pac.id-unresolved, line: 12}
+  - {file: review.yaml, rule: pac.object-unresolved, line: 13}
+  - {file: review-actions.yaml, rule: pac.topic-unresolved, line: 4}
+  - {file: issues.yaml, rule: pac.hold-open, line: 4}
+safety-links:
+  - {file: hazop.yaml, rule: pac.tag-invalid, line: 3}
+  - {file: hazop.yaml, rule: pac.sif-mismatch, line: 5}
+  - {file: hazop.yaml, rule: pac.sif-mismatch, line: 9}
+  - {file: hazardous-areas.yaml, rule: pac.component-unknown, line: 4}
 lists-crossfile:
   - {file: equipment-list.yaml, rule: pac.tag-class, line: 5}
   - {file: equipment-list.yaml, rule: pac.tag-invalid, line: 6}

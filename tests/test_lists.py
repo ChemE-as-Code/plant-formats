@@ -53,7 +53,7 @@ def test_asu_lists_follow_the_plants_tagging() -> None:
         loaded[alias] = (str(ASU / rel), data, lines)
     assert [str(f) for f in plant_findings(loaded)] == []
     equipment = loaded["equipment_list"][1]["equipment"]
-    assert len({item["TagName"] for item in equipment}) == len(equipment) == 13
+    assert len({item["TagName"] for item in equipment}) == len(equipment) == 40  # the library's full list
 
 
 LIST_WITH_PID = """\

@@ -1,0 +1,144 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: hazardous-areas
+documents: [hazardous_areas]
+schemas: [pac/hazardous-areas/0.2]
+
+sections:
+  - {path: classification_basis, standard: IEC 60079-10-1 / -10-2; NEC 505/506; ATEX 1999/92/EC}
+  - {path: substances, standard: IEC 60079-10-1 concepts}
+  - {path: sources_of_release, standard: IEC 60079-10-1 concepts}
+  - {path: zones, standard: IEC 60079-10-1 zones 0/1/2; IEC 60079-10-2 zones 20/21/22}
+  - {path: rooms, standard: pac}
+  - {path: ex, standard: IEC 60079-0}
+  - {path: ex_by_kind, standard: pac}
+
+fields:
+  - {path: classification_basis, type: mapping, mode: value}
+  - {path: classification_basis.method, type: text, mode: value}
+  - {path: classification_basis.standards, type: list, mode: value}
+  - {path: 'classification_basis.standards[*]', type: text, mode: value}
+  - {path: classification_basis.notes, type: text, mode: value}
+  - {path: substances, type: list, mode: value}
+  - {path: 'substances[*]', type: mapping, mode: value}
+  - {path: 'substances[*].id', type: text, mode: value}
+  - {path: 'substances[*].component', type: text, mode: value, note: 'The process model''s component id (its data: the simulation basis''s).'}
+  - {path: 'substances[*].kind', type: text, mode: value, note: 'Only where it is not the component''s (oxidant, asphyxiant, toxic added in 0.2).'}
+  - {path: 'substances[*].temperature_class', standard: IEC 60079-0, type: text, mode: value}
+  - {path: 'substances[*].vapour_density', type: quantity, dimension: dimensionless, mode: value, note: 'Relative to air, where the component has no molar mass.'}
+  - {path: 'substances[*].layer', type: quantity, dimension: length, mode: value, note: A dust layer's thickness (0.1's layer_mm).}
+  - {path: 'substances[*].name', type: text, mode: derived, note: The process model's label.}
+  - {path: 'substances[*].gas_group', standard: IEC 60079-20-1, type: text, mode: derived, note: The component's.}
+  - {path: 'substances[*].auto_ignition_temperature', type: quantity, dimension: temperature, mode: derived, note: The component's (0.1's auto_ignition_c).}
+  - {path: 'substances[*].flash_point', type: quantity, dimension: temperature, mode: derived, note: The component's (0.1's flash_point_c).}
+  - {path: 'substances[*].lower_explosion_limit', type: quantity, dimension: dimensionless, mode: derived, note: The component's (0.1's lel_vol_pct).}
+  - {path: 'substances[*].dust_group', standard: IEC 60079-10-2, type: text, mode: derived}
+  - {path: 'substances[*].note', type: text, mode: value}
+  - {path: sources_of_release, type: list, mode: value}
+  - {path: 'sources_of_release[*]', type: mapping, mode: value}
+  - {path: 'sources_of_release[*].id', type: text, mode: value}
+  - path: sources_of_release[*].substance
+    type: id
+    of: ['hazardous_areas#substances[*]']
+    mode: value
+  - {path: 'sources_of_release[*].grade_of_release', standard: IEC 60079-10-1 concepts, type: text, mode: value}
+  - {path: 'sources_of_release[*].item', type: text, mode: value, note: The equipment or line tag the release comes from.}
+  - {path: 'sources_of_release[*].nozzle', type: text, mode: value, note: A nozzle of the item.}
+  - {path: 'sources_of_release[*].point', type: mapping, mode: value, note: 'Where, where the item does not say.'}
+  - {path: 'sources_of_release[*].point.x', type: number, mode: value}
+  - {path: 'sources_of_release[*].point.y', type: number, mode: value}
+  - {path: 'sources_of_release[*].point.z', type: number, mode: value}
+  - {path: 'sources_of_release[*].point.unit', type: text, mode: value, note: A UCUM length unit.}
+  - {path: 'sources_of_release[*].room', type: text, mode: value, note: The building's room id.}
+  - {path: 'sources_of_release[*].type', type: text, mode: value}
+  - {path: 'sources_of_release[*].ventilation', standard: IEC 60079-10-1 concepts, type: mapping, mode: value}
+  - {path: 'sources_of_release[*].ventilation.type', standard: IEC 60079-10-1 concepts, type: text, mode: value, note: 'outdoor, indoor-natural, indoor-artificial, ...'}
+  - {path: 'sources_of_release[*].ventilation.degree', standard: IEC 60079-10-1 concepts, type: text, mode: value, note: Degree of dilution.}
+  - {path: 'sources_of_release[*].ventilation.availability', standard: IEC 60079-10-1 concepts, type: text, mode: value}
+  - {path: 'sources_of_release[*].zone', standard: IEC 60079-10-1 concepts, type: number, mode: value, note: 'None for a source that is not explosive (oxidant, asphyxiant, toxic).'}
+  - {path: 'sources_of_release[*].extent', standard: IEC 60079-10-1 concepts, type: list, mode: value}
+  - {path: 'sources_of_release[*].extent[*]', type: mapping, mode: value}
+  - {path: 'sources_of_release[*].extent[*].shape', type: text, mode: value}
+  - {path: 'sources_of_release[*].extent[*].radius', type: quantity, dimension: length, mode: value}
+  - {path: 'sources_of_release[*].extent[*].height', type: quantity, dimension: length, mode: value}
+  - {path: 'sources_of_release[*].extent[*].above', type: quantity, dimension: length, mode: value}
+  - {path: 'sources_of_release[*].extent[*].below', type: quantity, dimension: length, mode: value}
+  - {path: 'sources_of_release[*].extent[*].to_floor', type: bool, mode: value}
+  - {path: 'sources_of_release[*].extent[*].distance', type: quantity, dimension: length, mode: value}
+  - {path: 'sources_of_release[*].extent[*].centre', type: mapping, mode: value}
+  - {path: 'sources_of_release[*].extent[*].centre.x', type: number, mode: value}
+  - {path: 'sources_of_release[*].extent[*].centre.y', type: number, mode: value}
+  - {path: 'sources_of_release[*].extent[*].centre.z', type: number, mode: value}
+  - {path: 'sources_of_release[*].extent[*].centre.unit', type: text, mode: value, note: A UCUM length unit.}
+  - {path: 'sources_of_release[*].extent[*].min', type: mapping, mode: value}
+  - {path: 'sources_of_release[*].extent[*].min.x', type: number, mode: value}
+  - {path: 'sources_of_release[*].extent[*].min.y', type: number, mode: value}
+  - {path: 'sources_of_release[*].extent[*].min.z', type: number, mode: value}
+  - {path: 'sources_of_release[*].extent[*].min.unit', type: text, mode: value, note: A UCUM length unit.}
+  - {path: 'sources_of_release[*].extent[*].max', type: mapping, mode: value}
+  - {path: 'sources_of_release[*].extent[*].max.x', type: number, mode: value}
+  - {path: 'sources_of_release[*].extent[*].max.y', type: number, mode: value}
+  - {path: 'sources_of_release[*].extent[*].max.z', type: number, mode: value}
+  - {path: 'sources_of_release[*].extent[*].max.unit', type: text, mode: value, note: A UCUM length unit.}
+  - {path: 'sources_of_release[*].extent[*].basis', type: text, mode: value, note: 'Where the extent comes from: a calculation, a table, a code''s figure.'}
+  - {path: 'sources_of_release[*].status', type: text, mode: value}
+  - {path: 'sources_of_release[*].note', type: text, mode: value}
+  - {path: zones, type: list, mode: value}
+  - {path: 'zones[*]', type: mapping, mode: value}
+  - {path: 'zones[*].id', type: text, mode: value}
+  - {path: 'zones[*].zone', standard: IEC 60079-10-1 concepts, type: number, mode: value}
+  - path: zones[*].substance
+    type: id
+    of: ['hazardous_areas#substances[*]']
+    mode: value
+  - {path: 'zones[*].bund', type: ref, mode: ref, note: 'The layout''s bund, building#structures.bunds[<id>].'}
+  - {path: 'zones[*].box', type: mapping, mode: value, note: A volume that is not a bund (shape box).}
+  - {path: 'zones[*].box.shape', type: text, mode: value}
+  - {path: 'zones[*].box.radius', type: quantity, dimension: length, mode: value}
+  - {path: 'zones[*].box.height', type: quantity, dimension: length, mode: value}
+  - {path: 'zones[*].box.above', type: quantity, dimension: length, mode: value}
+  - {path: 'zones[*].box.below', type: quantity, dimension: length, mode: value}
+  - {path: 'zones[*].box.to_floor', type: bool, mode: value}
+  - {path: 'zones[*].box.distance', type: quantity, dimension: length, mode: value}
+  - {path: 'zones[*].box.centre', type: mapping, mode: value}
+  - {path: 'zones[*].box.centre.x', type: number, mode: value}
+  - {path: 'zones[*].box.centre.y', type: number, mode: value}
+  - {path: 'zones[*].box.centre.z', type: number, mode: value}
+  - {path: 'zones[*].box.centre.unit', type: text, mode: value, note: A UCUM length unit.}
+  - {path: 'zones[*].box.min', type: mapping, mode: value}
+  - {path: 'zones[*].box.min.x', type: number, mode: value}
+  - {path: 'zones[*].box.min.y', type: number, mode: value}
+  - {path: 'zones[*].box.min.z', type: number, mode: value}
+  - {path: 'zones[*].box.min.unit', type: text, mode: value, note: A UCUM length unit.}
+  - {path: 'zones[*].box.max', type: mapping, mode: value}
+  - {path: 'zones[*].box.max.x', type: number, mode: value}
+  - {path: 'zones[*].box.max.y', type: number, mode: value}
+  - {path: 'zones[*].box.max.z', type: number, mode: value}
+  - {path: 'zones[*].box.max.unit', type: text, mode: value, note: A UCUM length unit.}
+  - {path: 'zones[*].box.basis', type: text, mode: value, note: 'Where the extent comes from: a calculation, a table, a code''s figure.'}
+  - {path: 'zones[*].sources', type: list, mode: value}
+  - path: zones[*].sources[*]
+    type: id
+    of: ['hazardous_areas#sources_of_release[*]']
+    mode: value
+  - {path: 'zones[*].note', type: text, mode: value}
+  - {path: rooms, type: list, mode: value}
+  - {path: 'rooms[*]', type: mapping, mode: value}
+  - {path: 'rooms[*].id', type: text, mode: value}
+  - {path: 'rooms[*].room', type: text, mode: value, note: The building's room (IfcSpace) id.}
+  - {path: 'rooms[*].zone', type: number, mode: value}
+  - path: rooms[*].substance
+    type: id
+    of: ['hazardous_areas#substances[*]']
+    mode: value
+  - {path: 'rooms[*].pressurised', type: bool, mode: value}
+  - {path: 'rooms[*].electrical', type: bool, mode: value}
+  - {path: 'rooms[*].note', type: text, mode: value}
+  - {path: ex, type: list, mode: value}
+  - {path: 'ex[*]', type: mapping, mode: value}
+  - {path: 'ex[*].id', type: text, mode: value}
+  - {path: 'ex[*].item', type: text, mode: value}
+  - {path: 'ex[*].designation', type: text, mode: value}
+  - {path: 'ex[*].ex', standard: IEC 60079-0 marking, type: text, mode: value, note: 'As on the nameplate, e.g. Ex db IIB T4 Gb.'}
+  - {path: ex_by_kind, type: mapping, mode: value, note: A marking per field device kind of the I/O list.}
+  - {path: 'ex_by_kind[*]', type: text, mode: value}
