@@ -1,0 +1,5 @@
+schema: pac/routing/0.2
+provenance: assumed
+corridors:
+  - {rack: pr1, levels: {value: [5], unit: m}, services: [Cooling water]}
+  - {rack: pr9, levels: {value: [7], unit: m}, services: [Air]}

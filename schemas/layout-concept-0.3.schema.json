@@ -1,0 +1,3435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/layout-concept-0.3.schema.json",
+  "title": "LayoutConcept",
+  "$defs": {
+    "AccessWay": {
+      "additionalProperties": false,
+      "description": "A walkway or escape route at grade or on a level (PaC: access).",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "walkway",
+            "escape_route",
+            "stair",
+            "ladder",
+            "vehicle"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "axis": {
+          "$ref": "#/$defs/Polyline",
+          "x-dimension": "length"
+        },
+        "width": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Clear headroom.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "serves": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Serves",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "axis",
+        "width"
+      ],
+      "title": "AccessWay",
+      "type": "object"
+    },
+    "Block": {
+      "additionalProperties": false,
+      "description": "A plot area (PaC: block), e.g. a process area or the storage area.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "box": {
+          "$ref": "#/$defs/Lengths",
+          "x-dimension": "length"
+        },
+        "kind": {
+          "default": "process",
+          "enum": [
+            "process",
+            "utilities",
+            "storage",
+            "buildings",
+            "road",
+            "reserved",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "box"
+      ],
+      "title": "Block",
+      "type": "object"
+    },
+    "Building": {
+      "additionalProperties": false,
+      "description": "A building (``IfcBuilding``): a rectangle from its south-west corner. Its width and depth\nare outside dimensions; the walls stand inside them.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "use": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Use"
+        },
+        "origin": {
+          "$ref": "#/$defs/Lengths",
+          "x-dimension": "length"
+        },
+        "rotation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "About the origin.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "width": {
+          "$ref": "#/$defs/Quantity",
+          "description": "Along the building's x.",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "depth": {
+          "$ref": "#/$defs/Quantity",
+          "description": "Along the building's y.",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "levels": {
+          "items": {
+            "$ref": "#/$defs/Level"
+          },
+          "title": "Levels",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IFC 4.3 IfcBuildingStorey"
+          }
+        },
+        "grid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grid"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "IFC 4.3 IfcGrid"
+          }
+        },
+        "walls": {
+          "anyOf": [
+            {
+              "enum": [
+                "all",
+                "none"
+              ],
+              "type": "string"
+            },
+            {
+              "items": {
+                "enum": [
+                  "north",
+                  "south",
+                  "east",
+                  "west"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "default": "all",
+          "title": "Walls"
+        },
+        "wall_material": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wall Material"
+        },
+        "wall_thickness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "0.2 m when left out.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "openings": {
+          "items": {
+            "$ref": "#/$defs/Opening"
+          },
+          "title": "Openings",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IFC 4.3 IfcOpeningElement"
+          }
+        },
+        "crane": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Crane"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "origin",
+        "width",
+        "depth"
+      ],
+      "title": "Building",
+      "type": "object"
+    },
+    "Clearance": {
+      "additionalProperties": false,
+      "description": "Space kept free next to an item, in its own frame: ``front`` is its -x end (a horizontal\nitem's head, a pump's suction), ``back`` +x, ``left`` +y, ``right`` -y, ``all`` round the\nfootprint. The box is the face's size unless ``width`` and ``height`` say otherwise.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "kind": {
+          "enum": [
+            "access",
+            "maintenance",
+            "operation",
+            "bundle_pull",
+            "lift",
+            "escape"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "front",
+            "back",
+            "left",
+            "right",
+            "top",
+            "all"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "distance": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind",
+        "side",
+        "distance"
+      ],
+      "title": "Clearance",
+      "type": "object"
+    },
+    "Crane": {
+      "additionalProperties": false,
+      "properties": {
+        "capacity": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "mass"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "capacity"
+      ],
+      "title": "Crane",
+      "type": "object"
+    },
+    "CriticalLine": {
+      "additionalProperties": false,
+      "description": "A line whose route the layout fixes (a gravity line, a relief tailpipe).",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "line": {
+          "title": "Line",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1 LineNumber"
+          }
+        },
+        "from": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "to": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To"
+        },
+        "points": {
+          "$ref": "#/$defs/Polyline",
+          "x-dimension": "length"
+        }
+      },
+      "required": [
+        "line",
+        "points"
+      ],
+      "title": "CriticalLine",
+      "type": "object"
+    },
+    "DesignVehicle": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "length": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "width": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "turning_radius": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "DesignVehicle",
+      "type": "object"
+    },
+    "Enclosure": {
+      "additionalProperties": false,
+      "description": "Walls round a frame (a cold box casing, a fire wall); they stand outside the frame.",
+      "properties": {
+        "walls": {
+          "anyOf": [
+            {
+              "enum": [
+                "all",
+                "none"
+              ],
+              "type": "string"
+            },
+            {
+              "items": {
+                "enum": [
+                  "north",
+                  "south",
+                  "east",
+                  "west"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "default": "all",
+          "title": "Walls"
+        },
+        "height": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "thickness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "0.2 m when left out.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "openings": {
+          "items": {
+            "$ref": "#/$defs/Opening"
+          },
+          "title": "Openings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "height"
+      ],
+      "title": "Enclosure",
+      "type": "object"
+    },
+    "Grid": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/Lengths",
+          "description": "Column lines along x, as offsets from the origin.",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "y": {
+          "$ref": "#/$defs/Lengths",
+          "description": "Column lines along y, as offsets from the origin.",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Grid",
+      "type": "object"
+    },
+    "Item": {
+      "additionalProperties": false,
+      "description": "An equipment item's placement: its footprint centre at the bottom (``position``), its\nturn about the vertical, its shape and size. ``id`` is the item's id in the equipment list,\n``tag`` its tag (checked against the plant's tagging).",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "tag": {
+          "title": "Tag",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1 TagName"
+          }
+        },
+        "class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Class",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1 equipment class name"
+          }
+        },
+        "IfcClass": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The IFC class, when not the one the DEXPI class maps to.",
+          "title": "Ifcclass",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IFC 4.3"
+          }
+        },
+        "service": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Service"
+        },
+        "block": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block"
+        },
+        "position": {
+          "$ref": "#/$defs/Lengths",
+          "x-dimension": "length"
+        },
+        "rotation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "mount": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Mount"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "shape": {
+          "default": "box",
+          "enum": [
+            "box",
+            "vertical_cylinder",
+            "horizontal_cylinder"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lengths",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A box's [length, width, height], length along the item's x.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "diameter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A vertical cylinder's height; a horizontal one's overall height (the diameter when left out).",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "length": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A horizontal cylinder's length, along its x.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "clearances": {
+          "items": {
+            "$ref": "#/$defs/Clearance"
+          },
+          "title": "Clearances",
+          "type": "array"
+        },
+        "access": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ItemAccess"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "tag",
+        "position"
+      ],
+      "title": "Item",
+      "type": "object"
+    },
+    "ItemAccess": {
+      "additionalProperties": false,
+      "properties": {
+        "platforms": {
+          "items": {
+            "$ref": "#/$defs/ItemPlatform"
+          },
+          "title": "Platforms",
+          "type": "array"
+        },
+        "ladder_side": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "ItemAccess",
+      "type": "object"
+    },
+    "ItemPlatform": {
+      "additionalProperties": false,
+      "description": "A platform round a vertical item, at an elevation above the plant's zero, over the arc\nfrom ``arc_from`` to ``arc_to`` (counter-clockwise from the item's x).",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "elevation": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        "arc_from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "arc_to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "elevation"
+      ],
+      "title": "ItemPlatform",
+      "type": "object"
+    },
+    "Ladder": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "const": "grade",
+              "type": "string"
+            },
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            }
+          ],
+          "description": "A level id, or grade.",
+          "title": "From",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "to": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "To",
+          "type": "string"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lengths",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Its foot, in the frame's coordinates.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "facing": {
+          "anyOf": [
+            {
+              "enum": [
+                "north",
+                "south",
+                "east",
+                "west"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Facing"
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to"
+      ],
+      "title": "Ladder",
+      "type": "object"
+    },
+    "Lengths": {
+      "additionalProperties": false,
+      "description": "A vector quantity: several numbers in one length unit, e.g. a point ``[x, y, z]``, a size\n``[length, width, height]`` or a box ``[x0, y0, x1, y1]``. Provenance and status work as for\nany quantity.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Lengths",
+      "type": "object"
+    },
+    "Level": {
+      "additionalProperties": false,
+      "description": "A floor of a building (an ``IfcBuildingStorey``) or a deck or platform of a structure.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "elevation": {
+          "$ref": "#/$defs/Quantity",
+          "description": "Top of the floor above the plant's zero.",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Clear height to the level above.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "kind": {
+          "default": "floor",
+          "enum": [
+            "floor",
+            "roof",
+            "mezzanine",
+            "deck",
+            "platform"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "extent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lengths",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A structure level's outline in the frame's coordinates, from its origin; the whole frame when left out.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "use": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. occasional, operation, maintenance",
+          "title": "Use",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "elevation"
+      ],
+      "title": "Level",
+      "type": "object"
+    },
+    "Mount": {
+      "additionalProperties": false,
+      "description": "What an item stands on: a building level or a structure level.",
+      "properties": {
+        "building": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Building"
+        },
+        "structure": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Structure"
+        },
+        "level": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level"
+      ],
+      "title": "Mount",
+      "type": "object"
+    },
+    "Opening": {
+      "additionalProperties": false,
+      "description": "An opening in a wall: a door, a louvre, a pipe band. ``offset`` is from the left end of\nthe side seen from outside (west side: from its north end; south: from the west end; east:\nfrom the south end; north: from the east end).",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "north",
+            "south",
+            "east",
+            "west"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "offset": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        "width": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        "height": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        "sill": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "default": "opening",
+          "enum": [
+            "door",
+            "roller_door",
+            "opening",
+            "louvre",
+            "hatch",
+            "window"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "side",
+        "offset",
+        "width",
+        "height"
+      ],
+      "title": "Opening",
+      "type": "object"
+    },
+    "Plot": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "$ref": "#/$defs/Quantity",
+          "description": "Extent along x (east).",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "depth": {
+          "$ref": "#/$defs/Quantity",
+          "description": "Extent along y (north).",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "outline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Polyline",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The boundary, when not the width x depth rectangle.",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "width",
+        "depth"
+      ],
+      "title": "Plot",
+      "type": "object"
+    },
+    "Polyline": {
+      "additionalProperties": false,
+      "description": "Points ``[[x, y], ...]`` or ``[[x, y, z], ...]`` in one length unit: a road's or rack's\naxis, a route.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Polyline",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A value with its unit and where it came from.\n\n``provenance`` and ``status`` may be left out when an enclosing object or the document\nstates them; the validator then applies the nearest one, and reports a quantity that has\nnone. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Rack": {
+      "additionalProperties": false,
+      "description": "A pipe rack: a centreline, a width and its tiers (top of steel).",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "axis": {
+          "$ref": "#/$defs/Polyline",
+          "description": "The centreline (PaC: points).",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "width": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        "tiers": {
+          "$ref": "#/$defs/Lengths",
+          "description": "Top of steel of each tier.",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "bent_spacing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "6 m when left out.",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "axis",
+        "width",
+        "tiers"
+      ],
+      "title": "Rack",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Limits that belong to the value (operating window, design envelope), in its unit.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "Ref": {
+      "additionalProperties": false,
+      "description": "A reference to a value in another document: ``{ref: \"<alias>#<path>\"}``.\n\nThe alias is declared in the plant manifest; the path walks keys (``climate.wind``), quoted\nkeys (``'upper limit site ambient temperature'``), id selectors (``bunds[bd_tanks]``) and\nfilters (``lines[Fluid=steam]``). See ``plant_formats.refs``.",
+      "properties": {
+        "ref": {
+          "pattern": "^[a-z][a-z0-9_-]*#.+$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "title": "Ref",
+      "type": "object"
+    },
+    "Road": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "axis": {
+          "$ref": "#/$defs/Polyline",
+          "description": "The centreline (PaC: points).",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "width": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length"
+        },
+        "headroom": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "axis",
+        "width"
+      ],
+      "title": "Road",
+      "type": "object"
+    },
+    "Room": {
+      "additionalProperties": false,
+      "description": "A room (``IfcSpace``) on a building level.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "building": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Building",
+          "type": "string"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "box": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lengths",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        }
+      },
+      "required": [
+        "id",
+        "building"
+      ],
+      "title": "Room",
+      "type": "object"
+    },
+    "Site": {
+      "additionalProperties": false,
+      "properties": {
+        "IfcSite": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The design basis's site: {ref: \"design_basis#IfcSite\"}.",
+          "x-pac": {
+            "mode": "ref",
+            "standard": "IFC 4.3 IfcSite"
+          }
+        },
+        "north": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "dimensionless"
+            },
+            {
+              "$ref": "#/$defs/Ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Plant north from the y axis, counter-clockwise (PaC 0.2: north_deg).",
+          "title": "North",
+          "x-pac": {
+            "mode": "value_or_ref"
+          }
+        },
+        "wind_from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the prevailing wind comes from, e.g. south-west.",
+          "title": "Wind From",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "plot": {
+          "$ref": "#/$defs/Plot"
+        },
+        "design_vehicle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DesignVehicle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "plot"
+      ],
+      "title": "Site",
+      "type": "object"
+    },
+    "Stair": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "const": "grade",
+              "type": "string"
+            },
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            }
+          ],
+          "description": "A level id, or grade.",
+          "title": "From",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "to": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "To",
+          "type": "string"
+        },
+        "side": {
+          "anyOf": [
+            {
+              "enum": [
+                "north",
+                "south",
+                "east",
+                "west"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Side"
+        },
+        "offset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "width": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to"
+      ],
+      "title": "Stair",
+      "type": "object"
+    },
+    "Structure": {
+      "additionalProperties": false,
+      "description": "A steel frame from ``origin`` with bays ``spans_x`` x ``spans_y`` (``IfcElementAssembly``\nof ``IfcColumn``, ``IfcBeam`` and ``IfcSlab``), or a free-standing wall (no levels, an\nenclosure). Added in 0.3.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "origin": {
+          "$ref": "#/$defs/Lengths",
+          "x-dimension": "length"
+        },
+        "spans_x": {
+          "$ref": "#/$defs/Lengths",
+          "x-dimension": "length"
+        },
+        "spans_y": {
+          "$ref": "#/$defs/Lengths",
+          "x-dimension": "length"
+        },
+        "levels": {
+          "items": {
+            "$ref": "#/$defs/Level"
+          },
+          "title": "Levels",
+          "type": "array"
+        },
+        "bracing": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "x",
+                "k"
+              ],
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "enum": [
+                  "none",
+                  "x",
+                  "k"
+                ],
+                "type": "string"
+              },
+              "propertyNames": {
+                "enum": [
+                  "north",
+                  "south",
+                  "east",
+                  "west"
+                ]
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bracing"
+        },
+        "stairs": {
+          "items": {
+            "$ref": "#/$defs/Stair"
+          },
+          "title": "Stairs",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IFC 4.3 IfcStair"
+          }
+        },
+        "ladders": {
+          "items": {
+            "$ref": "#/$defs/Ladder"
+          },
+          "title": "Ladders",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "IFC 4.3 IfcStair (LADDER)"
+          }
+        },
+        "enclosure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Enclosure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "serves": {
+          "description": "What it gives access to (valves, items).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Serves",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "origin",
+        "spans_x",
+        "spans_y"
+      ],
+      "title": "Structure",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
+      "properties": {
+        "distribution": {
+          "enum": [
+            "normal",
+            "lognormal",
+            "uniform",
+            "triangular"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "relative": {
+          "default": true,
+          "title": "Relative",
+          "type": "boolean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "gsd2": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gsd2"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the uncertainty comes from (evidence, pedigree, source).",
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    },
+    "Zone": {
+      "additionalProperties": false,
+      "description": "A volume: a box, a sphere or a vertical cylinder, or (``sources``) one a tool sizes from\nits release sources. Hazardous-area classification itself is the safety family's format.",
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "kind": {
+          "enum": [
+            "keep_clear",
+            "laydown",
+            "crane_pad",
+            "maintenance",
+            "escape",
+            "access",
+            "reserved",
+            "hazardous",
+            "oxygen_enriched",
+            "oxygen_deficient",
+            "noise",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "shape": {
+          "anyOf": [
+            {
+              "enum": [
+                "box",
+                "sphere",
+                "cylinder"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape"
+        },
+        "box": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lengths",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "centre": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lengths",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A cylinder's height, up from its centre.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "sources": {
+          "description": "Items whose releases set the zone (no shape: a tool sizes it).",
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "serves": {
+          "description": "Items the zone is for; they may stand in it.",
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Serves",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "reach": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A crane pad's working radius.",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "title": "Zone",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A plant's layout (``layout/layout-concept.yaml``).",
+  "properties": {
+    "schema": {
+      "const": "pac/layout-concept/0.3",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "plant": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "name: the plant's name.",
+      "title": "Plant",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "site": {
+      "$ref": "#/$defs/Site"
+    },
+    "blocks": {
+      "items": {
+        "$ref": "#/$defs/Block"
+      },
+      "title": "Blocks",
+      "type": "array"
+    },
+    "buildings": {
+      "items": {
+        "$ref": "#/$defs/Building"
+      },
+      "title": "Buildings",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IFC 4.3 IfcBuilding"
+      }
+    },
+    "structures": {
+      "items": {
+        "$ref": "#/$defs/Structure"
+      },
+      "title": "Structures",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IFC 4.3 IfcElementAssembly"
+      }
+    },
+    "rooms": {
+      "items": {
+        "$ref": "#/$defs/Room"
+      },
+      "title": "Rooms",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IFC 4.3 IfcSpace"
+      }
+    },
+    "roads": {
+      "items": {
+        "$ref": "#/$defs/Road"
+      },
+      "title": "Roads",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IFC 4.3 IfcRoad"
+      }
+    },
+    "racks": {
+      "items": {
+        "$ref": "#/$defs/Rack"
+      },
+      "title": "Racks",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IFC 4.3 IfcElementAssembly (PaC: pac::rack)"
+      }
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/Item"
+      },
+      "title": "Items",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "DEXPI 2.0.1 Equipment; IFC 4.3 distribution elements"
+      }
+    },
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/CriticalLine"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "access": {
+      "items": {
+        "$ref": "#/$defs/AccessWay"
+      },
+      "title": "Access",
+      "type": "array"
+    },
+    "zones": {
+      "items": {
+        "$ref": "#/$defs/Zone"
+      },
+      "title": "Zones",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "IFC 4.3 IfcSpatialZone"
+      }
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    },
+    "repeats": {
+      "default": null,
+      "description": "Repeated trains; not modelled in 0.3, accepted as written.",
+      "title": "Repeats",
+      "x-pac": {
+        "mode": "value"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "site"
+  ],
+  "type": "object"
+}

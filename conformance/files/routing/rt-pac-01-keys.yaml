@@ -1,0 +1,4 @@
+# PaC routing 0.1 wrote millimetres in key names; 0.2 writes lengths as quantities.
+schema: pac/routing/0.2
+provenance: assumed
+grid_mm: 100

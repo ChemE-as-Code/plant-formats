@@ -1,0 +1,8 @@
+schema: pac/layout-requirements/0.3
+provenance: assumed
+requirements:
+  - id: pump_band
+    relation: near
+    items: [eq_t101, eq_p101]
+    min_distance: {value: 20, unit: m}
+    max_distance: {value: 10, unit: m}

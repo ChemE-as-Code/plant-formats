@@ -1,0 +1,6 @@
+schema: pac/layout-concept/0.3
+provenance: assumed
+site:
+  plot: {width: {value: 60, unit: m}, depth: {value: 40, unit: m}}
+items:
+  - {id: eq_p101, tag: P-101, position: {value: [14, 14, 0], unit: m}, shape: box}

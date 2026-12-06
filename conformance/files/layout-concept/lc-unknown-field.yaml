@@ -1,0 +1,6 @@
+# PaC 0.2's north_deg: a unit in a key name; 0.3 writes north as an angle.
+schema: pac/layout-concept/0.3
+provenance: assumed
+site:
+  north_deg: 0
+  plot: {width: {value: 60, unit: m}, depth: {value: 40, unit: m}}

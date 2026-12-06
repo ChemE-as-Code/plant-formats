@@ -8,3 +8,11 @@ broken-refs:
   - {file: equipment.yaml, rule: pac.ref-unresolved, line: 8}
 unknown-component:
   - {file: design-basis.yaml, rule: pac.component-unknown, line: 7}
+layout-checks:
+  - {file: layout-concept.yaml, rule: pac.tag-invalid, line: 21}
+  - {file: layout-concept.yaml, rule: pac.layout-clash, line: 11}
+  - {file: layout-concept.yaml, rule: pac.layout-clearance, line: 13}
+  - {file: layout-concept.yaml, rule: pac.layout-keep-clear, line: 23}
+  - {file: layout-requirements.yaml, rule: pac.id-unresolved, line: 7}
+  - {file: layout-requirements.yaml, rule: pac.layout-requirement-unmet, line: 5}
+  - {file: routing.yaml, rule: pac.id-unresolved, line: 5}

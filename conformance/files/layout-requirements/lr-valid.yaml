@@ -1,0 +1,8 @@
+schema: pac/layout-requirements/0.3
+provenance: assumed
+requirements:
+  - {id: sep_tank_building, relation: apart, kind: safety, pairs: [[eq_t101, b1]], min_distance: {value: 15, unit: m}}
+  - {id: pump_near_tank, relation: near, items: [eq_t101, eq_p101], max_distance: {value: 30, unit: m}}
+  - {id: close_pump, relation: closeness, items: [eq_t101, eq_p101], closeness: A}
+  - {id: reflux_drop, relation: gravity, line: RL-1001, from: eq_v101, min_drop: {value: 1.1, unit: m}}
+none: ["No noise requirement: no machine above 85 dB(A)."]

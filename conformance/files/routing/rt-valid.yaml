@@ -1,0 +1,19 @@
+schema: pac/routing/0.2
+provenance: assumed
+grid: {value: 100, unit: mm}
+bend_penalty: {value: 2000, unit: mm}
+search_time: {value: 60, unit: s}
+planes:
+  - {id: grade, z_min: {value: 0, unit: m}, z_max: {value: 3, unit: m}}
+corridors:
+  - {rack: pr1, levels: {value: [5, 7], unit: m}, services: [Cooling water, Air]}
+tie_ins:
+  - {id: bl_product, lines: [PRD-1001], position: {value: [80, 20, 6], unit: m}, direction: [1, 0, 0]}
+supports:
+  near_elbow: {value: 600, unit: mm}
+  near_item_mass: {value: 500, unit: kg}
+vents:
+  - {lines: [VNT-1001], max_rise: {value: 8, unit: m}}
+lines:
+  - {line: CD-1001, route: {value: [[60.2, 42.0, 0.6], [60.2, 42.0, 0.3], [60.2, 45.0, 0.3]], unit: m}}
+  - {line: GAN-3002, skip: internal of the double column}

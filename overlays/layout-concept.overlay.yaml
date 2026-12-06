@@ -1,0 +1,740 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: layout-concept
+documents: [layout_concept]
+schemas: [pac/layout-concept/0.3]
+
+sections:
+  - {path: plant, standard: pac}
+  - {path: site, standard: pac}
+  - {path: blocks, standard: pac}
+  - {path: buildings, standard: IFC 4.3 IfcBuilding}
+  - {path: structures, standard: IFC 4.3 IfcElementAssembly}
+  - {path: rooms, standard: IFC 4.3 IfcSpace}
+  - {path: roads, standard: IFC 4.3 IfcRoad}
+  - {path: racks, standard: 'IFC 4.3 IfcElementAssembly (PaC: pac::rack)'}
+  - {path: items, standard: DEXPI 2.0.1 Equipment; IFC 4.3 distribution elements}
+  - {path: lines, standard: pac}
+  - {path: access, standard: pac}
+  - {path: zones, standard: IFC 4.3 IfcSpatialZone}
+  - {path: notes, standard: pac}
+  - {path: repeats, standard: pac}
+
+fields:
+  - {path: plant, type: mapping, mode: value, note: 'name: the plant''s name.'}
+  - {path: 'plant[*]', type: text, mode: value}
+  - {path: site, type: mapping, mode: value, required: true}
+  - {path: site.IfcSite, standard: IFC 4.3 IfcSite, type: ref, mode: ref, note: 'The design basis''s site: {ref: "design_basis#IfcSite"}.'}
+  - {path: site.north, type: quantity, dimension: dimensionless, mode: value_or_ref, note: 'Plant north from the y axis, counter-clockwise (PaC 0.2: north_deg).'}
+  - {path: site.wind_from, type: text, mode: value, note: 'Where the prevailing wind comes from, e.g. south-west.'}
+  - {path: site.plot, type: mapping, mode: value, required: true}
+  - {path: site.plot.width, type: quantity, dimension: length, mode: value, required: true, note: Extent along x (east).}
+  - {path: site.plot.depth, type: quantity, dimension: length, mode: value, required: true, note: Extent along y (north).}
+  - {path: site.plot.outline, type: mapping, mode: value, note: 'The boundary, when not the width x depth rectangle.'}
+  - {path: site.plot.outline.value, type: list, mode: value}
+  - {path: 'site.plot.outline.value[*]', type: list, mode: value}
+  - {path: 'site.plot.outline.value[*][*]', type: number, mode: value}
+  - {path: site.plot.outline.unit, type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: site.plot.outline.provenance, type: text, mode: value}
+  - {path: site.plot.outline.status, type: text, mode: value}
+  - {path: site.plot.outline.origin, type: text, mode: value}
+  - {path: site.plot.outline.source, type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: site.plot.outline.description, type: text, mode: value}
+  - {path: site.plot.outline.uncertainty, type: mapping, mode: value}
+  - {path: site.plot.outline.uncertainty.distribution, type: text, mode: value}
+  - {path: site.plot.outline.uncertainty.relative, type: bool, mode: value}
+  - {path: site.plot.outline.uncertainty.sd, type: number, mode: value}
+  - {path: site.plot.outline.uncertainty.gsd2, type: number, mode: value}
+  - {path: site.plot.outline.uncertainty.low, type: number, mode: value}
+  - {path: site.plot.outline.uncertainty.high, type: number, mode: value}
+  - {path: site.plot.outline.uncertainty.mode, type: number, mode: value}
+  - {path: site.plot.outline.uncertainty.basis, type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: site.plot.outline.scope, type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: site.plot.outline.range, type: mapping, mode: value}
+  - {path: site.plot.outline.range.min, type: number, mode: value}
+  - {path: site.plot.outline.range.max, type: number, mode: value}
+  - {path: site.plot.outline.case, type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: site.design_vehicle, type: mapping, mode: value}
+  - {path: site.design_vehicle.name, type: text, mode: value}
+  - {path: site.design_vehicle.length, type: quantity, dimension: length, mode: value}
+  - {path: site.design_vehicle.width, type: quantity, dimension: length, mode: value}
+  - {path: site.design_vehicle.turning_radius, type: quantity, dimension: length, mode: value}
+  - {path: blocks, type: list, mode: value}
+  - {path: 'blocks[*]', type: mapping, mode: value}
+  - {path: 'blocks[*].provenance', type: text, mode: value}
+  - {path: 'blocks[*].status', type: text, mode: value}
+  - {path: 'blocks[*].note', type: text, mode: value}
+  - {path: 'blocks[*].id', type: text, mode: value}
+  - {path: 'blocks[*].name', type: text, mode: value}
+  - {path: 'blocks[*].box', type: mapping, mode: value}
+  - {path: 'blocks[*].box.value', type: list, mode: value}
+  - {path: 'blocks[*].box.value[*]', type: number, mode: value}
+  - {path: 'blocks[*].box.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'blocks[*].box.provenance', type: text, mode: value}
+  - {path: 'blocks[*].box.status', type: text, mode: value}
+  - {path: 'blocks[*].box.origin', type: text, mode: value}
+  - {path: 'blocks[*].box.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'blocks[*].box.description', type: text, mode: value}
+  - {path: 'blocks[*].box.uncertainty', type: mapping, mode: value}
+  - {path: 'blocks[*].box.uncertainty.distribution', type: text, mode: value}
+  - {path: 'blocks[*].box.uncertainty.relative', type: bool, mode: value}
+  - {path: 'blocks[*].box.uncertainty.sd', type: number, mode: value}
+  - {path: 'blocks[*].box.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'blocks[*].box.uncertainty.low', type: number, mode: value}
+  - {path: 'blocks[*].box.uncertainty.high', type: number, mode: value}
+  - {path: 'blocks[*].box.uncertainty.mode', type: number, mode: value}
+  - {path: 'blocks[*].box.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'blocks[*].box.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'blocks[*].box.range', type: mapping, mode: value}
+  - {path: 'blocks[*].box.range.min', type: number, mode: value}
+  - {path: 'blocks[*].box.range.max', type: number, mode: value}
+  - {path: 'blocks[*].box.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'blocks[*].kind', type: text, mode: value}
+  - {path: buildings, type: list, mode: value}
+  - {path: 'buildings[*]', type: mapping, mode: value}
+  - {path: 'buildings[*].provenance', type: text, mode: value}
+  - {path: 'buildings[*].status', type: text, mode: value}
+  - {path: 'buildings[*].note', type: text, mode: value}
+  - {path: 'buildings[*].id', type: text, mode: value}
+  - {path: 'buildings[*].name', type: text, mode: value}
+  - {path: 'buildings[*].use', type: text, mode: value}
+  - {path: 'buildings[*].origin', type: mapping, mode: value}
+  - {path: 'buildings[*].origin.value', type: list, mode: value}
+  - {path: 'buildings[*].origin.value[*]', type: number, mode: value}
+  - {path: 'buildings[*].origin.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'buildings[*].origin.provenance', type: text, mode: value}
+  - {path: 'buildings[*].origin.status', type: text, mode: value}
+  - {path: 'buildings[*].origin.origin', type: text, mode: value}
+  - {path: 'buildings[*].origin.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'buildings[*].origin.description', type: text, mode: value}
+  - {path: 'buildings[*].origin.uncertainty', type: mapping, mode: value}
+  - {path: 'buildings[*].origin.uncertainty.distribution', type: text, mode: value}
+  - {path: 'buildings[*].origin.uncertainty.relative', type: bool, mode: value}
+  - {path: 'buildings[*].origin.uncertainty.sd', type: number, mode: value}
+  - {path: 'buildings[*].origin.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'buildings[*].origin.uncertainty.low', type: number, mode: value}
+  - {path: 'buildings[*].origin.uncertainty.high', type: number, mode: value}
+  - {path: 'buildings[*].origin.uncertainty.mode', type: number, mode: value}
+  - {path: 'buildings[*].origin.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'buildings[*].origin.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'buildings[*].origin.range', type: mapping, mode: value}
+  - {path: 'buildings[*].origin.range.min', type: number, mode: value}
+  - {path: 'buildings[*].origin.range.max', type: number, mode: value}
+  - {path: 'buildings[*].origin.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'buildings[*].rotation', type: quantity, dimension: dimensionless, mode: value, note: About the origin.}
+  - {path: 'buildings[*].width', type: quantity, dimension: length, mode: value, note: Along the building's x.}
+  - {path: 'buildings[*].depth', type: quantity, dimension: length, mode: value, note: Along the building's y.}
+  - {path: 'buildings[*].levels', standard: IFC 4.3 IfcBuildingStorey, type: list, mode: value}
+  - {path: 'buildings[*].levels[*]', type: mapping, mode: value}
+  - {path: 'buildings[*].levels[*].provenance', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].status', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].note', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].id', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].name', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].elevation', type: quantity, dimension: length, mode: value, note: Top of the floor above the plant's zero.}
+  - {path: 'buildings[*].levels[*].height', type: quantity, dimension: length, mode: value, note: Clear height to the level above.}
+  - {path: 'buildings[*].levels[*].kind', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].extent', type: mapping, mode: value, note: 'A structure level''s outline in the frame''s coordinates, from its origin; the whole frame when left out.'}
+  - {path: 'buildings[*].levels[*].extent.value', type: list, mode: value}
+  - {path: 'buildings[*].levels[*].extent.value[*]', type: number, mode: value}
+  - {path: 'buildings[*].levels[*].extent.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'buildings[*].levels[*].extent.provenance', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].extent.status', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].extent.origin', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].extent.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'buildings[*].levels[*].extent.description', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].extent.uncertainty', type: mapping, mode: value}
+  - {path: 'buildings[*].levels[*].extent.uncertainty.distribution', type: text, mode: value}
+  - {path: 'buildings[*].levels[*].extent.uncertainty.relative', type: bool, mode: value}
+  - {path: 'buildings[*].levels[*].extent.uncertainty.sd', type: number, mode: value}
+  - {path: 'buildings[*].levels[*].extent.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'buildings[*].levels[*].extent.uncertainty.low', type: number, mode: value}
+  - {path: 'buildings[*].levels[*].extent.uncertainty.high', type: number, mode: value}
+  - {path: 'buildings[*].levels[*].extent.uncertainty.mode', type: number, mode: value}
+  - {path: 'buildings[*].levels[*].extent.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'buildings[*].levels[*].extent.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'buildings[*].levels[*].extent.range', type: mapping, mode: value}
+  - {path: 'buildings[*].levels[*].extent.range.min', type: number, mode: value}
+  - {path: 'buildings[*].levels[*].extent.range.max', type: number, mode: value}
+  - {path: 'buildings[*].levels[*].extent.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'buildings[*].levels[*].use', type: text, mode: value, note: 'e.g. occasional, operation, maintenance'}
+  - {path: 'buildings[*].grid', standard: IFC 4.3 IfcGrid, type: mapping, mode: value}
+  - {path: 'buildings[*].grid.x', type: mapping, mode: value, note: 'Column lines along x, as offsets from the origin.'}
+  - {path: 'buildings[*].grid.x.value', type: list, mode: value}
+  - {path: 'buildings[*].grid.x.value[*]', type: number, mode: value}
+  - {path: 'buildings[*].grid.x.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'buildings[*].grid.x.provenance', type: text, mode: value}
+  - {path: 'buildings[*].grid.x.status', type: text, mode: value}
+  - {path: 'buildings[*].grid.x.origin', type: text, mode: value}
+  - {path: 'buildings[*].grid.x.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'buildings[*].grid.x.description', type: text, mode: value}
+  - {path: 'buildings[*].grid.x.uncertainty', type: mapping, mode: value}
+  - {path: 'buildings[*].grid.x.uncertainty.distribution', type: text, mode: value}
+  - {path: 'buildings[*].grid.x.uncertainty.relative', type: bool, mode: value}
+  - {path: 'buildings[*].grid.x.uncertainty.sd', type: number, mode: value}
+  - {path: 'buildings[*].grid.x.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'buildings[*].grid.x.uncertainty.low', type: number, mode: value}
+  - {path: 'buildings[*].grid.x.uncertainty.high', type: number, mode: value}
+  - {path: 'buildings[*].grid.x.uncertainty.mode', type: number, mode: value}
+  - {path: 'buildings[*].grid.x.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'buildings[*].grid.x.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'buildings[*].grid.x.range', type: mapping, mode: value}
+  - {path: 'buildings[*].grid.x.range.min', type: number, mode: value}
+  - {path: 'buildings[*].grid.x.range.max', type: number, mode: value}
+  - {path: 'buildings[*].grid.x.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'buildings[*].grid.y', type: mapping, mode: value, note: 'Column lines along y, as offsets from the origin.'}
+  - {path: 'buildings[*].grid.y.value', type: list, mode: value}
+  - {path: 'buildings[*].grid.y.value[*]', type: number, mode: value}
+  - {path: 'buildings[*].grid.y.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'buildings[*].grid.y.provenance', type: text, mode: value}
+  - {path: 'buildings[*].grid.y.status', type: text, mode: value}
+  - {path: 'buildings[*].grid.y.origin', type: text, mode: value}
+  - {path: 'buildings[*].grid.y.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'buildings[*].grid.y.description', type: text, mode: value}
+  - {path: 'buildings[*].grid.y.uncertainty', type: mapping, mode: value}
+  - {path: 'buildings[*].grid.y.uncertainty.distribution', type: text, mode: value}
+  - {path: 'buildings[*].grid.y.uncertainty.relative', type: bool, mode: value}
+  - {path: 'buildings[*].grid.y.uncertainty.sd', type: number, mode: value}
+  - {path: 'buildings[*].grid.y.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'buildings[*].grid.y.uncertainty.low', type: number, mode: value}
+  - {path: 'buildings[*].grid.y.uncertainty.high', type: number, mode: value}
+  - {path: 'buildings[*].grid.y.uncertainty.mode', type: number, mode: value}
+  - {path: 'buildings[*].grid.y.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'buildings[*].grid.y.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'buildings[*].grid.y.range', type: mapping, mode: value}
+  - {path: 'buildings[*].grid.y.range.min', type: number, mode: value}
+  - {path: 'buildings[*].grid.y.range.max', type: number, mode: value}
+  - {path: 'buildings[*].grid.y.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'buildings[*].walls', type: text, mode: value}
+  - {path: 'buildings[*].wall_material', type: text, mode: value}
+  - {path: 'buildings[*].wall_thickness', type: quantity, dimension: length, mode: value, note: 0.2 m when left out.}
+  - {path: 'buildings[*].openings', standard: IFC 4.3 IfcOpeningElement, type: list, mode: value}
+  - {path: 'buildings[*].openings[*]', type: mapping, mode: value}
+  - {path: 'buildings[*].openings[*].provenance', type: text, mode: value}
+  - {path: 'buildings[*].openings[*].status', type: text, mode: value}
+  - {path: 'buildings[*].openings[*].note', type: text, mode: value}
+  - {path: 'buildings[*].openings[*].id', type: text, mode: value}
+  - {path: 'buildings[*].openings[*].side', type: text, mode: value}
+  - {path: 'buildings[*].openings[*].offset', type: quantity, dimension: length, mode: value}
+  - {path: 'buildings[*].openings[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'buildings[*].openings[*].height', type: quantity, dimension: length, mode: value}
+  - {path: 'buildings[*].openings[*].sill', type: quantity, dimension: length, mode: value}
+  - {path: 'buildings[*].openings[*].kind', type: text, mode: value}
+  - {path: 'buildings[*].crane', type: mapping, mode: value}
+  - {path: 'buildings[*].crane.capacity', type: quantity, dimension: mass, mode: value}
+  - {path: 'buildings[*].crane.note', type: text, mode: value}
+  - {path: structures, type: list, mode: value}
+  - {path: 'structures[*]', type: mapping, mode: value}
+  - {path: 'structures[*].provenance', type: text, mode: value}
+  - {path: 'structures[*].status', type: text, mode: value}
+  - {path: 'structures[*].note', type: text, mode: value}
+  - {path: 'structures[*].id', type: text, mode: value}
+  - {path: 'structures[*].name', type: text, mode: value}
+  - {path: 'structures[*].origin', type: mapping, mode: value}
+  - {path: 'structures[*].origin.value', type: list, mode: value}
+  - {path: 'structures[*].origin.value[*]', type: number, mode: value}
+  - {path: 'structures[*].origin.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'structures[*].origin.provenance', type: text, mode: value}
+  - {path: 'structures[*].origin.status', type: text, mode: value}
+  - {path: 'structures[*].origin.origin', type: text, mode: value}
+  - {path: 'structures[*].origin.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'structures[*].origin.description', type: text, mode: value}
+  - {path: 'structures[*].origin.uncertainty', type: mapping, mode: value}
+  - {path: 'structures[*].origin.uncertainty.distribution', type: text, mode: value}
+  - {path: 'structures[*].origin.uncertainty.relative', type: bool, mode: value}
+  - {path: 'structures[*].origin.uncertainty.sd', type: number, mode: value}
+  - {path: 'structures[*].origin.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'structures[*].origin.uncertainty.low', type: number, mode: value}
+  - {path: 'structures[*].origin.uncertainty.high', type: number, mode: value}
+  - {path: 'structures[*].origin.uncertainty.mode', type: number, mode: value}
+  - {path: 'structures[*].origin.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'structures[*].origin.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'structures[*].origin.range', type: mapping, mode: value}
+  - {path: 'structures[*].origin.range.min', type: number, mode: value}
+  - {path: 'structures[*].origin.range.max', type: number, mode: value}
+  - {path: 'structures[*].origin.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'structures[*].spans_x', type: mapping, mode: value}
+  - {path: 'structures[*].spans_x.value', type: list, mode: value}
+  - {path: 'structures[*].spans_x.value[*]', type: number, mode: value}
+  - {path: 'structures[*].spans_x.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'structures[*].spans_x.provenance', type: text, mode: value}
+  - {path: 'structures[*].spans_x.status', type: text, mode: value}
+  - {path: 'structures[*].spans_x.origin', type: text, mode: value}
+  - {path: 'structures[*].spans_x.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'structures[*].spans_x.description', type: text, mode: value}
+  - {path: 'structures[*].spans_x.uncertainty', type: mapping, mode: value}
+  - {path: 'structures[*].spans_x.uncertainty.distribution', type: text, mode: value}
+  - {path: 'structures[*].spans_x.uncertainty.relative', type: bool, mode: value}
+  - {path: 'structures[*].spans_x.uncertainty.sd', type: number, mode: value}
+  - {path: 'structures[*].spans_x.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'structures[*].spans_x.uncertainty.low', type: number, mode: value}
+  - {path: 'structures[*].spans_x.uncertainty.high', type: number, mode: value}
+  - {path: 'structures[*].spans_x.uncertainty.mode', type: number, mode: value}
+  - {path: 'structures[*].spans_x.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'structures[*].spans_x.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'structures[*].spans_x.range', type: mapping, mode: value}
+  - {path: 'structures[*].spans_x.range.min', type: number, mode: value}
+  - {path: 'structures[*].spans_x.range.max', type: number, mode: value}
+  - {path: 'structures[*].spans_x.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'structures[*].spans_y', type: mapping, mode: value}
+  - {path: 'structures[*].spans_y.value', type: list, mode: value}
+  - {path: 'structures[*].spans_y.value[*]', type: number, mode: value}
+  - {path: 'structures[*].spans_y.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'structures[*].spans_y.provenance', type: text, mode: value}
+  - {path: 'structures[*].spans_y.status', type: text, mode: value}
+  - {path: 'structures[*].spans_y.origin', type: text, mode: value}
+  - {path: 'structures[*].spans_y.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'structures[*].spans_y.description', type: text, mode: value}
+  - {path: 'structures[*].spans_y.uncertainty', type: mapping, mode: value}
+  - {path: 'structures[*].spans_y.uncertainty.distribution', type: text, mode: value}
+  - {path: 'structures[*].spans_y.uncertainty.relative', type: bool, mode: value}
+  - {path: 'structures[*].spans_y.uncertainty.sd', type: number, mode: value}
+  - {path: 'structures[*].spans_y.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'structures[*].spans_y.uncertainty.low', type: number, mode: value}
+  - {path: 'structures[*].spans_y.uncertainty.high', type: number, mode: value}
+  - {path: 'structures[*].spans_y.uncertainty.mode', type: number, mode: value}
+  - {path: 'structures[*].spans_y.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'structures[*].spans_y.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'structures[*].spans_y.range', type: mapping, mode: value}
+  - {path: 'structures[*].spans_y.range.min', type: number, mode: value}
+  - {path: 'structures[*].spans_y.range.max', type: number, mode: value}
+  - {path: 'structures[*].spans_y.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'structures[*].levels', type: list, mode: value}
+  - {path: 'structures[*].levels[*]', type: mapping, mode: value}
+  - {path: 'structures[*].levels[*].provenance', type: text, mode: value}
+  - {path: 'structures[*].levels[*].status', type: text, mode: value}
+  - {path: 'structures[*].levels[*].note', type: text, mode: value}
+  - {path: 'structures[*].levels[*].id', type: text, mode: value}
+  - {path: 'structures[*].levels[*].name', type: text, mode: value}
+  - {path: 'structures[*].levels[*].elevation', type: quantity, dimension: length, mode: value, note: Top of the floor above the plant's zero.}
+  - {path: 'structures[*].levels[*].height', type: quantity, dimension: length, mode: value, note: Clear height to the level above.}
+  - {path: 'structures[*].levels[*].kind', type: text, mode: value}
+  - {path: 'structures[*].levels[*].extent', type: mapping, mode: value, note: 'A structure level''s outline in the frame''s coordinates, from its origin; the whole frame when left out.'}
+  - {path: 'structures[*].levels[*].extent.value', type: list, mode: value}
+  - {path: 'structures[*].levels[*].extent.value[*]', type: number, mode: value}
+  - {path: 'structures[*].levels[*].extent.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'structures[*].levels[*].extent.provenance', type: text, mode: value}
+  - {path: 'structures[*].levels[*].extent.status', type: text, mode: value}
+  - {path: 'structures[*].levels[*].extent.origin', type: text, mode: value}
+  - {path: 'structures[*].levels[*].extent.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'structures[*].levels[*].extent.description', type: text, mode: value}
+  - {path: 'structures[*].levels[*].extent.uncertainty', type: mapping, mode: value}
+  - {path: 'structures[*].levels[*].extent.uncertainty.distribution', type: text, mode: value}
+  - {path: 'structures[*].levels[*].extent.uncertainty.relative', type: bool, mode: value}
+  - {path: 'structures[*].levels[*].extent.uncertainty.sd', type: number, mode: value}
+  - {path: 'structures[*].levels[*].extent.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'structures[*].levels[*].extent.uncertainty.low', type: number, mode: value}
+  - {path: 'structures[*].levels[*].extent.uncertainty.high', type: number, mode: value}
+  - {path: 'structures[*].levels[*].extent.uncertainty.mode', type: number, mode: value}
+  - {path: 'structures[*].levels[*].extent.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'structures[*].levels[*].extent.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'structures[*].levels[*].extent.range', type: mapping, mode: value}
+  - {path: 'structures[*].levels[*].extent.range.min', type: number, mode: value}
+  - {path: 'structures[*].levels[*].extent.range.max', type: number, mode: value}
+  - {path: 'structures[*].levels[*].extent.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'structures[*].levels[*].use', type: text, mode: value, note: 'e.g. occasional, operation, maintenance'}
+  - {path: 'structures[*].bracing', type: text, mode: value}
+  - {path: 'structures[*].stairs', standard: IFC 4.3 IfcStair, type: list, mode: value}
+  - {path: 'structures[*].stairs[*]', type: mapping, mode: value}
+  - {path: 'structures[*].stairs[*].provenance', type: text, mode: value}
+  - {path: 'structures[*].stairs[*].status', type: text, mode: value}
+  - {path: 'structures[*].stairs[*].note', type: text, mode: value}
+  - {path: 'structures[*].stairs[*].id', type: text, mode: value}
+  - {path: 'structures[*].stairs[*].from', type: text, mode: value, note: 'A level id, or grade.'}
+  - {path: 'structures[*].stairs[*].to', type: text, mode: value}
+  - {path: 'structures[*].stairs[*].side', type: text, mode: value}
+  - {path: 'structures[*].stairs[*].offset', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].stairs[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].ladders', standard: IFC 4.3 IfcStair (LADDER), type: list, mode: value}
+  - {path: 'structures[*].ladders[*]', type: mapping, mode: value}
+  - {path: 'structures[*].ladders[*].provenance', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].status', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].note', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].id', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].from', type: text, mode: value, note: 'A level id, or grade.'}
+  - {path: 'structures[*].ladders[*].to', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].at', type: mapping, mode: value, note: 'Its foot, in the frame''s coordinates.'}
+  - {path: 'structures[*].ladders[*].at.value', type: list, mode: value}
+  - {path: 'structures[*].ladders[*].at.value[*]', type: number, mode: value}
+  - {path: 'structures[*].ladders[*].at.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'structures[*].ladders[*].at.provenance', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].at.status', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].at.origin', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].at.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'structures[*].ladders[*].at.description', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].at.uncertainty', type: mapping, mode: value}
+  - {path: 'structures[*].ladders[*].at.uncertainty.distribution', type: text, mode: value}
+  - {path: 'structures[*].ladders[*].at.uncertainty.relative', type: bool, mode: value}
+  - {path: 'structures[*].ladders[*].at.uncertainty.sd', type: number, mode: value}
+  - {path: 'structures[*].ladders[*].at.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'structures[*].ladders[*].at.uncertainty.low', type: number, mode: value}
+  - {path: 'structures[*].ladders[*].at.uncertainty.high', type: number, mode: value}
+  - {path: 'structures[*].ladders[*].at.uncertainty.mode', type: number, mode: value}
+  - {path: 'structures[*].ladders[*].at.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'structures[*].ladders[*].at.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'structures[*].ladders[*].at.range', type: mapping, mode: value}
+  - {path: 'structures[*].ladders[*].at.range.min', type: number, mode: value}
+  - {path: 'structures[*].ladders[*].at.range.max', type: number, mode: value}
+  - {path: 'structures[*].ladders[*].at.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'structures[*].ladders[*].facing', type: text, mode: value}
+  - {path: 'structures[*].enclosure', type: mapping, mode: value}
+  - {path: 'structures[*].enclosure.walls', type: text, mode: value}
+  - {path: 'structures[*].enclosure.height', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].enclosure.material', type: text, mode: value}
+  - {path: 'structures[*].enclosure.thickness', type: quantity, dimension: length, mode: value, note: 0.2 m when left out.}
+  - {path: 'structures[*].enclosure.openings', type: list, mode: value}
+  - {path: 'structures[*].enclosure.openings[*]', type: mapping, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].provenance', type: text, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].status', type: text, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].note', type: text, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].id', type: text, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].side', type: text, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].offset', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].height', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].sill', type: quantity, dimension: length, mode: value}
+  - {path: 'structures[*].enclosure.openings[*].kind', type: text, mode: value}
+  - {path: 'structures[*].serves', type: list, mode: value, note: 'What it gives access to (valves, items).'}
+  - {path: 'structures[*].serves[*]', type: text, mode: value}
+  - {path: rooms, type: list, mode: value}
+  - {path: 'rooms[*]', type: mapping, mode: value}
+  - {path: 'rooms[*].provenance', type: text, mode: value}
+  - {path: 'rooms[*].status', type: text, mode: value}
+  - {path: 'rooms[*].note', type: text, mode: value}
+  - {path: 'rooms[*].id', type: text, mode: value}
+  - {path: 'rooms[*].name', type: text, mode: value}
+  - {path: 'rooms[*].building', type: text, mode: value}
+  - {path: 'rooms[*].level', type: text, mode: value}
+  - {path: 'rooms[*].box', type: mapping, mode: value}
+  - {path: 'rooms[*].box.value', type: list, mode: value}
+  - {path: 'rooms[*].box.value[*]', type: number, mode: value}
+  - {path: 'rooms[*].box.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'rooms[*].box.provenance', type: text, mode: value}
+  - {path: 'rooms[*].box.status', type: text, mode: value}
+  - {path: 'rooms[*].box.origin', type: text, mode: value}
+  - {path: 'rooms[*].box.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'rooms[*].box.description', type: text, mode: value}
+  - {path: 'rooms[*].box.uncertainty', type: mapping, mode: value}
+  - {path: 'rooms[*].box.uncertainty.distribution', type: text, mode: value}
+  - {path: 'rooms[*].box.uncertainty.relative', type: bool, mode: value}
+  - {path: 'rooms[*].box.uncertainty.sd', type: number, mode: value}
+  - {path: 'rooms[*].box.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'rooms[*].box.uncertainty.low', type: number, mode: value}
+  - {path: 'rooms[*].box.uncertainty.high', type: number, mode: value}
+  - {path: 'rooms[*].box.uncertainty.mode', type: number, mode: value}
+  - {path: 'rooms[*].box.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'rooms[*].box.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'rooms[*].box.range', type: mapping, mode: value}
+  - {path: 'rooms[*].box.range.min', type: number, mode: value}
+  - {path: 'rooms[*].box.range.max', type: number, mode: value}
+  - {path: 'rooms[*].box.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'rooms[*].kind', type: text, mode: value}
+  - {path: roads, type: list, mode: value}
+  - {path: 'roads[*]', type: mapping, mode: value}
+  - {path: 'roads[*].provenance', type: text, mode: value}
+  - {path: 'roads[*].status', type: text, mode: value}
+  - {path: 'roads[*].note', type: text, mode: value}
+  - {path: 'roads[*].id', type: text, mode: value}
+  - {path: 'roads[*].name', type: text, mode: value}
+  - {path: 'roads[*].axis', type: mapping, mode: value, note: 'The centreline (PaC: points).'}
+  - {path: 'roads[*].axis.value', type: list, mode: value}
+  - {path: 'roads[*].axis.value[*]', type: list, mode: value}
+  - {path: 'roads[*].axis.value[*][*]', type: number, mode: value}
+  - {path: 'roads[*].axis.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'roads[*].axis.provenance', type: text, mode: value}
+  - {path: 'roads[*].axis.status', type: text, mode: value}
+  - {path: 'roads[*].axis.origin', type: text, mode: value}
+  - {path: 'roads[*].axis.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'roads[*].axis.description', type: text, mode: value}
+  - {path: 'roads[*].axis.uncertainty', type: mapping, mode: value}
+  - {path: 'roads[*].axis.uncertainty.distribution', type: text, mode: value}
+  - {path: 'roads[*].axis.uncertainty.relative', type: bool, mode: value}
+  - {path: 'roads[*].axis.uncertainty.sd', type: number, mode: value}
+  - {path: 'roads[*].axis.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'roads[*].axis.uncertainty.low', type: number, mode: value}
+  - {path: 'roads[*].axis.uncertainty.high', type: number, mode: value}
+  - {path: 'roads[*].axis.uncertainty.mode', type: number, mode: value}
+  - {path: 'roads[*].axis.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'roads[*].axis.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'roads[*].axis.range', type: mapping, mode: value}
+  - {path: 'roads[*].axis.range.min', type: number, mode: value}
+  - {path: 'roads[*].axis.range.max', type: number, mode: value}
+  - {path: 'roads[*].axis.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'roads[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'roads[*].headroom', type: quantity, dimension: length, mode: value}
+  - {path: racks, type: list, mode: value}
+  - {path: 'racks[*]', type: mapping, mode: value}
+  - {path: 'racks[*].provenance', type: text, mode: value}
+  - {path: 'racks[*].status', type: text, mode: value}
+  - {path: 'racks[*].note', type: text, mode: value}
+  - {path: 'racks[*].id', type: text, mode: value}
+  - {path: 'racks[*].name', type: text, mode: value}
+  - {path: 'racks[*].axis', type: mapping, mode: value, note: 'The centreline (PaC: points).'}
+  - {path: 'racks[*].axis.value', type: list, mode: value}
+  - {path: 'racks[*].axis.value[*]', type: list, mode: value}
+  - {path: 'racks[*].axis.value[*][*]', type: number, mode: value}
+  - {path: 'racks[*].axis.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'racks[*].axis.provenance', type: text, mode: value}
+  - {path: 'racks[*].axis.status', type: text, mode: value}
+  - {path: 'racks[*].axis.origin', type: text, mode: value}
+  - {path: 'racks[*].axis.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'racks[*].axis.description', type: text, mode: value}
+  - {path: 'racks[*].axis.uncertainty', type: mapping, mode: value}
+  - {path: 'racks[*].axis.uncertainty.distribution', type: text, mode: value}
+  - {path: 'racks[*].axis.uncertainty.relative', type: bool, mode: value}
+  - {path: 'racks[*].axis.uncertainty.sd', type: number, mode: value}
+  - {path: 'racks[*].axis.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'racks[*].axis.uncertainty.low', type: number, mode: value}
+  - {path: 'racks[*].axis.uncertainty.high', type: number, mode: value}
+  - {path: 'racks[*].axis.uncertainty.mode', type: number, mode: value}
+  - {path: 'racks[*].axis.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'racks[*].axis.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'racks[*].axis.range', type: mapping, mode: value}
+  - {path: 'racks[*].axis.range.min', type: number, mode: value}
+  - {path: 'racks[*].axis.range.max', type: number, mode: value}
+  - {path: 'racks[*].axis.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'racks[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'racks[*].tiers', type: mapping, mode: value, note: Top of steel of each tier.}
+  - {path: 'racks[*].tiers.value', type: list, mode: value}
+  - {path: 'racks[*].tiers.value[*]', type: number, mode: value}
+  - {path: 'racks[*].tiers.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'racks[*].tiers.provenance', type: text, mode: value}
+  - {path: 'racks[*].tiers.status', type: text, mode: value}
+  - {path: 'racks[*].tiers.origin', type: text, mode: value}
+  - {path: 'racks[*].tiers.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'racks[*].tiers.description', type: text, mode: value}
+  - {path: 'racks[*].tiers.uncertainty', type: mapping, mode: value}
+  - {path: 'racks[*].tiers.uncertainty.distribution', type: text, mode: value}
+  - {path: 'racks[*].tiers.uncertainty.relative', type: bool, mode: value}
+  - {path: 'racks[*].tiers.uncertainty.sd', type: number, mode: value}
+  - {path: 'racks[*].tiers.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'racks[*].tiers.uncertainty.low', type: number, mode: value}
+  - {path: 'racks[*].tiers.uncertainty.high', type: number, mode: value}
+  - {path: 'racks[*].tiers.uncertainty.mode', type: number, mode: value}
+  - {path: 'racks[*].tiers.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'racks[*].tiers.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'racks[*].tiers.range', type: mapping, mode: value}
+  - {path: 'racks[*].tiers.range.min', type: number, mode: value}
+  - {path: 'racks[*].tiers.range.max', type: number, mode: value}
+  - {path: 'racks[*].tiers.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'racks[*].bent_spacing', type: quantity, dimension: length, mode: value, note: 6 m when left out.}
+  - {path: items, type: list, mode: value}
+  - {path: 'items[*]', type: mapping, mode: value}
+  - {path: 'items[*].provenance', type: text, mode: value}
+  - {path: 'items[*].status', type: text, mode: value}
+  - {path: 'items[*].note', type: text, mode: value}
+  - {path: 'items[*].id', type: text, mode: value}
+  - {path: 'items[*].tag', standard: DEXPI 2.0.1 TagName, type: text, mode: value}
+  - {path: 'items[*].class', standard: DEXPI 2.0.1 equipment class name, type: text, mode: value}
+  - {path: 'items[*].IfcClass', standard: IFC 4.3, type: text, mode: value, note: 'The IFC class, when not the one the DEXPI class maps to.'}
+  - {path: 'items[*].service', type: text, mode: value}
+  - {path: 'items[*].block', type: text, mode: value}
+  - {path: 'items[*].position', type: mapping, mode: value}
+  - {path: 'items[*].position.value', type: list, mode: value}
+  - {path: 'items[*].position.value[*]', type: number, mode: value}
+  - {path: 'items[*].position.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'items[*].position.provenance', type: text, mode: value}
+  - {path: 'items[*].position.status', type: text, mode: value}
+  - {path: 'items[*].position.origin', type: text, mode: value}
+  - {path: 'items[*].position.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'items[*].position.description', type: text, mode: value}
+  - {path: 'items[*].position.uncertainty', type: mapping, mode: value}
+  - {path: 'items[*].position.uncertainty.distribution', type: text, mode: value}
+  - {path: 'items[*].position.uncertainty.relative', type: bool, mode: value}
+  - {path: 'items[*].position.uncertainty.sd', type: number, mode: value}
+  - {path: 'items[*].position.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'items[*].position.uncertainty.low', type: number, mode: value}
+  - {path: 'items[*].position.uncertainty.high', type: number, mode: value}
+  - {path: 'items[*].position.uncertainty.mode', type: number, mode: value}
+  - {path: 'items[*].position.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'items[*].position.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'items[*].position.range', type: mapping, mode: value}
+  - {path: 'items[*].position.range.min', type: number, mode: value}
+  - {path: 'items[*].position.range.max', type: number, mode: value}
+  - {path: 'items[*].position.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'items[*].rotation', type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'items[*].mount', type: mapping, mode: value}
+  - {path: 'items[*].mount.building', type: text, mode: value}
+  - {path: 'items[*].mount.structure', type: text, mode: value}
+  - {path: 'items[*].mount.level', type: text, mode: value}
+  - {path: 'items[*].shape', type: text, mode: value}
+  - {path: 'items[*].size', type: mapping, mode: value, note: 'A box''s [length, width, height], length along the item''s x.'}
+  - {path: 'items[*].size.value', type: list, mode: value}
+  - {path: 'items[*].size.value[*]', type: number, mode: value}
+  - {path: 'items[*].size.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'items[*].size.provenance', type: text, mode: value}
+  - {path: 'items[*].size.status', type: text, mode: value}
+  - {path: 'items[*].size.origin', type: text, mode: value}
+  - {path: 'items[*].size.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'items[*].size.description', type: text, mode: value}
+  - {path: 'items[*].size.uncertainty', type: mapping, mode: value}
+  - {path: 'items[*].size.uncertainty.distribution', type: text, mode: value}
+  - {path: 'items[*].size.uncertainty.relative', type: bool, mode: value}
+  - {path: 'items[*].size.uncertainty.sd', type: number, mode: value}
+  - {path: 'items[*].size.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'items[*].size.uncertainty.low', type: number, mode: value}
+  - {path: 'items[*].size.uncertainty.high', type: number, mode: value}
+  - {path: 'items[*].size.uncertainty.mode', type: number, mode: value}
+  - {path: 'items[*].size.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'items[*].size.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'items[*].size.range', type: mapping, mode: value}
+  - {path: 'items[*].size.range.min', type: number, mode: value}
+  - {path: 'items[*].size.range.max', type: number, mode: value}
+  - {path: 'items[*].size.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'items[*].diameter', type: quantity, dimension: length, mode: value}
+  - {path: 'items[*].height', type: quantity, dimension: length, mode: value, note: A vertical cylinder's height; a horizontal one's overall height (the diameter when left out).}
+  - {path: 'items[*].length', type: quantity, dimension: length, mode: value, note: 'A horizontal cylinder''s length, along its x.'}
+  - {path: 'items[*].clearances', type: list, mode: value}
+  - {path: 'items[*].clearances[*]', type: mapping, mode: value}
+  - {path: 'items[*].clearances[*].provenance', type: text, mode: value}
+  - {path: 'items[*].clearances[*].status', type: text, mode: value}
+  - {path: 'items[*].clearances[*].note', type: text, mode: value}
+  - {path: 'items[*].clearances[*].kind', type: text, mode: value}
+  - {path: 'items[*].clearances[*].side', type: text, mode: value}
+  - {path: 'items[*].clearances[*].distance', type: quantity, dimension: length, mode: value}
+  - {path: 'items[*].clearances[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'items[*].clearances[*].height', type: quantity, dimension: length, mode: value}
+  - {path: 'items[*].access', type: mapping, mode: value}
+  - {path: 'items[*].access.platforms', type: list, mode: value}
+  - {path: 'items[*].access.platforms[*]', type: mapping, mode: value}
+  - {path: 'items[*].access.platforms[*].provenance', type: text, mode: value}
+  - {path: 'items[*].access.platforms[*].status', type: text, mode: value}
+  - {path: 'items[*].access.platforms[*].note', type: text, mode: value}
+  - {path: 'items[*].access.platforms[*].elevation', type: quantity, dimension: length, mode: value}
+  - {path: 'items[*].access.platforms[*].arc_from', type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'items[*].access.platforms[*].arc_to', type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'items[*].access.ladder_side', type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'items[*].access.note', type: text, mode: value}
+  - {path: lines, type: list, mode: value}
+  - {path: 'lines[*]', type: mapping, mode: value}
+  - {path: 'lines[*].provenance', type: text, mode: value}
+  - {path: 'lines[*].status', type: text, mode: value}
+  - {path: 'lines[*].note', type: text, mode: value}
+  - {path: 'lines[*].line', standard: DEXPI 2.0.1 LineNumber, type: text, mode: value}
+  - {path: 'lines[*].from', type: text, mode: value}
+  - {path: 'lines[*].to', type: text, mode: value}
+  - {path: 'lines[*].points', type: mapping, mode: value}
+  - {path: 'lines[*].points.value', type: list, mode: value}
+  - {path: 'lines[*].points.value[*]', type: list, mode: value}
+  - {path: 'lines[*].points.value[*][*]', type: number, mode: value}
+  - {path: 'lines[*].points.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'lines[*].points.provenance', type: text, mode: value}
+  - {path: 'lines[*].points.status', type: text, mode: value}
+  - {path: 'lines[*].points.origin', type: text, mode: value}
+  - {path: 'lines[*].points.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'lines[*].points.description', type: text, mode: value}
+  - {path: 'lines[*].points.uncertainty', type: mapping, mode: value}
+  - {path: 'lines[*].points.uncertainty.distribution', type: text, mode: value}
+  - {path: 'lines[*].points.uncertainty.relative', type: bool, mode: value}
+  - {path: 'lines[*].points.uncertainty.sd', type: number, mode: value}
+  - {path: 'lines[*].points.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'lines[*].points.uncertainty.low', type: number, mode: value}
+  - {path: 'lines[*].points.uncertainty.high', type: number, mode: value}
+  - {path: 'lines[*].points.uncertainty.mode', type: number, mode: value}
+  - {path: 'lines[*].points.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'lines[*].points.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'lines[*].points.range', type: mapping, mode: value}
+  - {path: 'lines[*].points.range.min', type: number, mode: value}
+  - {path: 'lines[*].points.range.max', type: number, mode: value}
+  - {path: 'lines[*].points.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: access, type: list, mode: value}
+  - {path: 'access[*]', type: mapping, mode: value}
+  - {path: 'access[*].provenance', type: text, mode: value}
+  - {path: 'access[*].status', type: text, mode: value}
+  - {path: 'access[*].note', type: text, mode: value}
+  - {path: 'access[*].id', type: text, mode: value}
+  - {path: 'access[*].kind', type: text, mode: value}
+  - {path: 'access[*].axis', type: mapping, mode: value}
+  - {path: 'access[*].axis.value', type: list, mode: value}
+  - {path: 'access[*].axis.value[*]', type: list, mode: value}
+  - {path: 'access[*].axis.value[*][*]', type: number, mode: value}
+  - {path: 'access[*].axis.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'access[*].axis.provenance', type: text, mode: value}
+  - {path: 'access[*].axis.status', type: text, mode: value}
+  - {path: 'access[*].axis.origin', type: text, mode: value}
+  - {path: 'access[*].axis.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'access[*].axis.description', type: text, mode: value}
+  - {path: 'access[*].axis.uncertainty', type: mapping, mode: value}
+  - {path: 'access[*].axis.uncertainty.distribution', type: text, mode: value}
+  - {path: 'access[*].axis.uncertainty.relative', type: bool, mode: value}
+  - {path: 'access[*].axis.uncertainty.sd', type: number, mode: value}
+  - {path: 'access[*].axis.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'access[*].axis.uncertainty.low', type: number, mode: value}
+  - {path: 'access[*].axis.uncertainty.high', type: number, mode: value}
+  - {path: 'access[*].axis.uncertainty.mode', type: number, mode: value}
+  - {path: 'access[*].axis.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'access[*].axis.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'access[*].axis.range', type: mapping, mode: value}
+  - {path: 'access[*].axis.range.min', type: number, mode: value}
+  - {path: 'access[*].axis.range.max', type: number, mode: value}
+  - {path: 'access[*].axis.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'access[*].width', type: quantity, dimension: length, mode: value}
+  - {path: 'access[*].height', type: quantity, dimension: length, mode: value, note: Clear headroom.}
+  - {path: 'access[*].serves', type: list, mode: value}
+  - {path: 'access[*].serves[*]', type: text, mode: value}
+  - {path: zones, type: list, mode: value}
+  - {path: 'zones[*]', type: mapping, mode: value}
+  - {path: 'zones[*].provenance', type: text, mode: value}
+  - {path: 'zones[*].status', type: text, mode: value}
+  - {path: 'zones[*].note', type: text, mode: value}
+  - {path: 'zones[*].id', type: text, mode: value}
+  - {path: 'zones[*].name', type: text, mode: value}
+  - {path: 'zones[*].kind', type: text, mode: value}
+  - {path: 'zones[*].shape', type: text, mode: value}
+  - {path: 'zones[*].box', type: mapping, mode: value}
+  - {path: 'zones[*].box.value', type: list, mode: value}
+  - {path: 'zones[*].box.value[*]', type: number, mode: value}
+  - {path: 'zones[*].box.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'zones[*].box.provenance', type: text, mode: value}
+  - {path: 'zones[*].box.status', type: text, mode: value}
+  - {path: 'zones[*].box.origin', type: text, mode: value}
+  - {path: 'zones[*].box.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'zones[*].box.description', type: text, mode: value}
+  - {path: 'zones[*].box.uncertainty', type: mapping, mode: value}
+  - {path: 'zones[*].box.uncertainty.distribution', type: text, mode: value}
+  - {path: 'zones[*].box.uncertainty.relative', type: bool, mode: value}
+  - {path: 'zones[*].box.uncertainty.sd', type: number, mode: value}
+  - {path: 'zones[*].box.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'zones[*].box.uncertainty.low', type: number, mode: value}
+  - {path: 'zones[*].box.uncertainty.high', type: number, mode: value}
+  - {path: 'zones[*].box.uncertainty.mode', type: number, mode: value}
+  - {path: 'zones[*].box.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'zones[*].box.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'zones[*].box.range', type: mapping, mode: value}
+  - {path: 'zones[*].box.range.min', type: number, mode: value}
+  - {path: 'zones[*].box.range.max', type: number, mode: value}
+  - {path: 'zones[*].box.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'zones[*].centre', type: mapping, mode: value}
+  - {path: 'zones[*].centre.value', type: list, mode: value}
+  - {path: 'zones[*].centre.value[*]', type: number, mode: value}
+  - {path: 'zones[*].centre.unit', type: text, mode: value, note: 'UCUM code; a pressure carries {g} (gauge) or {a} (absolute).'}
+  - {path: 'zones[*].centre.provenance', type: text, mode: value}
+  - {path: 'zones[*].centre.status', type: text, mode: value}
+  - {path: 'zones[*].centre.origin', type: text, mode: value}
+  - {path: 'zones[*].centre.source', type: text, mode: value, note: 'Citation, document or ref the value comes from.'}
+  - {path: 'zones[*].centre.description', type: text, mode: value}
+  - {path: 'zones[*].centre.uncertainty', type: mapping, mode: value}
+  - {path: 'zones[*].centre.uncertainty.distribution', type: text, mode: value}
+  - {path: 'zones[*].centre.uncertainty.relative', type: bool, mode: value}
+  - {path: 'zones[*].centre.uncertainty.sd', type: number, mode: value}
+  - {path: 'zones[*].centre.uncertainty.gsd2', type: number, mode: value}
+  - {path: 'zones[*].centre.uncertainty.low', type: number, mode: value}
+  - {path: 'zones[*].centre.uncertainty.high', type: number, mode: value}
+  - {path: 'zones[*].centre.uncertainty.mode', type: number, mode: value}
+  - {path: 'zones[*].centre.uncertainty.basis', type: text, mode: value, note: 'Where the uncertainty comes from (evidence, pedigree, source).'}
+  - {path: 'zones[*].centre.scope', type: text, mode: value, note: 'What the value applies to, e.g. ''per batch'', ''per train''.'}
+  - {path: 'zones[*].centre.range', type: mapping, mode: value}
+  - {path: 'zones[*].centre.range.min', type: number, mode: value}
+  - {path: 'zones[*].centre.range.max', type: number, mode: value}
+  - {path: 'zones[*].centre.case', type: text, mode: value, note: The operating or design case the value belongs to.}
+  - {path: 'zones[*].radius', type: quantity, dimension: length, mode: value}
+  - {path: 'zones[*].height', type: quantity, dimension: length, mode: value, note: 'A cylinder''s height, up from its centre.'}
+  - {path: 'zones[*].sources', type: list, mode: value, note: 'Items whose releases set the zone (no shape: a tool sizes it).'}
+  - {path: 'zones[*].sources[*]', type: text, mode: value}
+  - {path: 'zones[*].serves', type: list, mode: value, note: Items the zone is for; they may stand in it.}
+  - {path: 'zones[*].serves[*]', type: text, mode: value}
+  - {path: 'zones[*].reach', type: quantity, dimension: length, mode: value, note: A crane pad's working radius.}
+  - {path: 'zones[*].basis', type: text, mode: value}
+  - {path: notes, type: list, mode: value}
+  - {path: 'notes[*]', type: text, mode: value}
+  - {path: repeats, mode: value, note: 'Repeated trains; not modelled in 0.3, accepted as written.'}

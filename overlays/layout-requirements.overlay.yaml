@@ -1,0 +1,43 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: layout-requirements
+documents: [layout_requirements]
+schemas: [pac/layout-requirements/0.3]
+
+sections:
+  - {path: requirements, standard: PaC (requirement entries around a relation; closeness codes after Muther's Systematic Layout Planning)}
+  - {path: none, standard: pac}
+
+fields:
+  - {path: requirements, type: list, mode: value}
+  - {path: 'requirements[*]', type: mapping, mode: value}
+  - {path: 'requirements[*].provenance', type: text, mode: value}
+  - {path: 'requirements[*].status', type: text, mode: value}
+  - {path: 'requirements[*].note', type: text, mode: value}
+  - {path: 'requirements[*].id', type: text, mode: value}
+  - {path: 'requirements[*].relation', type: text, mode: value, note: 'apart, near, same_block, above, below, gravity, on_rack, closeness, ...'}
+  - {path: 'requirements[*].text', type: text, mode: value}
+  - {path: 'requirements[*].kind', type: text, mode: value, note: 'What the requirement serves: safety, process, maintenance, operation, ...'}
+  - {path: 'requirements[*].items', type: list, mode: value, note: 'Layout ids (items, buildings, structures, zones, roads, racks).'}
+  - {path: 'requirements[*].items[*]', type: text, mode: value}
+  - {path: 'requirements[*].pairs', type: list, mode: value}
+  - {path: 'requirements[*].pairs[*]', type: list, mode: value}
+  - {path: 'requirements[*].pairs[*][*]', type: text, mode: value}
+  - {path: 'requirements[*].line', standard: DEXPI 2.0.1 LineNumber, type: text, mode: value}
+  - {path: 'requirements[*].from', type: text, mode: value}
+  - {path: 'requirements[*].nozzles', type: list, mode: value}
+  - {path: 'requirements[*].nozzles[*]', type: text, mode: value}
+  - {path: 'requirements[*].areas', type: list, mode: value, note: Layout blocks.}
+  - {path: 'requirements[*].areas[*]', type: text, mode: value}
+  - {path: 'requirements[*].min_drop', type: quantity, dimension: length, mode: value}
+  - {path: 'requirements[*].max_distance', type: quantity, dimension: length, mode: value}
+  - {path: 'requirements[*].min_distance', type: quantity, dimension: length, mode: value}
+  - {path: 'requirements[*].max_length', type: quantity, dimension: length, mode: value}
+  - {path: 'requirements[*].min_share', type: quantity, dimension: dimensionless, mode: value}
+  - {path: 'requirements[*].not_across', type: list, mode: value}
+  - {path: 'requirements[*].not_across[*]', type: text, mode: value}
+  - {path: 'requirements[*].closeness', standard: 'Muther, Systematic Layout Planning (closeness codes)', type: text, mode: value}
+  - {path: 'requirements[*].source', type: text, mode: value}
+  - {path: 'requirements[*].basis', type: text, mode: value}
+  - {path: none, type: list, mode: value, note: 'What was considered and needs no requirement, with the reason.'}
+  - {path: 'none[*]', type: text, mode: value}

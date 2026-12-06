@@ -1,0 +1,21 @@
+# The findings each file must produce (rule and line), and no others.
+lc-valid.yaml: []
+lc-unknown-field.yaml:
+  - {rule: pac.field-unknown, line: 5}
+lc-position-not-a-length.yaml:
+  - {rule: pac.value-invalid, line: 6}
+lc-position-two-numbers.yaml:
+  - {rule: pac.value-invalid, line: 7}
+lc-rotation-not-an-angle.yaml:
+  - {rule: pac.value-invalid, line: 6}
+lc-box-without-size.yaml:
+  - {rule: pac.value-invalid, line: 6}
+lc-duplicate-id.yaml:
+  - {rule: pac.value-invalid, line: 2}
+lc-mount-elevation.yaml:
+  - {rule: pac.value-invalid, line: 2}
+lc-zone-without-shape.yaml:
+  - {rule: pac.value-invalid, line: 6}
+lc-provenance-missing.yaml:
+  - {rule: pac.provenance-missing, line: 5}
+  - {rule: pac.provenance-missing, line: 6}

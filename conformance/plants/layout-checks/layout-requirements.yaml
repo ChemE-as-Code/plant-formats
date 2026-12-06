@@ -1,0 +1,7 @@
+schema: pac/layout-requirements/0.3
+provenance: assumed
+requirements:
+  # the tank and the pump P-102 are 32 m apart; the pump near the tank is met
+  - {id: sep_tank_pump, relation: apart, pairs: [[eq_t101, eq_p102]], min_distance: {value: 40, unit: m}}
+  - {id: near_pump, relation: near, pairs: [[eq_t101, eq_p101]], max_distance: {value: 10, unit: m}}
+  - {id: sep_unknown, relation: apart, pairs: [[eq_t101, eq_k999]], min_distance: {value: 10, unit: m}}

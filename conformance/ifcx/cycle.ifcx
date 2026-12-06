@@ -1,0 +1,7 @@
+{"header":{"id":"case","ifcxVersion":"ifcx_alpha","dataVersion":"0.1.0","author":"plant-formats","timestamp":"2026-12-06"},
+"imports":[{"uri":"https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"},{"uri":"https://ifcx.dev/@openusd.org/usd@v1.ifcx"}],
+"schemas":{},
+"data":[
+{"path":"site","children":{"b":"building"},"attributes":{"bsi::ifc::class":{"code":"IfcSite","uri":"https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSite"}}},
+{"path":"building","children":{"s":"site"},"attributes":{"bsi::ifc::class":{"code":"IfcBuilding","uri":"https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuilding"}}}
+]}

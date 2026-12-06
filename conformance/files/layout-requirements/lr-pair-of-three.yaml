@@ -1,0 +1,7 @@
+schema: pac/layout-requirements/0.3
+provenance: assumed
+requirements:
+  - id: sep
+    relation: apart
+    pairs: [[eq_t101, b1, b2]]
+    min_distance: {value: 15, unit: m}

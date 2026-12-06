@@ -1,0 +1,76 @@
+# ASU-1 layout requirements in pac/layout-requirements/0.3: the site plan's separations, and
+# what the layout keeps close. Ids are the layout's (layout-concept.yaml).
+# From the ChemE-as-Code process library (processes/asu-1/layout/site-plan.yaml separations,
+# equipment-placement.yaml), CC BY 4.0. Every distance ASSUMED (DESIGN.md D-026, D-030).
+schema: pac/layout-requirements/0.3
+provenance: assumed
+
+requirements:
+  - id: sep_cb1_b1
+    relation: apart
+    kind: safety
+    pairs: [[cb_1, b1]]
+    min_distance: {value: 53, unit: m}
+    text: >-
+      Cold box toppling radius, the height of the 53 m casing and frame, kept clear of the occupied
+      MAC house.
+    basis: D-026 (3), D-033 (2)
+  - id: sep_cb1_k4101
+    relation: apart
+    kind: safety
+    pairs: [[cb_1, eq_k4101]]
+    min_distance: {value: 15, unit: m}
+    text: O2 compressor fire separation from the cold box; K-4101 stands behind its fire wall FW-4101.
+    basis: D-026, D-030
+  - id: sep_compander
+    relation: apart
+    kind: maintenance
+    pairs: [[eq_kt3101, eq_k3101]]
+    min_distance: {value: 0.05, unit: m}
+    text: Expander and booster are the two ends of one compander skid on one shaft; no machine spacing between them.
+    basis: D-033 (7), vendor arrangement
+  - id: sep_b2_b1
+    relation: apart
+    kind: safety
+    pairs: [[b2, b1]]
+    min_distance: {value: 2, unit: m}
+    text: Substation beside the MAC house, behind B2's REI 120 masonry south wall without doors or louvres.
+    basis: D-036, D-038 (6)
+  - id: sep_lox_storage
+    relation: apart
+    kind: safety
+    pairs: [[eq_t4101, b1], [eq_t4101, eq_k4101]]
+    min_distance: {value: 15, unit: m}
+    text: LOX storage to buildings and to the GOX compressor.
+    basis: D-026 (4), EIGA Doc 127 practice
+  - id: sep_lox_roads
+    relation: apart
+    kind: safety
+    pairs: [[eq_t4101, r2], [eq_t4101, r3]]
+    min_distance: {value: 8, unit: m}
+    text: LOX storage to roads.
+    basis: D-026 (4)
+  - id: sep_intake_west_road
+    relation: apart
+    kind: process
+    pairs: [[eq_f1101, r4]]
+    min_distance: {value: 10, unit: m}
+    text: MAC intake off the west road (vehicle exhaust hydrocarbons; the intake elevated, filter house 8 m).
+    basis: D-010 (5), review 2026-10-21-layout#10
+  - id: sep_intake_south_road
+    relation: apart
+    kind: process
+    pairs: [[eq_f1101, r1]]
+    min_distance: {value: 15, unit: m}
+    text: MAC intake off the south road.
+    basis: D-010 (5), review 2026-10-21-layout#10
+  - id: close_lox_pumps
+    relation: closeness
+    kind: process
+    items: [eq_t4101, eq_p4101a, eq_p4101b]
+    closeness: A
+    text: The LOX pumps stand next to their tank (short suction, NPSH); the suction lines fall to the pumps.
+    basis: D-055 (5)
+
+none:
+  - "Argon: no argon column in this plant, so no argon storage or its separations."

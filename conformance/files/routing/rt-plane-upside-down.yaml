@@ -1,0 +1,4 @@
+schema: pac/routing/0.2
+provenance: assumed
+planes:
+  - {id: grade, z_min: {value: 3, unit: m}, z_max: {value: 0, unit: m}}
