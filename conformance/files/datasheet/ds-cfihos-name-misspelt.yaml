@@ -1,0 +1,5 @@
+schema: pac/datasheet/0.3
+provenance: assumed
+equipment: eq_p101
+process:
+  'normal operating suction presure': {value: 1.2, unit: "bar{a}"}

@@ -1,0 +1,1021 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/pipe-classes-0.3.schema.json",
+  "title": "PipeClasses",
+  "$defs": {
+    "Insulation": {
+      "additionalProperties": false,
+      "description": "An insulation type and its thickness by line size (added in 0.3).",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "InsulationType": {
+          "description": "The name lines write in their InsulationType.",
+          "title": "Insulationtype",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "purpose": {
+          "anyOf": [
+            {
+              "enum": [
+                "heat conservation",
+                "cold conservation",
+                "personnel protection",
+                "freeze protection",
+                "acoustic",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purpose"
+        },
+        "thickness": {
+          "items": {
+            "$ref": "#/$defs/Thickness"
+          },
+          "title": "Thickness",
+          "type": "array"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "id",
+        "InsulationType"
+      ],
+      "title": "Insulation",
+      "type": "object"
+    },
+    "PipeClass": {
+      "additionalProperties": false,
+      "properties": {
+        "PipingClassCode": {
+          "title": "Pipingclasscode",
+          "type": "string",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "pressure rating": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. PN16 (EN 1092-1), Class 300 (ASME B16.5).",
+          "title": "Pressure Rating",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "MaterialOfConstructionCode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Materialofconstructioncode",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "standard": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The standards of the pipe, fittings, flanges and gaskets.",
+          "title": "Standard",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "services": {
+          "description": "The fluid codes (tagging.yaml fluid_codes) the class serves.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Services",
+          "type": "array",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "UpperLimitDesignPressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "pressure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "UpperLimitDesignTemperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "temperature"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "LowerLimitDesignTemperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "temperature"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "InsulationThickness": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/Quantity",
+                "x-dimension": "length"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "By fluid code: the thickness the class's lines of that fluid get.",
+          "title": "Insulationthickness",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "sizes": {
+          "items": {
+            "$ref": "#/$defs/Size"
+          },
+          "title": "Sizes",
+          "type": "array"
+        },
+        "vacuum": {
+          "default": null,
+          "description": "PaC routing geometry; not modelled in 0.3, accepted as written.",
+          "title": "Vacuum",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "joints": {
+          "default": null,
+          "description": "PaC routing geometry; not modelled in 0.3, accepted as written.",
+          "title": "Joints",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "bend_radius_factor": {
+          "default": null,
+          "description": "PaC routing geometry; not modelled in 0.3, accepted as written.",
+          "title": "Bend Radius Factor",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "tee_ce_factor": {
+          "default": null,
+          "description": "PaC routing geometry; not modelled in 0.3, accepted as written.",
+          "title": "Tee Ce Factor",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "min_gap_mm": {
+          "default": null,
+          "description": "PaC routing geometry; not modelled in 0.3, accepted as written. A unit in the key: to become a quantity.",
+          "title": "Min Gap Mm",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "min_straight_mm": {
+          "default": null,
+          "description": "PaC routing geometry; not modelled in 0.3, accepted as written. A unit in the key: to become a quantity.",
+          "title": "Min Straight Mm",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "end_fitting_mm": {
+          "default": null,
+          "description": "PaC routing geometry; not modelled in 0.3, accepted as written. A unit in the key: to become a quantity.",
+          "title": "End Fitting Mm",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "max_span_m": {
+          "default": null,
+          "description": "PaC routing geometry; not modelled in 0.3, accepted as written. A unit in the key: to become a quantity.",
+          "title": "Max Span M",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "face-to-face": {
+          "default": null,
+          "description": "PaC routing geometry; not modelled in 0.3, accepted as written.",
+          "title": "Face-To-Face",
+          "x-pac": {
+            "mode": "value",
+            "standard": "EN 558"
+          }
+        },
+        "dry weight": {
+          "default": null,
+          "description": "PaC routing geometry; not modelled in 0.3, accepted as written.",
+          "title": "Dry Weight",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "catalogues": {
+          "default": null,
+          "description": "PaC routing geometry; not modelled in 0.3, accepted as written.",
+          "title": "Catalogues",
+          "x-pac": {
+            "mode": "value"
+          }
+        }
+      },
+      "required": [
+        "PipingClassCode"
+      ],
+      "title": "PipeClass",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A value with its unit and where it came from.\n\n``provenance`` and ``status`` may be left out when an enclosing object or the document\nstates them; the validator then applies the nearest one, and reports a quantity that has\nnone. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Limits that belong to the value (operating window, design envelope), in its unit.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "Size": {
+      "additionalProperties": false,
+      "properties": {
+        "nominal diameter": {
+          "description": "The DN number (EN ISO 6708): a size code, not a length.",
+          "exclusiveMinimum": 0,
+          "title": "Nominal Diameter",
+          "type": "integer",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "outside diameter": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "wall thickness": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        }
+      },
+      "required": [
+        "nominal diameter",
+        "outside diameter",
+        "wall thickness"
+      ],
+      "title": "Size",
+      "type": "object"
+    },
+    "Thickness": {
+      "additionalProperties": false,
+      "properties": {
+        "max_nominal_diameter": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Up to and including this DN; the last rule has none.",
+          "title": "Max Nominal Diameter",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "InsulationThickness": {
+          "$ref": "#/$defs/Quantity",
+          "x-dimension": "length",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1"
+          }
+        }
+      },
+      "required": [
+        "InsulationThickness"
+      ],
+      "title": "Thickness",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
+      "properties": {
+        "distribution": {
+          "enum": [
+            "normal",
+            "lognormal",
+            "uniform",
+            "triangular"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "relative": {
+          "default": true,
+          "title": "Relative",
+          "type": "boolean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "gsd2": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gsd2"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the uncertainty comes from (evidence, pedigree, source).",
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A plant's pipe classes (``pipe-classes.yaml``).",
+  "properties": {
+    "schema": {
+      "const": "pac/pipe-classes/0.3",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "classes": {
+      "items": {
+        "$ref": "#/$defs/PipeClass"
+      },
+      "title": "Classes",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "DEXPI 2.0.1 class attributes; CFIHOS 2.0 sizes"
+      }
+    },
+    "insulation": {
+      "items": {
+        "$ref": "#/$defs/Insulation"
+      },
+      "title": "Insulation",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "DEXPI 2.0.1 InsulationType, InsulationThickness"
+      }
+    },
+    "InsulationType": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "By fluid code: the lines' default insulation type.",
+      "title": "Insulationtype",
+      "x-pac": {
+        "mode": "value",
+        "standard": "DEXPI 2.0.1"
+      }
+    },
+    "HeatTracingType": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "By fluid code: the lines' default heat tracing.",
+      "title": "Heattracingtype",
+      "x-pac": {
+        "mode": "value",
+        "standard": "DEXPI 2.0.1"
+      }
+    },
+    "dead_leg_ratio": {
+      "default": null,
+      "description": "PaC (ASME BPE's L/D); accepted as written.",
+      "title": "Dead Leg Ratio",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "insulation_density": {
+      "default": null,
+      "description": "PaC; accepted as written.",
+      "title": "Insulation Density",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "water_filled": {
+      "default": null,
+      "description": "PaC; accepted as written.",
+      "title": "Water Filled",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "fluid_density": {
+      "default": null,
+      "description": "PaC: per fluid code, the defaults of its lines; accepted as written.",
+      "title": "Fluid Density",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "fluid_temperature": {
+      "default": null,
+      "description": "PaC: per fluid code, the defaults of its lines; accepted as written.",
+      "title": "Fluid Temperature",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "fluid_min_temperature": {
+      "default": null,
+      "description": "PaC: per fluid code, the defaults of its lines; accepted as written.",
+      "title": "Fluid Min Temperature",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "fluid_upset_temperature": {
+      "default": null,
+      "description": "PaC: per fluid code, the defaults of its lines; accepted as written.",
+      "title": "Fluid Upset Temperature",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "fluid_upset_min_temperature": {
+      "default": null,
+      "description": "PaC: per fluid code, the defaults of its lines; accepted as written.",
+      "title": "Fluid Upset Min Temperature",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "fluid_operating_density": {
+      "default": null,
+      "description": "PaC: per fluid code, the defaults of its lines; accepted as written.",
+      "title": "Fluid Operating Density",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "fluid_velocity_limit": {
+      "default": null,
+      "description": "PaC: per fluid code, the defaults of its lines; accepted as written.",
+      "title": "Fluid Velocity Limit",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "fluid_normal_volume_factor": {
+      "default": null,
+      "description": "PaC: per fluid code, the defaults of its lines; accepted as written.",
+      "title": "Fluid Normal Volume Factor",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "fluid_design_pressure": {
+      "default": null,
+      "description": "PaC: per fluid code, the defaults of its lines; accepted as written.",
+      "title": "Fluid Design Pressure",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "fluid_design_temperature": {
+      "default": null,
+      "description": "PaC: per fluid code, the defaults of its lines; accepted as written.",
+      "title": "Fluid Design Temperature",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "fluid_utility": {
+      "default": null,
+      "description": "PaC: per fluid code, the defaults of its lines; accepted as written.",
+      "title": "Fluid Utility",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Note"
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}

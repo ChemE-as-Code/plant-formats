@@ -1,0 +1,4 @@
+schema: pac/pipe-classes/0.3
+classes:
+  - {PipingClassCode: A1}
+  - {PipingClassCode: A1}

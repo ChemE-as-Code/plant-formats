@@ -1,0 +1,8 @@
+# The findings each file must produce (rule and line), and no others.
+il-valid.yaml: []
+il-set-point-bare-number.yaml:
+  - {rule: pac.value-invalid, line: 4}
+il-set-point-misspelt.yaml:
+  - {rule: pac.field-unknown, line: 4}
+il-duplicate-tag.yaml:
+  - {rule: pac.value-invalid, line: 1}

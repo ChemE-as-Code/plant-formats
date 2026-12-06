@@ -1,0 +1,5 @@
+# Gate D: the list names its P&ID, so a P&ID field written as a value is refused.
+schema: pac/equipment-list/0.1
+pid: pid
+equipment:
+  - {id: eq_p101, TagName: P-101}

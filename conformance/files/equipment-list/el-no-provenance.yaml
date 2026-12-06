@@ -1,0 +1,4 @@
+schema: pac/equipment-list/0.1
+equipment:
+  - id: eq_p101
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}

@@ -1,0 +1,4 @@
+schema: pac/instrument-list/0.1
+instruments:
+  - {id: in_lic_101, tag: LIC-101, SensingLocation: eq_v101}
+  - {id: in_pi_102, tag: PI-102, SensingLocation: ln_pw_999}
