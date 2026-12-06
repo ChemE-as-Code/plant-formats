@@ -1,0 +1,19 @@
+# The findings each file must produce (rule and line), and no others.
+ce-class.yaml:
+  - {rule: pac.value-invalid, line: 25}
+ce-delay-not-time.yaml:
+  - {rule: pac.value-invalid, line: 10}
+ce-initiator-unnamed.yaml:
+  - {rule: pac.value-invalid, line: 7}
+ce-pac-03.yaml: []
+ce-sil-written.yaml:
+  - {rule: pac.value-invalid, line: 15}
+ce-two-limits.yaml:
+  - {rule: pac.value-invalid, line: 4}
+ce-unknown-cause.yaml:
+  - {rule: pac.value-invalid, line: 1}
+ce-unknown-effect.yaml:
+  - {rule: pac.value-invalid, line: 1}
+ce-valid.yaml: []
+ce-voting.yaml:
+  - {rule: pac.value-invalid, line: 8}

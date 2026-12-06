@@ -1,0 +1,3 @@
+schema: pac/equipment-list/0.1
+equipment:
+  - {id: eq_p101, TagName: P-101, type: centrifugal pump}

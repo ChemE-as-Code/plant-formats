@@ -15,3 +15,23 @@ lifecycle:
   - {file: review.yaml, rule: pac.object-unresolved, line: 13}
   - {file: review-actions.yaml, rule: pac.topic-unresolved, line: 4}
   - {file: issues.yaml, rule: pac.hold-open, line: 4}
+safety-links:
+  - {file: hazop.yaml, rule: pac.tag-invalid, line: 3}
+  - {file: hazop.yaml, rule: pac.sif-mismatch, line: 5}
+  - {file: hazop.yaml, rule: pac.sif-mismatch, line: 9}
+  - {file: hazardous-areas.yaml, rule: pac.component-unknown, line: 4}
+lists-crossfile:
+  - {file: equipment-list.yaml, rule: pac.tag-class, line: 5}
+  - {file: equipment-list.yaml, rule: pac.tag-invalid, line: 6}
+  - {file: line-list.yaml, rule: pac.id-unresolved, line: 4}
+  - {file: line-list.yaml, rule: pac.fluid-code, line: 5}
+  - {file: line-list.yaml, rule: pac.id-unresolved, line: 5}
+  - {file: line-list.yaml, rule: pac.id-unresolved, line: 5}
+  - {file: line-list.yaml, rule: pac.tag-duplicate, line: 6}
+  - {file: line-list.yaml, rule: pac.tag-invalid, line: 6}
+  - {file: instrument-list.yaml, rule: pac.id-unresolved, line: 4}
+  - {file: pipe-classes.yaml, rule: pac.fluid-code, line: 3}
+  - {file: ds-p101.yaml, rule: pac.ref-type, line: 7}
+  - {file: ds-p101-again.yaml, rule: pac.id-duplicate, line: 2}
+  - {file: ds-p101-again.yaml, rule: pac.id-unresolved, line: 5}
+  - {file: ds-x999.yaml, rule: pac.id-unresolved, line: 2}

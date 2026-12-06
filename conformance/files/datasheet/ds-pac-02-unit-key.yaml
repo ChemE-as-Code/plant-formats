@@ -1,0 +1,5 @@
+# PaC 0.2's keys with a unit in their name are not read by 0.3.
+schema: pac/datasheet/0.3
+equipment: eq_p101
+process:
+  inside_diameter_mm: 1000

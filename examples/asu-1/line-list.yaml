@@ -1,0 +1,109 @@
+# ASU-1 line list, 15 of its lines, in pac/line-list/0.1.
+# From the ChemE-as-Code process library (processes/asu-1/piping/line-list.yaml), CC BY 4.0; see README.md.
+#
+# Line numbers per tagging.yaml; DN per the plant's decision D-016 (concept estimates, ASSUMED). The
+# library's pressure class (a PN rating) is the pipe class code. Lines run between items of the
+# equipment list, other lines and the battery limit (the library's BL, ATM).
+schema: pac/line-list/0.1
+
+lines:
+  # ---- P-01
+  - {id: ln_air_1001, LineNumber: AIR-1001, FluidCode: AIR, from: eq_f1101, to: eq_k1101, NominalDiameterRepresentation: DN1400,
+     PipingClassCode: PN2.5, sheet: P-01, service: Air, note: "MAC suction duct, ~97,600 m3/h at 30 C (D-066)."}
+  - {id: ln_air_1002, LineNumber: AIR-1002, FluidCode: AIR, from: eq_k1101, to: eq_c1101, NominalDiameterRepresentation: DN600,
+     PipingClassCode: PN10, sheet: P-01, service: Air, note: "MAC discharge via E-1103, 6.02 bara (D-089), 40 C."}
+  - {id: ln_air_1004, LineNumber: AIR-1004, FluidCode: AIR, from: eq_c1101, to: eq_v2101a, NominalDiameterRepresentation: DN700,
+     PipingClassCode: PN10, sheet: P-01, service: Air, note: "Precooled air to the TSA, continues on P-02 to V-2101A/B."}
+  - {id: ln_cw_1001, LineNumber: CW-1001, FluidCode: CW, from: battery_limit, to: eq_c1101, NominalDiameterRepresentation: DN200,
+     PipingClassCode: PN16, sheet: P-01, service: Cooling water, note: "Via P-1101A/B to the DCAC lower section, ~250 m3/h."}
+  - {id: ln_cw_1005, LineNumber: CW-1005, FluidCode: CW, from: battery_limit, to: eq_e1103, NominalDiameterRepresentation: DN300,
+     PipingClassCode: PN16, sheet: P-01, service: Cooling water}
+  - {id: ln_cwr_1004, LineNumber: CWR-1004, FluidCode: CWR, from: eq_e1103, to: battery_limit, NominalDiameterRepresentation: DN300,
+     PipingClassCode: PN16, sheet: P-01, service: Cooling water return}
+  # ---- P-03 cold box
+  - {id: ln_air_3001, LineNumber: AIR-3001, FluidCode: AIR, from: eq_e3101, to: eq_c3101, NominalDiameterRepresentation: DN500,
+     PipingClassCode: PN10, InsulationType: cold box (perlite), sheet: P-03, service: Air, note: "96,000 kg/h, -173 C, near dew point (D-066)."}
+  - {id: ln_rl_3001, LineNumber: RL-3001, FluidCode: RL, from: eq_c3101, to: eq_c3102, NominalDiameterRepresentation: DN100,
+     PipingClassCode: PN16, InsulationType: cold box (perlite), sheet: P-03, service: Rich liquid}
+  - {id: ln_gox_3001, LineNumber: GOX-3001, FluidCode: GOX, from: eq_c3102, to: eq_e3101, NominalDiameterRepresentation: DN500,
+     PipingClassCode: PN10, InsulationType: cold box (perlite), sheet: P-03, service: Oxygen, note: "GOX from the LP sump vapour space. O2 service (D-009)."}
+  - {id: ln_lox_3001, LineNumber: LOX-3001, FluidCode: LOX, from: eq_c3102, to: eq_t4101, NominalDiameterRepresentation: DN40,
+     PipingClassCode: PN16, InsulationType: vacuum jacketed, sheet: P-03, service: Liquid oxygen, note: "LOX product 470 kg/h, the continuous hydrocarbon purge (D-010)."}
+  # ---- P-04 products, storage and backup
+  - {id: ln_gox_4001, LineNumber: GOX-4001, FluidCode: GOX, from: eq_e3101, to: eq_k4101, NominalDiameterRepresentation: DN500,
+     PipingClassCode: PN10, sheet: P-04, service: Oxygen, note: "GOX compressor suction, 1.15 bara, 13 C (D-061)."}
+  - {id: ln_gox_4002, LineNumber: GOX-4002, FluidCode: GOX, from: eq_k4101, to: battery_limit, NominalDiameterRepresentation: DN200,
+     PipingClassCode: PN40, sheet: P-04, service: Oxygen, note: "31 bara via E-4102 (D-009)."}
+  - {id: ln_lox_4001, LineNumber: LOX-4001, FluidCode: LOX, from: eq_t4101, to: eq_p4101a, NominalDiameterRepresentation: DN80,
+     PipingClassCode: PN16, InsulationType: vacuum jacketed, sheet: P-04, service: Liquid oxygen, note: "Pump suction (A/B), at most 1 m/s."}
+  - {id: ln_lox_4003, LineNumber: LOX-4003, FluidCode: LOX, from: eq_p4101a, to: eq_t4101, NominalDiameterRepresentation: DN25,
+     PipingClassCode: PN63, InsulationType: vacuum jacketed, sheet: P-04, service: Liquid oxygen, note: "Pump cool-down and minimum-flow return."}
+  - {id: ln_vnt_4001, LineNumber: VNT-4001, FluidCode: VNT, from: eq_t4101, to: atmosphere, NominalDiameterRepresentation: DN100,
+     PipingClassCode: PN10, sheet: P-04, service: Oxygen, note: "LOX tank vent only, to an elevated safe location (D-019)."}
+  # ---- the remaining lines of the library's list (converted by script, notes left out)
+  - {id: ln_air_1003, LineNumber: AIR-1003, FluidCode: AIR, from: eq_k1101, NominalDiameterRepresentation: DN300, PipingClassCode: PN10, sheet: P-01, service: Air}
+  - {id: ln_chw_1001, LineNumber: CHW-1001, FluidCode: CHW, from: eq_c1102, to: eq_c1101, NominalDiameterRepresentation: DN150, PipingClassCode: PN16, sheet: P-01, service: Chilled water}
+  - {id: ln_chwr_1001, LineNumber: CHWR-1001, FluidCode: CHWR, from: eq_c1101, to: eq_c1102, NominalDiameterRepresentation: DN150, PipingClassCode: PN16, sheet: P-01, service: Chilled water return}
+  - {id: ln_chw_3001, LineNumber: CHW-3001, FluidCode: CHW, from: ln_chw_1001, to: eq_e3105, NominalDiameterRepresentation: DN50, PipingClassCode: PN16, sheet: P-03, service: Chilled water}
+  - {id: ln_chwr_3001, LineNumber: CHWR-3001, FluidCode: CHWR, from: eq_e3105, to: ln_chwr_1001, NominalDiameterRepresentation: DN50, PipingClassCode: PN16, sheet: P-03, service: Chilled water return}
+  - {id: ln_cwr_1001, LineNumber: CWR-1001, FluidCode: CWR, from: eq_c1101, to: battery_limit, NominalDiameterRepresentation: DN250, PipingClassCode: PN16, sheet: P-01, service: Cooling water return}
+  - {id: ln_wn_1001, LineNumber: WN-1001, FluidCode: WN, from: ln_wn_3002, to: eq_c1102, NominalDiameterRepresentation: DN1000, PipingClassCode: PN2.5, sheet: P-01, service: Waste nitrogen}
+  - {id: ln_wn_1002, LineNumber: WN-1002, FluidCode: WN, from: eq_c1102, to: atmosphere, NominalDiameterRepresentation: DN900, PipingClassCode: PN2.5, sheet: P-01, service: Waste nitrogen}
+  - {id: ln_air_1005, LineNumber: AIR-1005, FluidCode: AIR, from: eq_k1101, to: eq_k1101, NominalDiameterRepresentation: DN900, PipingClassCode: PN10, sheet: P-01, service: Air}
+  - {id: ln_air_1006, LineNumber: AIR-1006, FluidCode: AIR, from: eq_k1101, to: eq_k1101, NominalDiameterRepresentation: DN700, PipingClassCode: PN10, sheet: P-01, service: Air}
+  - {id: ln_cw_1002, LineNumber: CW-1002, FluidCode: CW, from: battery_limit, to: eq_e1101, NominalDiameterRepresentation: DN300, PipingClassCode: PN16, sheet: P-01, service: Cooling water}
+  - {id: ln_cwr_1002, LineNumber: CWR-1002, FluidCode: CWR, from: eq_e1101, to: battery_limit, NominalDiameterRepresentation: DN300, PipingClassCode: PN16, sheet: P-01, service: Cooling water return}
+  - {id: ln_cw_1004, LineNumber: CW-1004, FluidCode: CW, from: battery_limit, to: eq_e1102, NominalDiameterRepresentation: DN300, PipingClassCode: PN16, sheet: P-01, service: Cooling water}
+  - {id: ln_cwr_1003, LineNumber: CWR-1003, FluidCode: CWR, from: eq_e1102, to: battery_limit, NominalDiameterRepresentation: DN300, PipingClassCode: PN16, sheet: P-01, service: Cooling water return}
+  - {id: ln_cw_1003, LineNumber: CW-1003, FluidCode: CW, from: battery_limit, to: eq_c1102, NominalDiameterRepresentation: DN150, PipingClassCode: PN16, sheet: P-01, service: Cooling water}
+  - {id: ln_cd_1001, LineNumber: CD-1001, FluidCode: CD, from: eq_e1102, to: drain, NominalDiameterRepresentation: DN25, PipingClassCode: PN10, sheet: P-01, service: Condensate}
+  - {id: ln_cd_1002, LineNumber: CD-1002, FluidCode: CD, from: eq_e1103, to: drain, NominalDiameterRepresentation: DN25, PipingClassCode: PN10, sheet: P-01, service: Condensate}
+  - {id: ln_air_2001, LineNumber: AIR-2001, FluidCode: AIR, from: eq_v2101a, to: eq_f2101, NominalDiameterRepresentation: DN700, PipingClassCode: PN10, sheet: P-02, service: Dry air}
+  - {id: ln_air_2002, LineNumber: AIR-2002, FluidCode: AIR, from: eq_f2101, to: eq_e3101, NominalDiameterRepresentation: DN700, PipingClassCode: PN10, sheet: P-02, service: Dry air}
+  - {id: ln_rg_2001, LineNumber: RG-2001, FluidCode: RG, from: eq_e3101, to: eq_e2101, NominalDiameterRepresentation: DN600, PipingClassCode: PN6, sheet: P-02, service: Waste nitrogen}
+  - {id: ln_rg_2002, LineNumber: RG-2002, FluidCode: RG, from: eq_e2101, to: eq_v2101b, NominalDiameterRepresentation: DN700, PipingClassCode: PN6, sheet: P-02, service: Waste nitrogen}
+  - {id: ln_rg_2003, LineNumber: RG-2003, FluidCode: RG, from: eq_v2101b, to: atmosphere, NominalDiameterRepresentation: DN700, PipingClassCode: PN6, sheet: P-02, service: Waste nitrogen}
+  - {id: ln_air_3002, LineNumber: AIR-3002, FluidCode: AIR, from: eq_k3101, to: eq_e3101, NominalDiameterRepresentation: DN200, PipingClassCode: PN16, sheet: P-03, service: Air}
+  - {id: ln_air_3003, LineNumber: AIR-3003, FluidCode: AIR, from: eq_e3101, to: eq_kt3101, NominalDiameterRepresentation: DN150, PipingClassCode: PN16, sheet: P-03, service: Air}
+  - {id: ln_air_3004, LineNumber: AIR-3004, FluidCode: AIR, from: eq_kt3101, to: eq_c3102, NominalDiameterRepresentation: DN350, PipingClassCode: PN10, sheet: P-03, service: Air}
+  - {id: ln_ln_3001, LineNumber: LN-3001, FluidCode: LN, from: eq_c3101, to: eq_c3102, NominalDiameterRepresentation: DN100, PipingClassCode: PN16, sheet: P-03, service: Liquid nitrogen}
+  - {id: ln_gan_3001, LineNumber: GAN-3001, FluidCode: GAN, from: eq_c3101, to: eq_e3101, NominalDiameterRepresentation: DN250, PipingClassCode: PN10, sheet: P-03, service: Nitrogen}
+  - {id: ln_wn_3001, LineNumber: WN-3001, FluidCode: WN, from: eq_c3102, to: eq_e3101, NominalDiameterRepresentation: DN800, PipingClassCode: PN6, sheet: P-03, service: Waste nitrogen}
+  - {id: ln_wn_3002, LineNumber: WN-3002, FluidCode: WN, from: eq_e3101, to: ln_wn_1001, NominalDiameterRepresentation: DN900, PipingClassCode: PN6, sheet: P-03, service: Waste nitrogen}
+  - {id: ln_wn_3003, LineNumber: WN-3003, FluidCode: WN, from: ln_wn_3002, NominalDiameterRepresentation: DN900, PipingClassCode: PN6, sheet: P-03, service: Waste nitrogen}
+  - {id: ln_air_3005, LineNumber: AIR-3005, FluidCode: AIR, from: ln_air_2002, to: eq_k3101, NominalDiameterRepresentation: DN250, PipingClassCode: PN10, sheet: P-03, service: Dry air}
+  - {id: ln_air_3006, LineNumber: AIR-3006, FluidCode: AIR, from: ln_air_3002, to: ln_air_3005, NominalDiameterRepresentation: DN150, PipingClassCode: PN16, sheet: P-03, service: Air}
+  - {id: ln_un_3001, LineNumber: UN-3001, FluidCode: UN, from: ln_gan_4002, to: eq_c3101, NominalDiameterRepresentation: DN50, PipingClassCode: PN16, sheet: P-03, service: Nitrogen}
+  - {id: ln_lox_3002, LineNumber: LOX-3002, FluidCode: LOX, from: eq_c3102, to: eq_v3101, NominalDiameterRepresentation: DN25, PipingClassCode: PN16, sheet: P-03, service: Liquid oxygen}
+  - {id: ln_lin_3001, LineNumber: LIN-3001, FluidCode: LIN, from: eq_c3101, to: eq_t4102, NominalDiameterRepresentation: DN40, PipingClassCode: PN16, sheet: P-03, service: Liquid nitrogen}
+  - {id: ln_vnt_3004, LineNumber: VNT-3004, FluidCode: VNT, from: eq_c3101, to: atmosphere, NominalDiameterRepresentation: DN50, PipingClassCode: PN10, sheet: P-03, service: Nitrogen}
+  - {id: ln_cw_3001, LineNumber: CW-3001, FluidCode: CW, from: battery_limit, to: eq_e3104, NominalDiameterRepresentation: DN150, PipingClassCode: PN16, sheet: P-03, service: Cooling water}
+  - {id: ln_cwr_3001, LineNumber: CWR-3001, FluidCode: CWR, from: eq_e3104, to: battery_limit, NominalDiameterRepresentation: DN150, PipingClassCode: PN16, sheet: P-03, service: Cooling water return}
+  - {id: ln_gan_3002, LineNumber: GAN-3002, FluidCode: GAN, from: eq_c3101, to: eq_e3103, NominalDiameterRepresentation: DN300, PipingClassCode: PN16, sheet: P-03, service: Nitrogen}
+  - {id: ln_ln_3002, LineNumber: LN-3002, FluidCode: LN, from: eq_e3103, to: eq_c3101, NominalDiameterRepresentation: DN150, PipingClassCode: PN16, sheet: P-03, service: Liquid nitrogen}
+  - {id: ln_vnt_3001, LineNumber: VNT-3001, FluidCode: VNT, from: eq_v3101, to: atmosphere, NominalDiameterRepresentation: DN50, PipingClassCode: PN2.5, sheet: P-03, service: Oxygen}
+  - {id: ln_vnt_3002, LineNumber: VNT-3002, FluidCode: VNT, from: eq_c3102, NominalDiameterRepresentation: DN150, PipingClassCode: PN6, sheet: P-03, service: Waste nitrogen}
+  - {id: ln_vnt_3003, LineNumber: VNT-3003, FluidCode: VNT, from: eq_c3101, NominalDiameterRepresentation: DN150, PipingClassCode: PN16, sheet: P-03, service: Nitrogen}
+  - {id: ln_gox_4003, LineNumber: GOX-4003, FluidCode: GOX, from: eq_k4101, to: ln_gox_4001, NominalDiameterRepresentation: DN150, PipingClassCode: PN40, sheet: P-04, service: Oxygen}
+  - {id: ln_gan_4001, LineNumber: GAN-4001, FluidCode: GAN, from: eq_e3101, to: eq_k4102, NominalDiameterRepresentation: DN250, PipingClassCode: PN10, sheet: P-04, service: Nitrogen}
+  - {id: ln_gan_4002, LineNumber: GAN-4002, FluidCode: GAN, from: eq_k4102, to: battery_limit, NominalDiameterRepresentation: DN150, PipingClassCode: PN16, sheet: P-04, service: Nitrogen}
+  - {id: ln_lox_4002, LineNumber: LOX-4002, FluidCode: LOX, from: eq_p4101a, to: eq_e4105a, NominalDiameterRepresentation: DN50, PipingClassCode: PN63, sheet: P-04, service: Liquid oxygen}
+  - {id: ln_gox_4005, LineNumber: GOX-4005, FluidCode: GOX, from: eq_k4101, to: eq_e4101, NominalDiameterRepresentation: DN300, PipingClassCode: PN40, sheet: P-04, service: Oxygen}
+  - {id: ln_cw_4001, LineNumber: CW-4001, FluidCode: CW, from: battery_limit, to: eq_e4102, NominalDiameterRepresentation: DN100, PipingClassCode: PN10, sheet: P-04, service: Cooling water}
+  - {id: ln_cwr_4001, LineNumber: CWR-4001, FluidCode: CWR, from: eq_e4102, to: battery_limit, NominalDiameterRepresentation: DN100, PipingClassCode: PN10, sheet: P-04, service: Cooling water return}
+  - {id: ln_cw_4002, LineNumber: CW-4002, FluidCode: CW, from: battery_limit, to: eq_e4103, NominalDiameterRepresentation: DN100, PipingClassCode: PN10, sheet: P-04, service: Cooling water}
+  - {id: ln_cwr_4002, LineNumber: CWR-4002, FluidCode: CWR, from: eq_e4103, to: battery_limit, NominalDiameterRepresentation: DN100, PipingClassCode: PN10, sheet: P-04, service: Cooling water return}
+  - {id: ln_vnt_4004, LineNumber: VNT-4004, FluidCode: VNT, from: ln_gan_4001, to: atmosphere, NominalDiameterRepresentation: DN150, PipingClassCode: PN16, sheet: P-04, service: Nitrogen}
+  - {id: ln_gan_4004, LineNumber: GAN-4004, FluidCode: GAN, from: ln_gan_4002, to: ln_gan_4001, NominalDiameterRepresentation: DN100, PipingClassCode: PN16, sheet: P-04, service: Nitrogen}
+  - {id: ln_vnt_4006, LineNumber: VNT-4006, FluidCode: VNT, from: ln_gox_4002, to: atmosphere, NominalDiameterRepresentation: DN25, PipingClassCode: PN40, sheet: P-04, service: Oxygen}
+  - {id: ln_vnt_4007, LineNumber: VNT-4007, FluidCode: VNT, from: ln_gan_4002, to: atmosphere, NominalDiameterRepresentation: DN25, PipingClassCode: PN16, sheet: P-04, service: Nitrogen}
+  - {id: ln_lin_4003, LineNumber: LIN-4003, FluidCode: LIN, from: eq_p4102a, to: eq_t4102, NominalDiameterRepresentation: DN25, PipingClassCode: PN25, sheet: P-04, service: Liquid nitrogen}
+  - {id: ln_lox_4004, LineNumber: LOX-4004, FluidCode: LOX, from: road_tanker, to: eq_t4101, NominalDiameterRepresentation: DN40, PipingClassCode: PN25, sheet: P-04, service: Liquid oxygen}
+  - {id: ln_lin_4004, LineNumber: LIN-4004, FluidCode: LIN, from: road_tanker, to: eq_t4102, NominalDiameterRepresentation: DN40, PipingClassCode: PN25, sheet: P-04, service: Liquid nitrogen}
+  - {id: ln_vnt_4005, LineNumber: VNT-4005, FluidCode: VNT, from: eq_t4102, to: atmosphere, NominalDiameterRepresentation: DN100, PipingClassCode: PN10, sheet: P-04, service: Nitrogen}
+  - {id: ln_gox_4004, LineNumber: GOX-4004, FluidCode: GOX, from: eq_e4105a, to: ln_gox_4002, NominalDiameterRepresentation: DN100, PipingClassCode: PN40, sheet: P-04, service: Oxygen}
+  - {id: ln_lin_4001, LineNumber: LIN-4001, FluidCode: LIN, from: eq_t4102, to: eq_p4102a, NominalDiameterRepresentation: DN80, PipingClassCode: PN16, sheet: P-04, service: Liquid nitrogen}
+  - {id: ln_lin_4002, LineNumber: LIN-4002, FluidCode: LIN, from: eq_p4102a, to: eq_e4106a, NominalDiameterRepresentation: DN50, PipingClassCode: PN25, sheet: P-04, service: Liquid nitrogen}
+  - {id: ln_gan_4003, LineNumber: GAN-4003, FluidCode: GAN, from: eq_e4106a, to: ln_gan_4002, NominalDiameterRepresentation: DN100, PipingClassCode: PN16, sheet: P-04, service: Nitrogen}
+  - {id: ln_vnt_4002, LineNumber: VNT-4002, FluidCode: VNT, from: eq_k4101, NominalDiameterRepresentation: DN150, PipingClassCode: PN40, sheet: P-04, service: Oxygen}
+  - {id: ln_vnt_4003, LineNumber: VNT-4003, FluidCode: VNT, from: ln_gox_4001, NominalDiameterRepresentation: DN300, PipingClassCode: PN10, sheet: P-04, service: Oxygen}

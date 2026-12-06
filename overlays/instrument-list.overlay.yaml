@@ -1,0 +1,31 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: instrument-list
+documents: [instrument_list]
+schemas: [pac/instrument-list/0.1]
+
+sections:
+  - {path: pid, standard: pac}
+  - {path: description, standard: pac}
+  - {path: instruments, standard: DEXPI 2.0.1 ProcessInstrumentationFunction}
+
+fields:
+  - {path: pid, type: text, mode: value, note: 'The alias of the plant''s DEXPI P&ID. Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'}
+  - {path: description, type: text, mode: value}
+  - {path: instruments, type: list, mode: value}
+  - {path: 'instruments[*]', type: mapping, mode: value}
+  - {path: 'instruments[*].id', type: text, mode: value, note: Stable across tag changes; the DEXPI object's id once the P&ID is DEXPI YAML.}
+  - {path: 'instruments[*].note', type: text, mode: value}
+  - {path: 'instruments[*].tag', standard: ISA-5.1; DEXPI 2.0.1 ProcessInstrumentationFunctionCategory + ProcessInstrumentationFunctions + ProcessInstrumentationFunctionNumber, type: text, mode: value_or_ref, note: 'Checked against tagging.yaml. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'instruments[*].service', type: text, mode: value, note: 'What it measures or does, in words.'}
+  - {path: 'instruments[*].sheet', standard: pac, type: text, mode: value_or_ref, note: 'The P&ID sheet it is on. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - path: instruments[*].SensingLocation
+    standard: DEXPI 2.0.1 ProcessSignalGeneratingFunction.SensingLocation
+    type: id
+    of: ['equipment_list#equipment[*]', 'line_list#lines[*]']
+    mode: value_or_ref
+    note: 'Here the equipment or line it measures on. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'
+  - {path: 'instruments[*].''set point''', standard: CFIHOS 2.0 property name, type: quantity, mode: value_or_ref}
+  - {path: 'instruments[*].''set point high''', standard: CFIHOS 2.0 property name, type: quantity, mode: value_or_ref}
+  - {path: 'instruments[*].''set point low''', standard: CFIHOS 2.0 property name, type: quantity, mode: value_or_ref}
+  - {path: 'instruments[*].''signal type''', standard: CFIHOS 2.0 property name, type: text, mode: value, note: 'e.g. 4-20 mA HART, Foundation Fieldbus, discrete'}

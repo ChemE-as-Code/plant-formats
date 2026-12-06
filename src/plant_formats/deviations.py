@@ -23,7 +23,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from fnmatch import fnmatchcase
 from pathlib import Path as FsPath
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import Field, model_validator
 
@@ -230,26 +230,14 @@ def apply_deviations(
     return applied
 
 
-def validate_with_deviations(path: str | FsPath) -> list[Finding]:
-    """``validate.validate_file`` with the plant's deviations applied: for a plant (a manifest or
-    its directory), every ``pac/deviations/*`` document it declares is applied to all findings.
-    This is the hook ``validate_file`` (or the CLI) needs; until then, call this instead."""
+def apply_plant_deviations(manifest: FsPath, plant: Any, findings: list[Finding]) -> list[Finding]:
+    """``findings`` of a plant with every ``pac/deviations/*`` document it declares applied:
+    accepted findings become ``info``, notes about the deviations are added. ``validate_file``
+    calls this for every plant."""
     import yaml
 
-    from .plant import Plant
-    from .validate import validate_file
     from .yamlio import load_with_lines
 
-    path = FsPath(path)
-    manifest = path / "plant.yaml" if path.is_dir() else path
-    findings = validate_file(manifest)
-    data = yaml.safe_load(manifest.read_text(encoding="utf-8"))
-    if not (isinstance(data, dict) and str(data.get("schema", "")).startswith("pac/plant/")):
-        return findings
-    try:
-        plant = Plant.model_validate(data)
-    except ValueError:
-        return findings
     for rel in plant.documents.values():
         doc = manifest.parent / rel
         if not doc.is_file() or doc.suffix not in (".yaml", ".yml"):
@@ -265,6 +253,13 @@ def validate_with_deviations(path: str | FsPath) -> list[Finding]:
                 continue  # its own findings are already reported
             findings = apply_deviations(findings, model, root=manifest.parent, file=str(doc), lines=lines).findings()
     return findings
+
+
+def validate_with_deviations(path: str | FsPath) -> list[Finding]:
+    """Kept for callers of 0.1: ``validate.validate_file`` now applies a plant's deviations itself."""
+    from .validate import validate_file
+
+    return validate_file(path)
 
 
 FORMATS = {"deviations": {"0.3": Deviations, "0.4": Deviations}}

@@ -1,0 +1,8 @@
+# The P&ID is DEXPI YAML: the list names it, and its P&ID fields are references into it.
+schema: pac/equipment-list/0.1
+pid: pid
+equipment:
+  - id: eq_p101
+    TagName: {ref: "pid#Equipment[eq_p101].TagName"}
+    UpperLimitDesignPressure: {ref: "pid#Equipment[eq_p101].Chambers[design].UpperLimitDesignPressure"}
+    note: Kept here because the list is the place for it.

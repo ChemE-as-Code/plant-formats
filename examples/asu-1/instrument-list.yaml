@@ -1,0 +1,40 @@
+# ASU-1 instrument list, 12 of its key loops, in pac/instrument-list/0.1.
+# From the ChemE-as-Code process library (processes/asu-1/control/instrument-list.yaml), CC BY 4.0; see README.md.
+#
+# Tags per tagging.yaml: ISA-5.1 letters and the loop number <section><nnn>. SensingLocation is given
+# where the library says where the instrument measures. Alarm and trip settings are ASSUMED there.
+schema: pac/instrument-list/0.1
+provenance: assumed
+
+instruments:
+  # ---- P-01
+  - {id: in_pdia_1101, tag: PDIA-1101, service: F-1101 inlet filter differential pressure, sheet: P-01, SensingLocation: eq_f1101,
+     note: High alarm starts pulse cleaning.}
+  - {id: in_fic_1101, tag: FIC-1101, service: MAC air flow, sheet: P-01, note: Acts on the K-1101 inlet guide vanes; set from GOX demand.}
+  - {id: in_lic_1106, tag: LIC-1106, service: DCAC sump level, sheet: P-01, SensingLocation: eq_c1101, note: Level control via LV-1106; high alarm (D-005).}
+  - {id: in_lshh_1106, tag: LSHH-1106, service: DCAC sump level high-high trip, sheet: P-01, SensingLocation: eq_c1101,
+     note: "C&E I-06: the MAC trip set, with the DCAC water pumps; independent of LIC-1106; SIL 1 from the screening LOPA (D-111)."}
+  - id: in_tia_1111
+    tag: TIA-1111
+    service: E-1103 aftercooler air outlet temperature
+    sheet: P-01
+    SensingLocation: ln_air_1002
+    'set point high': {value: 50, unit: Cel, origin: design-rule, description: TAH (cooling water failure; protects the DCAC and TSA)}
+  # ---- P-02
+  - id: in_aia_2103
+    tag: AIA-2103
+    service: H2O dew point at the adsorber outlet
+    sheet: P-02
+    'set point high': {value: -70, unit: Cel, origin: design-rule, description: dew point alarm}
+  # ---- P-03
+  - {id: in_lic_3101, tag: LIC-3101, service: HP column sump level, sheet: P-03, SensingLocation: eq_c3101, note: Acts on the rich liquid JT valve LV-3101.}
+  - {id: in_lica_3102, tag: LICA-3102, service: LP column sump level (condenser submergence), sheet: P-03, SensingLocation: eq_c3102,
+     note: "Low alarm: E-3103 must stay submerged (D-010)."}
+  # ---- P-04
+  - {id: in_pic_4102, tag: PIC-4102, service: GOX export pressure, sheet: P-04, SensingLocation: ln_gox_4002,
+     'set point': {ref: "design_basis#MaterialDefinition[prd_gox].delivery.pressure"}}
+  - {id: in_lia_4107, tag: LIA-4107, service: LOX tank level, sheet: P-04, SensingLocation: eq_t4101,
+     note: "Low alarm: backup reserve. LALL trips P-4101A/B (pump dry-run protection, D-024)."}
+  - {id: in_pica_4109, tag: PICA-4109, service: LOX tank pressure, sheet: P-04, SensingLocation: eq_t4101, note: Vents to a safe location (D-011).}
+  - {id: in_tsll_4113, tag: TSLL-4113, service: LOX vaporizer outlet low temperature trip, sheet: P-04,
+     note: "C&E I-15: stops P-4101A/B, protects the carbon steel pipeline (SIL 1, D-111)."}

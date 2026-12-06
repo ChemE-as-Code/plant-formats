@@ -62,8 +62,8 @@ not be read as its format (`pac.yaml-syntax`, `pac.schema-missing`, `pac.schema-
 
 `deviations.apply_deviations(findings, deviations, root=<plant directory>)` sorts a validator's
 findings: open, accepted (reported as `info` with `accepted by <who>: <reason>` as the hint),
-deferred (open, recorded). `deviations.validate_with_deviations(<plant>)` is `plant-formats
-validate` with every `pac/deviations` document of the plant applied.
+deferred (open, recorded). Validating a plant (`plant-formats validate <plant>`) applies every
+`pac/deviations` document the plant declares, so an accepted finding no longer fails `--strict`.
 
 ## Rules
 

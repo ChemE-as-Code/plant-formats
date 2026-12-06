@@ -103,7 +103,6 @@ def test_a_plant_with_an_accepted_legacy_unit_passes_strict(tmp_path: Path) -> N
     (tmp_path / "deviations.yaml").write_text(yaml.safe_dump({"schema": "pac/deviations/0.4", "deviations": [
         {"rule": "pac.unit-legacy", "file": "design-basis.yaml", "target": "climate.*",
          "reason": "quoted from the vendor", "status": "accepted", "accepted_by": "owner"}]}), encoding="utf-8")
-    before = [(f.rule, f.level) for f in validate_file(tmp_path)]
-    assert ("pac.unit-legacy", "warning") in before
-    after = [(f.rule, f.level) for f in validate_with_deviations(tmp_path)]
-    assert after == [("pac.unit-legacy", "info") if f == ("pac.unit-legacy", "warning") else f for f in before]
+    # validate_file applies the plant's deviations: the accepted warning is reported as info
+    assert [(f.rule, f.level) for f in validate_file(tmp_path)] == [("pac.unit-legacy", "info")]
+    assert validate_with_deviations(tmp_path) == validate_file(tmp_path)

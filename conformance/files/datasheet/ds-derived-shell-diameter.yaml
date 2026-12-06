@@ -1,0 +1,7 @@
+# The inside diameter is the P&ID chamber's: derived, not written.
+schema: pac/datasheet/0.3
+provenance: assumed
+equipment: eq_v101
+mechanical:
+  shell:
+    inside_diameter: {value: 1000, unit: mm}

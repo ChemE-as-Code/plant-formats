@@ -1,0 +1,4 @@
+schema: pac/datasheet/0.3
+equipment: eq_p101
+hazardous_area:
+  explosion protection gas group: IID

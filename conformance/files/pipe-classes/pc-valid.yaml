@@ -1,0 +1,23 @@
+schema: pac/pipe-classes/0.3
+provenance: assumed
+InsulationType: {PW: freeze protection}
+classes:
+  - PipingClassCode: A1
+    name: Process, stainless 1.4404
+    'pressure rating': PN16
+    MaterialOfConstructionCode: "1.4404"
+    services: [PW]
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    InsulationThickness: {PW: {value: 40, unit: mm}}
+    sizes:
+      - {nominal diameter: 25, outside diameter: {value: 33.7, unit: mm}, wall thickness: {value: 2.0, unit: mm}}
+      - {nominal diameter: 50, outside diameter: {value: 60.3, unit: mm}, wall thickness: {value: 2.0, unit: mm}}
+    joints: {Pipe: weld, BallValve: flange}
+insulation:
+  - id: ins_cold
+    InsulationType: cold (PUR)
+    purpose: cold conservation
+    thickness:
+      - {max_nominal_diameter: 50, InsulationThickness: {value: 80, unit: mm}}
+      - InsulationThickness: {value: 100, unit: mm}

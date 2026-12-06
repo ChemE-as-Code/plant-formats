@@ -1,0 +1,6 @@
+schema: pac/hazardous-areas/0.2
+substances:
+  - {id: n2, component: nitrogen, kind: asphyxiant}
+  - {id: ch4, component: methane, kind: flammable_gas}
+sources_of_release:
+  - {id: vent, substance: n2, grade_of_release: primary, item: VNT-1001}

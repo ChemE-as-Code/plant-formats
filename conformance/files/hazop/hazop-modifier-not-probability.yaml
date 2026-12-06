@@ -1,0 +1,34 @@
+schema: pac/hazop/0.3
+provenance: assumed
+risk_matrix:
+  categories: [{id: people, title: People}]
+  severity: [{code: 1, title: Minor}, {code: 2, title: Major}]
+  likelihood: [{code: A, title: Unlikely}, {code: B, title: Likely}]
+  bands: [{code: low, title: Low}, {code: high, title: High, requires_action: true}]
+  cells: {1: {A: low, B: low}, 2: {A: low, B: high}}
+tolerable_frequency: {people: {2: {value: 1.0e-4, unit: /a}}}
+nodes: [{id: n1, title: Feed vessel, design_intent: Hold the feed at 2 bar(g)., equipment: V-101}]
+deviations:
+  - {id: n1_hp, node: n1, guide_word: more, parameter: pressure}
+  - {id: n1_no, node: n1, guide_word: no, parameter: flow, not_credible: Gravity feed; no pump.}
+scenarios:
+  - id: s1
+    deviation: n1_hp
+    cause: PIC-101 fails closed.
+    consequence: Vessel overpressure, rupture.
+    safeguards: [sg_psv, sg_sif]
+    risk: {initial: [{category: people, severity: 2, likelihood: B}], residual: [{category: people, severity: 2, likelihood: A}]}
+    category: people
+    severity: 2
+    initiating_event: {frequency: {value: 0.1, unit: /a}}
+    conditional_modifiers: {occupancy: {value: 1.5, unit: "1"}}
+    independent_protection_layers:
+      - {safeguard: sg_psv, pfd: {value: 0.01, unit: "1"}}
+      - {safeguard: sg_sif, pfd: {value: 0.1, unit: "1"}}
+    sif: sif_1
+    recommendations: [r1]
+safeguards:
+  - {id: sg_psv, title: PSV-101, kind: relief, plant: [PSV-101]}
+  - {id: sg_sif, title: High-high pressure trip, kind: sif, sif: sif_1, plant: [PSHH-102, XV-101]}
+sifs: [{id: sif_1, title: High-high pressure trip, sil: 1}]
+recommendations: [{id: r1, text: Check the PSV-101 case., state: open}]

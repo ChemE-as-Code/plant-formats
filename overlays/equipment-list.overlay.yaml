@@ -1,0 +1,27 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: equipment-list
+documents: [equipment_list]
+schemas: [pac/equipment-list/0.1]
+
+sections:
+  - {path: pid, standard: pac}
+  - {path: description, standard: pac}
+  - {path: equipment, standard: DEXPI 2.0.1 Equipment}
+
+fields:
+  - {path: pid, type: text, mode: value, note: 'The alias of the plant''s DEXPI P&ID. Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'}
+  - {path: description, type: text, mode: value}
+  - {path: equipment, type: list, mode: value}
+  - {path: 'equipment[*]', type: mapping, mode: value}
+  - {path: 'equipment[*].id', type: text, mode: value, note: Stable across tag changes; the DEXPI object's id once the P&ID is DEXPI YAML.}
+  - {path: 'equipment[*].note', type: text, mode: value}
+  - {path: 'equipment[*].TagName', standard: DEXPI 2.0.1 TagName, type: text, mode: value_or_ref, note: 'Checked against tagging.yaml. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'equipment[*].type', standard: DEXPI 2.0.1 class, type: text, mode: value_or_ref, note: 'One of the classes the tag''s code stands for. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'equipment[*].EquipmentDescription', standard: DEXPI 2.0.1, type: text, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'equipment[*].sheet', standard: pac, type: text, mode: value_or_ref, note: 'The P&ID sheet the item is on. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'equipment[*].UpperLimitDesignPressure', standard: DEXPI 2.0.1 (Chamber), type: quantity, dimension: pressure, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'equipment[*].LowerLimitDesignPressure', standard: DEXPI 2.0.1 (Chamber), type: quantity, dimension: pressure, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'equipment[*].UpperLimitDesignTemperature', standard: DEXPI 2.0.1 (Chamber), type: quantity, dimension: temperature, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'equipment[*].LowerLimitDesignTemperature', standard: DEXPI 2.0.1 (Chamber), type: quantity, dimension: temperature, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'equipment[*].MaterialOfConstructionCode', standard: DEXPI 2.0.1 (Chamber), type: text, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}

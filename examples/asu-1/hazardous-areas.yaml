@@ -1,0 +1,77 @@
+# ASU-1 area classification in pac/hazardous-areas/0.2. The plant handles no flammable substance,
+# so it has no Ex zone; the same structure records its oxygen-enriched and oxygen-deficient areas
+# (sources of release, grade, extent), which have no zone. Nine of its sources.
+# From the ChemE-as-Code process library (processes/asu-1: layout/zones.yaml, DESIGN.md D-011,
+# D-019, D-031, D-071), CC BY 4.0.
+#
+# SCREENING ONLY (ASSUMED in the library): extents come from an indicative radius table or a
+# scaled free jet, with no dispersion modelled; an oxygen and inert vent study by a competent
+# person replaces or confirms each one (D-031). Positions are in the site frame.
+schema: pac/hazardous-areas/0.2
+provenance: assumed
+status: draft
+
+classification_basis:
+  method: >-
+    IEC 60079-10-1 applied: no flammable gas, vapour or dust in the process, so no zone.
+    Oxygen-enriched and oxygen-deficient areas are classified by source, grade and extent after
+    the same concepts (industrial gases practice), as a screening.
+  standards: [IEC 60079-10-1, EIGA guidance on oxygen and inert gas vents]
+
+substances:
+  - {id: oxygen, component: oxygen, kind: oxidant}
+  - {id: nitrogen, component: nitrogen, kind: asphyxiant}
+  - {id: waste_nitrogen, component: nitrogen, kind: asphyxiant, note: "Waste N2 from the LP column top, with a few % O2."}
+
+sources_of_release:
+  # oxygen-enriched: no ignition sources, oil, grease or combustibles inside
+  - {id: lox_tank_vent, substance: oxygen, grade_of_release: continuous, item: VNT-4001, type: vent, note: LOX tank boil-off vent (PV-4109).}
+  - {id: v3101_vent, substance: oxygen, grade_of_release: primary, item: VNT-3001, type: vent, note: Drain vaporizer V-3101 vent.}
+  - {id: psv3114_outlet, substance: oxygen, grade_of_release: secondary, item: VNT-3002, type: psv_outlet, note: PSV-3114 tailpipe on the cold box roof (O2-rich).}
+  - id: k4101_seal
+    substance: oxygen
+    grade_of_release: secondary
+    item: K-4101
+    type: compressor_seal
+    note: Dry gas seals with N2 buffer (D-012).
+  # oxygen-deficient (asphyxiation): vents elevated, away from walkways and escape routes
+  - id: wn1002_vent
+    substance: waste_nitrogen
+    grade_of_release: continuous
+    item: WN-1002
+    type: vent
+    ventilation: {type: outdoor}
+    extent:
+      - shape: sphere
+        radius: {value: 6.5, unit: m}
+        centre: {x: 55.0, y: 60.0, z: 29.328, unit: m}
+        basis: >-
+          C-1102 top vent at 58,900 kg/h in DN900: the 5 m table radius scaled by the outlet diameter
+          (x 1.29) at about the same exit velocity; it also covers the D-083 blow-by case (D-071 (4)).
+  - id: wn3003_bypass
+    substance: waste_nitrogen
+    grade_of_release: primary
+    item: WN-3003
+    type: vent
+    ventilation: {type: outdoor}
+    extent:
+      - shape: sphere
+        radius: {value: 10, unit: m}
+        centre: {x: 190.0, y: 114.0, z: 8.0, unit: m}
+        basis: >-
+          Silencer S-3101 outlet at the full C-1102 bypass flow (about 46,000 Nm3/h, intermittent):
+          the 5 m table radius x 3.7^0.5 for the larger outlet, rounded to 10 m (D-071 (4)).
+    note: The vent area V1 stays fenced; entry with a personal O2 monitor.
+  - id: casing_breather
+    substance: nitrogen
+    grade_of_release: primary
+    item: VNT-3004
+    type: vent
+    ventilation: {type: outdoor}
+    extent:
+      - shape: sphere
+        radius: {value: 5, unit: m}
+        centre: {x: 140, y: 39, z: 53.5, unit: m}
+        basis: Inert vent table row (vent, primary); breather PSV-3123 0.5 m above the 53 m casing roof.
+  - {id: lin_tank_vent, substance: nitrogen, grade_of_release: continuous, item: VNT-4005, type: vent, note: LIN tank boil-off vent (PV-4110).}
+  - {id: p4102a_seal, substance: nitrogen, grade_of_release: secondary, item: P-4102A, type: pump_seal, note: Cold N2 vapour collects at grade.}

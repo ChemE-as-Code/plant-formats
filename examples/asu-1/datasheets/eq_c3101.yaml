@@ -1,0 +1,41 @@
+# ASU-1 datasheet of C-3101, the HP column, in pac/datasheet/0.3 (a part of it).
+# From the ChemE-as-Code process library (processes/asu-1/equipment/datasheets/C-3101.yaml), CC BY 4.0; see README.md.
+#
+# Operating values from the library's double-column simulation are `calculated`; the rest are its
+# basic-engineering assumptions. Real stages, packing height and diameter are the cold box
+# supplier's. The design conditions are the equipment list's.
+schema: pac/datasheet/0.3
+provenance: assumed
+equipment: eq_c3101
+
+process:
+  description: The HP column of the stacked double column; air from E-3101 at the bottom, LN reflux from the condenser-reboiler E-3103 at the top.
+  fluid name: Air (feed), nitrogen (top), crude oxygen (bottom)
+  'top section normal operating pressure': {value: 5.3, unit: "bar{a}", origin: design-rule, source: "process/simulation.yaml C3101 condenser_pressure"}
+  'top section normal operating temperature': {value: -178.45, unit: Cel, provenance: calculated, origin: simulated, source: "cheme process simulate (DWSIM, D-066)"}
+  'bottom section normal operating pressure': {value: 5.5, unit: "bar{a}", origin: design-rule, source: "process/simulation.yaml C3101 reboiler_pressure"}
+  'bottom section normal operating temperature': {value: -173.68, unit: Cel, provenance: calculated, origin: simulated, source: "cheme process simulate (DWSIM, D-066)"}
+  'normal operating mass flow rate': {value: 96000, unit: kg/h, origin: estimate, description: the air feed, source: "process/flowsheet.yaml stream S5 (D-066)"}
+  nozzles:
+    - {nozzle: N1, purpose: feed, zone: shell, reason: Air from the main heat exchanger E-3101 enters below the bottom packing.}
+    - {nozzle: N6, purpose: outlet, zone: bottom_head, reason: Rich liquid from the sump to the LP column through LV-3101.}
+
+mechanical:
+  source: design
+  orientation: vertical
+  design:
+    'upper limit design pressure': {ref: "equipment_list#equipment[eq_c3101].UpperLimitDesignPressure"}
+    'lower limit design temperature': {ref: "equipment_list#equipment[eq_c3101].LowerLimitDesignTemperature"}
+    material: {ref: "equipment_list#equipment[eq_c3101].MaterialOfConstructionCode"}
+  shell:
+    'outside diameter': {value: 4.2, unit: m, origin: estimate}
+    'length tan tan': {value: 15.5, unit: m, origin: estimate}
+  support:
+    type: skirt
+  envelope:
+    height: {value: 20, unit: m, origin: estimate}
+  weights:
+    'dry weight': {value: 25, unit: t, origin: estimate}
+  nozzles:
+    - {nozzle: N1, angle: {value: 0, unit: deg}, elevation: {value: 5.8, unit: m}}
+    - {nozzle: N6, elevation: {value: 2.4, unit: m}}

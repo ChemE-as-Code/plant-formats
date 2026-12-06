@@ -1,0 +1,4 @@
+# The tag is derived from the equipment list (the P&ID); a datasheet does not write it.
+schema: pac/datasheet/0.3
+equipment: eq_p101
+tag: P-101
