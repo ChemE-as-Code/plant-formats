@@ -1,0 +1,44 @@
+# ASU-1 components, in pac/components/0.1: the ids every composition of the plant is keyed by.
+# From the ChemE-as-Code process library (processes/asu-1/process/materials.yaml), CC BY 4.0.
+# Identifiers and constants are single facts (CAS, ChEBI; molar mass and normal boiling point as
+# the library records them from the chemicals package's CRC data).
+schema: pac/components/0.1
+provenance: given
+description: Air and its products; water and carbon dioxide only in the warm end, before the TSA.
+
+components:
+  - id: nitrogen
+    Label: Nitrogen
+    ChEBI_identifier: "CHEBI:17997"
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: g/mol, origin: literature}
+    NormalBoilingPoint: {value: 77.36, unit: K, origin: literature}
+  - id: oxygen
+    Label: Oxygen
+    ChEBI_identifier: "CHEBI:15379"
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: g/mol, origin: literature}
+    NormalBoilingPoint: {value: 90.19, unit: K, origin: literature}
+  - id: argon
+    Label: Argon
+    ChEBI_identifier: "CHEBI:49475"
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: g/mol, origin: literature}
+    NormalBoilingPoint: {value: 87.30, unit: K, origin: literature}
+  - id: water
+    Label: Water
+    ChEBI_identifier: "CHEBI:15377"
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: g/mol, origin: literature}
+    NormalBoilingPoint: {value: 373.12, unit: K, origin: literature}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    ChEBI_identifier: "CHEBI:16526"
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: g/mol, origin: literature}
+    note: no normal boiling point; CO2 sublimes at 101.325 kPa

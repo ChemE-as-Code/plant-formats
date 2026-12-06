@@ -9,6 +9,8 @@ double-column process without an argon column, with liquid backup storage.
 | `plant.yaml` | `pac/plant/0.1`: the document aliases references use, and their order |
 | `tagging.yaml` | `pac/tagging/0.1`: the plant's tag convention (its decision D-007); every equipment, instrument and line tag of the full plant matches it |
 | `design-basis.yaml` | Quantities with UCUM units (`bar{g}`, `m3{normal}/h`, `t/d`), provenance inherited from the file, a mole composition. No shared design-basis format exists yet, so the file has no header; its quantities are still checked |
+| `components.yaml` | `pac/components/0.1`: the five components (DEXPI material components with CAS, ChEBI, formula, molar mass) that every composition is keyed by |
+| `simulation-basis.yaml` | `pac/simulation-basis/0.2`, profile `pac-process`: the DWSIM simulation's method (Peng-Robinson, the fitted Ar/O2 kij), its case, tear streams, convergence and the specifications of 19 process steps, keyed by the process model's ids, every value with a UCUM unit |
 | `equipment.yaml` | Five items with tags, DEXPI classes, quantities, and `{ref}` values that point upstream into the design basis |
 
 ```sh

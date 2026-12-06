@@ -1,0 +1,30 @@
+# The findings each file must produce (rule and line), and no others.
+sb-valid.yaml: []
+sb-pac-01.yaml:
+  - {rule: pac.schema-unknown, line: 1}
+sb-unknown-profile-version.yaml:
+  - {rule: pac.value-invalid, line: 2}
+sb-guess-not-a-tear.yaml:
+  - {rule: pac.value-invalid, line: 1}
+sb-unknown-case.yaml:
+  - {rule: pac.value-invalid, line: 1}
+sb-two-default-cases.yaml:
+  - {rule: pac.value-invalid, line: 1}
+sb-excluded-step-with-specs.yaml:
+  - {rule: pac.value-invalid, line: 1}
+sb-outlet-pressure-without-reference.yaml:
+  - {rule: pac.value-invalid, line: 5}
+sb-pressure-drop-gauge.yaml:
+  - {rule: pac.value-invalid, line: 5}
+sb-flow-not-a-flow.yaml:
+  - {rule: pac.value-invalid, line: 5}
+sb-split-above-one.yaml:
+  - {rule: pac.value-invalid, line: 4}
+sb-recoveries-without-outlet.yaml:
+  - {rule: pac.value-invalid, line: 4}
+sb-interaction-pair-twice.yaml:
+  - {rule: pac.value-invalid, line: 3}
+sb-cape-open-clsid.yaml:
+  - {rule: pac.value-invalid, line: 5}
+sb-conversion-without-key.yaml:
+  - {rule: pac.value-invalid, line: 5}

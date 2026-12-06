@@ -1,0 +1,65 @@
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+property_method:
+  model: NRTL
+  package: NRTL
+  compounds: {water: Water, ethanol: Ethanol}
+  interaction_parameters:
+    - {components: [water, ethanol], kij: {value: 0.01, unit: "1"}}
+  selection:
+    facts: {pressure_max: {value: 2, unit: "bar{a}"}, is_polar: true}
+  cape_open:
+    package: NRTL (example)
+    manager: Example property package manager
+    prog_id: Example.PropertyPackageManager
+    thermo_version: "1.1"
+cases:
+  - {id: design, kind: design, default: true, capacity: {value: 2, unit: t/h, provenance: specified}}
+  - {id: turndown, kind: turndown, capacity: {value: 1.2, unit: t/h, provenance: specified}}
+exclude: [V101]
+tear_streams: [S7]
+guesses:
+  S7:
+    temperature: {value: 80, unit: Cel}
+    pressure: {value: 1.2, unit: "bar{a}"}
+    flow: {value: 500, unit: kg/h}
+    composition: {basis: mole, values: {water: 0.9, ethanol: 0.1}}
+convergence: {method: substitution, max_iterations: 50, damping: 0.5, tolerance: {abs: {value: 0.1, unit: kmol/h}, rel: 0.001}}
+min_approach: {value: 5, unit: K}
+specs:
+  P101: {outlet_pressure: {value: 4, unit: "bar{g}"}, efficiency: {value: 70, unit: "%"}}
+  E101:
+    outlet_temperature: {value: 78, unit: Cel}
+    duty: {value: 120, unit: kW, case: turndown}
+  T101:
+    stages: 30
+    feed_stage: 12
+    condenser: total
+    reflux_ratio: {value: 2.5, unit: "1"}
+    condenser_pressure: {value: 1.1, unit: "bar{a}"}
+    side_draws:
+      side: {stage: 5, phase: liquid, flow: {value: 20, unit: kg/h}}
+  X101:
+    split: {a: {value: 0.4, unit: "1"}, b: {value: 0.6, unit: "1"}}
+  M101:
+    unit: component_separator
+    recoveries: {water: {value: 0.99, unit: "1"}, ethanol: {value: 0.02, unit: "1"}}
+    recovery_outlet: bottoms
+material_states:
+  CW:
+    Temperature:
+      - {value: 25, unit: Cel, scope: operating}
+      - {value: 30, unit: Cel, scope: design}
+    Pressure: {value: 4, unit: "bar{g}"}
+  CE:
+    MeanHeatCapacity: {value: 2.2, unit: kJ/(kg.K), provenance: given, origin: literature}
+reactions:
+  R101:
+    - id: rx_main
+      Description: A + B -> C
+      Stoichiometry: {basis: mole, coefficients: {water: 1, ethanol: -1}}
+      key_component: ethanol
+      Conversion: {value: 0.95, unit: "1"}
+      HeatOfReaction: {value: -30, unit: kJ/mol}

@@ -1,0 +1,7 @@
+schema: pac/components/0.1
+provenance: given
+components:
+  - id: heavy_cut
+    class: CustomMaterialComponent
+    Label: Heavy end pseudocomponent
+    CASRegistryNumber: 7732-18-5

@@ -1,0 +1,5 @@
+schema: pac/simulation-basis/0.2
+provenance: assumed
+tear_streams: [S7]
+guesses:
+  S9: {temperature: {value: 80, unit: Cel}}

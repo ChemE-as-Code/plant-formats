@@ -1,0 +1,36 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: components
+documents: [components]
+schemas: [pac/components/0.1]
+
+sections:
+  - {path: description, standard: pac}
+  - {path: components, standard: DEXPI 2.0.1 Process ProcessModel.MaterialComponents}
+
+fields:
+  - {path: description, type: text, mode: value}
+  - {path: components, type: list, mode: value, required: true}
+  - {path: 'components[*]', type: mapping, mode: value}
+  - {path: 'components[*].id', standard: DEXPI 2.0.1 Process MaterialComponent.Identifier, type: text, mode: value, note: The id compositions and every component-keyed value use.}
+  - {path: 'components[*].class', standard: DEXPI 2.0.1 Process, type: text, mode: value}
+  - {path: 'components[*].Label', standard: DEXPI 2.0.1 Process MaterialComponent, type: text, mode: value}
+  - {path: 'components[*].Description', standard: DEXPI 2.0.1 Process MaterialComponent, type: text, mode: value}
+  - {path: 'components[*].ChEBI_identifier', standard: DEXPI 2.0.1 Process PureMaterialComponent, type: text, mode: value, note: 'e.g. CHEBI:17997'}
+  - {path: 'components[*].IUPAC_identifier', standard: DEXPI 2.0.1 Process PureMaterialComponent, type: text, mode: value}
+  - {path: 'components[*].ProjectReference', standard: DEXPI 2.0.1 Process CustomMaterialComponent, type: text, mode: value, note: Where a custom component (a pseudocomponent) is defined.}
+  - {path: 'components[*].CASRegistryNumber', standard: pac-process profile (PaC.CASRegistryNumber), type: text, mode: value}
+  - {path: 'components[*].MolecularFormula', standard: pac-process profile, type: text, mode: value, note: 'Hill notation, e.g. CO2, Ar, H2O.'}
+  - {path: 'components[*].MolecularWeight', standard: pac-process profile (PaC.MolecularWeight), type: quantity, dimension: molar_mass, mode: value}
+  - {path: 'components[*].NormalBoilingPoint', standard: pac-process profile, type: quantity, dimension: temperature, mode: value, note: At 101.325 kPa.}
+  - {path: 'components[*].HeatOfVaporization', standard: pac-process profile (PaC.HeatOfVaporization), type: quantity, dimension: specific_energy, mode: value}
+  - {path: 'components[*].FlashPoint', standard: pac-process profile (PaC.FlashPoint), type: quantity, dimension: temperature, mode: value}
+  - {path: 'components[*].Flammable', standard: pac-process profile (PaC.Flammable), type: bool, mode: value}
+  - {path: 'components[*].GasGroup', standard: pac-process profile (PaC.GasGroup), type: text, mode: value, note: 'Explosion group, IEC 60079-20-1 names.'}
+  - {path: 'components[*].AutoIgnitionTemperature', standard: pac-process profile (PaC.AutoIgnitionTemperature), type: quantity, dimension: temperature, mode: value}
+  - {path: 'components[*].LowerExplosionLimit', standard: pac-process profile (PaC.LowerExplosionLimit), type: quantity, dimension: dimensionless, mode: value, note: Volume fraction in air.}
+  - {path: 'components[*].UpperExplosionLimit', standard: pac-process profile, type: quantity, dimension: dimensionless, mode: value, note: Volume fraction in air.}
+  - {path: 'components[*].provenance', type: text, mode: value}
+  - {path: 'components[*].status', type: text, mode: value}
+  - {path: 'components[*].source', type: text, mode: value, note: Where the identifiers and constants come from.}
+  - {path: 'components[*].note', type: text, mode: value}

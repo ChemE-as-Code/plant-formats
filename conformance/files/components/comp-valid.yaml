@@ -1,0 +1,25 @@
+schema: pac/components/0.1
+provenance: given
+components:
+  - id: water
+    Label: Water
+    ChEBI_identifier: "CHEBI:15377"
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: g/mol, origin: literature}
+    NormalBoilingPoint: {value: 100, unit: Cel}
+  - id: ethanol
+    Label: Ethanol
+    IUPAC_identifier: ethanol
+    CASRegistryNumber: 64-17-5
+    MolecularWeight: {value: 46.07, unit: g/mol}
+    FlashPoint: {value: 13, unit: Cel}
+    Flammable: true
+    GasGroup: IIA
+    AutoIgnitionTemperature: {value: 363, unit: Cel}
+    LowerExplosionLimit: {value: 3.3, unit: "%"}
+  - id: heavy_cut
+    class: CustomMaterialComponent
+    Label: Heavy end pseudocomponent
+    ProjectReference: assay A-12, cut 350-400 C
+    MolecularWeight: {value: 310, unit: g/mol, provenance: assumed, origin: estimate}

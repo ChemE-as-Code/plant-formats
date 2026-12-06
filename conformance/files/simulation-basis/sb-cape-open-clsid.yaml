@@ -1,0 +1,5 @@
+schema: pac/simulation-basis/0.2
+provenance: assumed
+property_method:
+  model: Peng-Robinson
+  cape_open: {package: PR, clsid: not-a-guid}

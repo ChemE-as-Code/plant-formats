@@ -1,0 +1,6 @@
+schema: pac/components/0.1
+provenance: given
+components:
+  - id: water
+    Label: Water
+    MolecularWeight: {value: 18.015, unit: g}

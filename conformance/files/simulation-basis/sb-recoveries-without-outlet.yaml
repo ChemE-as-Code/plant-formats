@@ -1,0 +1,5 @@
+schema: pac/simulation-basis/0.2
+provenance: assumed
+specs:
+  M101:
+    recoveries: {water: {value: 1, unit: "1"}}

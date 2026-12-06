@@ -1,0 +1,17 @@
+# The findings each file must produce (rule and line), and no others.
+comp-valid.yaml: []
+comp-cas-check-digit.yaml:
+  - {rule: pac.value-invalid, line: 4}
+comp-duplicate-id.yaml:
+  - {rule: pac.value-invalid, line: 1}
+comp-custom-with-cas.yaml:
+  - {rule: pac.value-invalid, line: 4}
+comp-molecular-weight-unit.yaml:
+  - {rule: pac.value-invalid, line: 6}
+comp-id-not-snake-case.yaml:
+  - {rule: pac.value-invalid, line: 4}
+comp-dexpi-name-misspelt.yaml:
+  - {rule: pac.field-unknown, line: 5}
+  - {rule: pac.field-missing, line: 4}
+comp-no-provenance.yaml:
+  - {rule: pac.provenance-missing, line: 5}

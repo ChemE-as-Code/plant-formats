@@ -1,0 +1,5 @@
+schema: pac/simulation-basis/0.2
+provenance: assumed
+specs:
+  E101:
+    pressure_drop: {value: 0.2, unit: "bar{g}"}

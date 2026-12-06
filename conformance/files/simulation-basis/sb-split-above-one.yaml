@@ -1,0 +1,5 @@
+schema: pac/simulation-basis/0.2
+provenance: assumed
+specs:
+  X101:
+    split: {a: {value: 1.4, unit: "1"}}

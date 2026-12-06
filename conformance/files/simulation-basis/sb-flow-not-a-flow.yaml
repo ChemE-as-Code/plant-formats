@@ -1,0 +1,5 @@
+schema: pac/simulation-basis/0.2
+provenance: assumed
+specs:
+  T101:
+    vapor_flow: {value: 120, unit: kg}
