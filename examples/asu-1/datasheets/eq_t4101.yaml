@@ -1,0 +1,31 @@
+# ASU-1 datasheet of T-4101, the LOX storage tank, in pac/datasheet/0.3 (a part of it).
+# From the ChemE-as-Code process library (processes/asu-1/equipment/datasheets/T-4101.yaml), CC BY 4.0; see README.md.
+#
+# Flat-bottom, double wall, perlite insulation; inner tank 6.4 m x 8.6 m, outer tank 7.4 m
+# (D-017, D-028). The design conditions are the equipment list's.
+schema: pac/datasheet/0.3
+provenance: assumed
+equipment: eq_t4101
+
+process:
+  description: Receives the continuous LOX purge from the LP column sump (LOX-3001); the backup reserve for 2 d at 25 % of the GOX production (D-017).
+  'normal operating inlet pressure': {value: 1.3, unit: "bar{a}", origin: estimate, source: "process/flowsheet.yaml stream S10 (case design)"}
+  'normal operating inlet temperature': {value: -183, unit: Cel, origin: estimate, source: "process/flowsheet.yaml stream S10 (case design)"}
+  'normal operating mass flow rate': {value: 470, unit: kg/h, origin: estimate, description: the LOX purge into the tank, source: "process/flowsheet.yaml stream S10"}
+
+mechanical:
+  source: design
+  orientation: vertical
+  'nominal tank capacity': {value: 275, unit: m3, origin: estimate, description: gross}
+  'net tank capacity': {value: 250, unit: m3, origin: design-rule, description: "working volume: 2 d x 25 % of the GOX production (D-017)"}
+  design:
+    'upper limit design pressure': {ref: "equipment_list#equipment[eq_t4101].UpperLimitDesignPressure"}
+    'lower limit design temperature': {ref: "equipment_list#equipment[eq_t4101].LowerLimitDesignTemperature"}
+    material: {ref: "equipment_list#equipment[eq_t4101].MaterialOfConstructionCode"}
+  shell:
+    'outside diameter': {value: 7.4, unit: m, origin: estimate, description: the outer tank}
+    'length tan tan': {value: 9.748, unit: m, origin: estimate}
+  envelope:
+    height: {value: 10.4, unit: m, origin: estimate, description: "overall, with bottom insulation, top space and cone roof"}
+  weights:
+    'dry weight': {value: 26, unit: t, origin: estimate, source: "DESIGN.md D-081 (5): plate of the inner and outer tanks"}

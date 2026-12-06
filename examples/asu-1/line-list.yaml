@@ -1,0 +1,42 @@
+# ASU-1 line list, 15 of its lines, in pac/line-list/0.1.
+# From the ChemE-as-Code process library (processes/asu-1/piping/line-list.yaml), CC BY 4.0; see README.md.
+#
+# Line numbers per tagging.yaml; DN per the plant's decision D-016 (concept estimates, ASSUMED). The
+# library's pressure class (a PN rating) is the pipe class code. Lines run between items of the
+# equipment list, other lines and the battery limit (the library's BL, ATM).
+schema: pac/line-list/0.1
+
+lines:
+  # ---- P-01
+  - {id: ln_air_1001, LineNumber: AIR-1001, FluidCode: AIR, from: eq_f1101, to: eq_k1101, NominalDiameterRepresentation: DN1400,
+     PipingClassCode: PN2.5, sheet: P-01, service: Air, note: "MAC suction duct, ~97,600 m3/h at 30 C (D-066)."}
+  - {id: ln_air_1002, LineNumber: AIR-1002, FluidCode: AIR, from: eq_k1101, to: eq_c1101, NominalDiameterRepresentation: DN600,
+     PipingClassCode: PN10, sheet: P-01, service: Air, note: "MAC discharge via E-1103, 6.02 bara (D-089), 40 C."}
+  - {id: ln_air_1004, LineNumber: AIR-1004, FluidCode: AIR, from: eq_c1101, to: eq_v2101a, NominalDiameterRepresentation: DN700,
+     PipingClassCode: PN10, sheet: P-01, service: Air, note: "Precooled air to the TSA, continues on P-02 to V-2101A/B."}
+  - {id: ln_cw_1001, LineNumber: CW-1001, FluidCode: CW, from: battery_limit, to: eq_c1101, NominalDiameterRepresentation: DN200,
+     PipingClassCode: PN16, sheet: P-01, service: Cooling water, note: "Via P-1101A/B to the DCAC lower section, ~250 m3/h."}
+  - {id: ln_cw_1005, LineNumber: CW-1005, FluidCode: CW, from: battery_limit, to: eq_e1103, NominalDiameterRepresentation: DN300,
+     PipingClassCode: PN16, sheet: P-01, service: Cooling water}
+  - {id: ln_cwr_1004, LineNumber: CWR-1004, FluidCode: CWR, from: eq_e1103, to: battery_limit, NominalDiameterRepresentation: DN300,
+     PipingClassCode: PN16, sheet: P-01, service: Cooling water return}
+  # ---- P-03 cold box
+  - {id: ln_air_3001, LineNumber: AIR-3001, FluidCode: AIR, from: eq_e3101, to: eq_c3101, NominalDiameterRepresentation: DN500,
+     PipingClassCode: PN10, InsulationType: cold box (perlite), sheet: P-03, service: Air, note: "96,000 kg/h, -173 C, near dew point (D-066)."}
+  - {id: ln_rl_3001, LineNumber: RL-3001, FluidCode: RL, from: eq_c3101, to: eq_c3102, NominalDiameterRepresentation: DN100,
+     PipingClassCode: PN16, InsulationType: cold box (perlite), sheet: P-03, service: Rich liquid}
+  - {id: ln_gox_3001, LineNumber: GOX-3001, FluidCode: GOX, from: eq_c3102, to: eq_e3101, NominalDiameterRepresentation: DN500,
+     PipingClassCode: PN10, InsulationType: cold box (perlite), sheet: P-03, service: Oxygen, note: "GOX from the LP sump vapour space. O2 service (D-009)."}
+  - {id: ln_lox_3001, LineNumber: LOX-3001, FluidCode: LOX, from: eq_c3102, to: eq_t4101, NominalDiameterRepresentation: DN40,
+     PipingClassCode: PN16, InsulationType: vacuum jacketed, sheet: P-03, service: Liquid oxygen, note: "LOX product 470 kg/h, the continuous hydrocarbon purge (D-010)."}
+  # ---- P-04 products, storage and backup
+  - {id: ln_gox_4001, LineNumber: GOX-4001, FluidCode: GOX, from: eq_e3101, to: eq_k4101, NominalDiameterRepresentation: DN500,
+     PipingClassCode: PN10, sheet: P-04, service: Oxygen, note: "GOX compressor suction, 1.15 bara, 13 C (D-061)."}
+  - {id: ln_gox_4002, LineNumber: GOX-4002, FluidCode: GOX, from: eq_k4101, to: battery_limit, NominalDiameterRepresentation: DN200,
+     PipingClassCode: PN40, sheet: P-04, service: Oxygen, note: "31 bara via E-4102 (D-009)."}
+  - {id: ln_lox_4001, LineNumber: LOX-4001, FluidCode: LOX, from: eq_t4101, to: eq_p4101a, NominalDiameterRepresentation: DN80,
+     PipingClassCode: PN16, InsulationType: vacuum jacketed, sheet: P-04, service: Liquid oxygen, note: "Pump suction (A/B), at most 1 m/s."}
+  - {id: ln_lox_4003, LineNumber: LOX-4003, FluidCode: LOX, from: eq_p4101a, to: eq_t4101, NominalDiameterRepresentation: DN25,
+     PipingClassCode: PN63, InsulationType: vacuum jacketed, sheet: P-04, service: Liquid oxygen, note: "Pump cool-down and minimum-flow return."}
+  - {id: ln_vnt_4001, LineNumber: VNT-4001, FluidCode: VNT, from: eq_t4101, to: atmosphere, NominalDiameterRepresentation: DN100,
+     PipingClassCode: PN10, sheet: P-04, service: Oxygen, note: "LOX tank vent only, to an elevated safe location (D-019)."}

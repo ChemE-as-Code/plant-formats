@@ -1,0 +1,9 @@
+schema: pac/instrument-list/0.1
+provenance: assumed
+instruments:
+  - {id: in_lic_101, tag: LIC-101, service: Tank level, sheet: P-01, SensingLocation: eq_v101, signal type: 4-20 mA HART}
+  - id: in_lshh_102
+    tag: LSHH-102
+    SensingLocation: eq_v101
+    'set point high': {value: 1.8, unit: m}
+  - {id: in_pic_103, tag: PIC-103, 'set point': {ref: "design_basis#MaterialDefinition[prd_a].delivery.pressure"}}

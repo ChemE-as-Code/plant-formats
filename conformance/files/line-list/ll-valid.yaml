@@ -1,0 +1,11 @@
+schema: pac/line-list/0.1
+provenance: assumed
+lines:
+  - {id: ln_pw_101, LineNumber: PW-101, FluidCode: PW, from: eq_v101, to: eq_p101, NominalDiameterRepresentation: DN80,
+     PipingClassCode: A1, InsulationType: heat conservation, sheet: P-01, service: Process water}
+  - id: ln_pw_102
+    LineNumber: PW-102
+    from: eq_p101
+    to: battery_limit
+    UpperLimitDesignPressure: {ref: "equipment_list#equipment[eq_p101].UpperLimitDesignPressure"}
+    UpperLimitDesignTemperature: {value: 60, unit: Cel}

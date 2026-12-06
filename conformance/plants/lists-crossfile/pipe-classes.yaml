@@ -1,0 +1,5 @@
+schema: pac/pipe-classes/0.3
+classes:
+  - {PipingClassCode: A1, services: [PW, XX]}
+insulation:
+  - {id: ins_hc, InsulationType: heat conservation}

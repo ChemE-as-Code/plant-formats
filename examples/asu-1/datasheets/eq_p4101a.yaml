@@ -1,0 +1,37 @@
+# ASU-1 datasheet of P-4101A, the LOX backup pump, in pac/datasheet/0.3 (a part of it).
+# From the ChemE-as-Code process library (processes/asu-1/equipment/datasheets/P-4101A.yaml), CC BY 4.0; see README.md.
+#
+# Head and NPSH from the library's sizing script (D-060 (5), D-053 (8)); the vaporizer and control
+# valve drops in it are assumed until the suppliers' figures. The design conditions are the
+# equipment list's.
+schema: pac/datasheet/0.3
+provenance: assumed
+equipment: eq_p4101a
+
+process:
+  description: 5.2 t/h LOX from the storage tank T-4101 to the 31 bara GOX header through the vaporizer E-4105A, the GOX backup (D-017).
+  fluid name: LOX (O2 99.81 %, Ar 0.19 %), saturated at the tank pressure
+  'normal operating suction pressure': {value: 1.5, unit: "bar{a}", origin: estimate, source: "DESIGN.md D-042"}
+  'normal operating inlet temperature': {value: -179.2, unit: Cel, provenance: calculated, origin: correlation, description: the bubble point at 150 kPa(a), source: "scripts/datasheet_sizing.py (D-053 (8))"}
+  'normal operating outlet pressure': {value: 32.97, unit: "bar{a}", provenance: calculated, origin: correlation, source: "scripts/datasheet_sizing.py (D-060 (5))"}
+  'normal operating volume flow rate': {value: 4.56, unit: m3/h, provenance: calculated, origin: correlation, description: 5.2 t/h at 1141 kg/m3}
+  'normal operating liquid density': {value: 1141, unit: kg/m3, provenance: given, origin: literature, source: "NIST Chemistry WebBook, saturated liquid oxygen"}
+  'net positive suction head available': {value: 0.34, unit: m, provenance: calculated, origin: correlation, source: "scripts/datasheet_sizing.py (D-053 (8), D-055 (5))"}
+
+mechanical:
+  source: design
+  description: Cryogenic centrifugal pump, cold standby, O2 service, no oil in wetted parts (D-012).
+  design:
+    'upper limit design pressure': {ref: "equipment_list#equipment[eq_p4101a].UpperLimitDesignPressure"}
+    'lower limit design temperature': {ref: "equipment_list#equipment[eq_p4101a].LowerLimitDesignTemperature"}
+    material: {ref: "equipment_list#equipment[eq_p4101a].MaterialOfConstructionCode"}
+  machine:
+    'driven unit normal operating shaft power': {value: 7.97, unit: kW, provenance: calculated, origin: correlation, source: "scripts/datasheet_sizing.py (D-060 (5))"}
+  weights:
+    'dry weight': {value: 2, unit: t, origin: estimate}
+  envelope:
+    length: {value: 1.6, unit: m, origin: estimate}
+    width: {value: 0.9, unit: m, origin: estimate}
+    height: {value: 1.4, unit: m, origin: estimate}
+  support:
+    type: baseplate

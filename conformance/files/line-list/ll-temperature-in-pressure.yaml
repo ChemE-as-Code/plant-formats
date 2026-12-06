@@ -1,0 +1,4 @@
+schema: pac/line-list/0.1
+provenance: assumed
+lines:
+  - {id: ln_pw_101, LineNumber: PW-101, UpperLimitDesignTemperature: {value: 10, unit: "bar{g}"}}

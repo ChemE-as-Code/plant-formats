@@ -1,0 +1,35 @@
+schema: pac/datasheet/0.3
+provenance: assumed
+equipment: eq_p101
+process:
+  fluid name: Process water
+  'normal operating suction pressure': {value: 1.2, unit: "bar{a}"}
+  'normal operating outlet pressure': {value: 6, unit: "bar{g}"}
+  'normal operating inlet temperature': {ref: "design_basis#climate.'upper limit site ambient temperature'"}
+  'normal operating volume flow rate': {value: 25, unit: m3/h}
+  'net positive suction head available': {value: 4.5, unit: m, provenance: calculated, origin: correlation}
+  levels:
+    - {name: low_low, height: {value: 0.3, unit: m}, function: trip, instrument: in_lsll_101}
+mechanical:
+  source: vendor_placeholder
+  orientation: horizontal
+  design:
+    'upper limit design pressure': {ref: "equipment_list#equipment[eq_p101].UpperLimitDesignPressure"}
+    material: {ref: "equipment_list#equipment[eq_p101].MaterialOfConstructionCode"}
+  hydraulic:
+    efficiency: {value: 62, unit: "%"}
+    'net positive suction head required': {value: 2.1, unit: m}
+    'normal operating pressure drop': {value: 0.3, unit: bar}
+  machine:
+    'driven unit normal operating shaft power': {value: 5.1, unit: kW, provenance: calculated, origin: correlation}
+    'rated output power': {value: 7.5, unit: kW}
+  weights:
+    provenance: given
+    'dry weight': {value: 180, unit: kg, origin: vendor}
+  envelope: {length: {value: 1.4, unit: m}, width: {value: 0.5, unit: m}, height: {value: 0.6, unit: m}}
+  support: {type: baseplate}
+hazardous_area:
+  explosion protection concept: Ex eb
+  explosion protection gas group: IIB
+  explosion protection temperature class: T3
+  equipment protection level: Gb

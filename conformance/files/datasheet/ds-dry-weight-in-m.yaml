@@ -1,0 +1,6 @@
+schema: pac/datasheet/0.3
+provenance: assumed
+equipment: eq_p101
+mechanical:
+  weights:
+    'dry weight': {value: 180, unit: m}

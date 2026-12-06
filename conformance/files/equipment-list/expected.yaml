@@ -1,0 +1,19 @@
+# The findings each file must produce (rule and line), and no others.
+el-valid.yaml: []
+el-from-pid.yaml: []
+el-from-pid-value.yaml:
+  - {rule: pac.value-invalid, line: 2}
+el-duplicate-id.yaml:
+  - {rule: pac.value-invalid, line: 1}
+el-duplicate-tag.yaml:
+  - {rule: pac.value-invalid, line: 1}
+el-not-a-dexpi-class.yaml:
+  - {rule: pac.value-invalid, line: 3}
+el-design-pressure-not-gauge.yaml:
+  - {rule: pac.value-invalid, line: 5}
+el-snake-case-key.yaml:
+  - {rule: pac.field-unknown, line: 4}
+el-no-provenance.yaml:
+  - {rule: pac.provenance-missing, line: 4}
+el-missing-id.yaml:
+  - {rule: pac.field-missing, line: 3}

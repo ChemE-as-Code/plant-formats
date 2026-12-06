@@ -1,0 +1,12 @@
+schema: pac/plant/0.1
+name: Lists and datasheets with cross-file errors
+documents:
+  tagging: tagging.yaml
+  pipe_classes: pipe-classes.yaml
+  equipment_list: equipment-list.yaml
+  line_list: line-list.yaml
+  instrument_list: instrument-list.yaml
+  ds_p101: ds-p101.yaml
+  ds_p101_again: ds-p101-again.yaml
+  ds_x999: ds-x999.yaml
+order: [tagging, pipe_classes, equipment_list, line_list, instrument_list, ds_p101, ds_p101_again, ds_x999]
