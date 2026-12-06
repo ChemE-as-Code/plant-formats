@@ -14,7 +14,7 @@ more closely, while CaC has the stronger executable validation, and proposed one
 
 | # | Decision |
 | --- | --- |
-| 1 | The shared formats live in one joint repository (this one), owned by neither tool; two maintainer seats; changes by pull request and a short ADR (GOVERNANCE.md). |
+| 1 | The shared formats live in one joint repository (this one); changes by pull request, format changes with a short ADR. |
 | 2 | Licence: specification text and conformance files CC BY 4.0; models, validator and generated JSON Schema Apache-2.0. Both allow commercial use and use from AGPL `cheme` and commercial tools. |
 | 3 | Schema language: pydantic v2 models are the source; JSON Schema 2020-12 and PaC's overlays are generated from them. |
 | 4 | Format ids `pac/<name>/<major.minor>` for shared formats; tool-only kinds keep their own ids (`cheme/<kind>/vN`) until a second party needs them, then move here. |

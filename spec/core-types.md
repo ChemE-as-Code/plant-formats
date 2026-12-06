@@ -70,8 +70,8 @@ Unknown keys are refused. A field that holds a quantity may declare a **dimensio
 | `assumed` | The author's estimate or rule of thumb | `design-rule`, `estimate`, `literature` |
 | `calculated` | Computed by a tool from other values | `simulated`, `correlation` |
 
-Plant as Code 0.x writes `estimated`; it maps to `assumed` with origin `estimate`. (Open point for
-the maintainers: see the issue tracker.)
+Plant as Code 0.x writes `estimated`; it maps to `assumed` with origin `estimate`. (Open point: see
+the issue tracker.)
 
 ### Status
 

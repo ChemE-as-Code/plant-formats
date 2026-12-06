@@ -1,7 +1,7 @@
 # Contributing
 
-Thank you for helping. Read [GOVERNANCE.md](GOVERNANCE.md) first: a change to a format needs a
-short ADR and the agreement of the maintainers.
+Thank you for helping. Changes go through pull requests; a change to a format comes with a short
+ADR in `docs/adr/` (the problem, the options, the decision).
 
 ## Set up
 

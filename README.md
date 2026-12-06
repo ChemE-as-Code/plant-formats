@@ -9,7 +9,7 @@ CFIHOS 2.0 for datasheet properties, IFC 4.3 / IFCX for 3D, ISA-88 / BatchML for
 BCF 3.0 for reviews and UCUM for units. Where no standard has a word, the format says so.
 
 > Status: **0.1, alpha.** The core types are drafted for review by both projects. Nothing is
-> frozen until 1.0; see [GOVERNANCE.md](GOVERNANCE.md) for how changes are agreed.
+> frozen until 1.0.
 
 ## What is in it
 
