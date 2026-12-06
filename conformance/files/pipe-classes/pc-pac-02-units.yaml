@@ -1,0 +1,3 @@
+# PaC 0.2's file-wide units map is gone in 0.3: every value is a quantity.
+schema: pac/pipe-classes/0.3
+units: {outside diameter: mm}

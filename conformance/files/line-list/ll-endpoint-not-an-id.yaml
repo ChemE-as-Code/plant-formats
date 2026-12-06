@@ -1,0 +1,4 @@
+# Lines name their ends by id (or a boundary word), never by tag.
+schema: pac/line-list/0.1
+lines:
+  - {id: ln_pw_101, LineNumber: PW-101, from: V-101, to: eq_p101}

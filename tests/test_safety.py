@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import shutil
 from pathlib import Path
 
 import yaml
@@ -18,15 +17,10 @@ ASU = ROOT / "examples" / "asu-1"
 SAFETY = {"cause_effect": "cause-effect.yaml", "hazop": "hazop.yaml", "relief_cases": "relief-cases.yaml", "hazardous_areas": "hazardous-areas.yaml"}
 
 
-def test_asu_safety_documents_are_clean(tmp_path: Path) -> None:
-    """The plant, with the safety documents declared as reported in the PR, validates clean."""
-    plant = tmp_path / "asu-1"
-    shutil.copytree(ASU, plant)
-    manifest = yaml.safe_load((plant / "plant.yaml").read_text(encoding="utf-8"))
-    manifest["documents"].update(SAFETY)
-    manifest["order"] += list(SAFETY)
-    (plant / "plant.yaml").write_text(yaml.safe_dump(manifest, sort_keys=False), encoding="utf-8")
-    assert [str(f) for f in validate_file(plant)] == []
+def test_asu_declares_the_safety_documents_and_is_clean() -> None:
+    manifest = yaml.safe_load((ASU / "plant.yaml").read_text(encoding="utf-8"))
+    assert SAFETY.items() <= manifest["documents"].items()
+    assert [str(f) for f in validate_file(ASU)] == []
 
 
 def test_asu_tags_follow_its_tagging() -> None:

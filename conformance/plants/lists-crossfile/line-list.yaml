@@ -1,0 +1,6 @@
+schema: pac/line-list/0.1
+lines:
+  - {id: ln_pw_101, LineNumber: PW-101, FluidCode: PW, from: eq_v101, to: eq_p101, PipingClassCode: A1, InsulationType: heat conservation}
+  - {id: ln_cw_104, LineNumber: CW-104, FluidCode: CW, from: battery_limit, to: eq_p101, PipingClassCode: A1, InsulationType: cold}
+  - {id: ln_pw_102, LineNumber: PW-102, FluidCode: CW, from: eq_p101, to: eq_x999, PipingClassCode: B2}
+  - {id: ln_pw_103, LineNumber: V-101, FluidCode: PW, from: eq_p101, to: battery_limit}

@@ -1,0 +1,4 @@
+schema: pac/instrument-list/0.1
+provenance: assumed
+instruments:
+  - {id: in_tic_101, tag: TIC-101, setpoint: {value: 40, unit: Cel}}

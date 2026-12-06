@@ -1,0 +1,5 @@
+schema: pac/datasheet/0.3
+equipment: eq_p101
+process:
+  levels:
+    - {name: high_high, height: {value: 1.2, unit: m, provenance: assumed}, function: trip, instrument: in_lshh_101}

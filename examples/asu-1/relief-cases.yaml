@@ -38,7 +38,7 @@ devices:
     protects: [C-3101]
     type: conventional
     phase: vapour
-    mawp: {ref: "equipment#equipment[eq_c3101].design_pressure"}
+    mawp: {ref: "equipment_list#equipment[eq_c3101].UpperLimitDesignPressure"}
     relieving_scenarios:
       - {id: blocked_outlet, kind: blocked_outlet, description: MAC deadhead feed with the GAN and liquid outlets blocked., required_relieving_rate: {value: TBD, unit: kg/h}}
     governing_scenario: blocked_outlet
@@ -57,7 +57,7 @@ devices:
     protects: [K-4101, E-4102]
     type: conventional
     phase: vapour
-    mawp: {ref: "equipment#equipment[eq_k4101].design_pressure"}
+    mawp: {ref: "equipment_list#equipment[eq_k4101].UpperLimitDesignPressure"}
     relieving_scenarios:
       - {id: blocked_outlet, kind: blocked_outlet, description: K-4101 blocked outlet at maximum speed (ESD XV-4118 closed)., required_relieving_rate: {value: TBD, unit: kg/h}}
     governing_scenario: blocked_outlet

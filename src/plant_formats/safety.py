@@ -120,12 +120,16 @@ def tags(document: BaseModel) -> list[tuple[Path, str]]:
 
 
 def tag_kinds(tag: str, tagging: Tagging) -> list[str]:
-    """The kinds of tag (equipment, instrument, line) ``tag`` is under ``tagging``'s convention."""
+    """The kinds of tag (equipment, instrument, line) ``tag`` is under ``tagging``'s convention. A
+    line number counts only with one of the plant's fluid codes, so ``PSV-4122`` is not read as a
+    line of fluid ``PSV``."""
     kinds = []
     for kind in ("equipment", "instrument", "line"):
         try:
-            match_tag(tag, tagging, kind)  # type: ignore[arg-type]
+            groups = match_tag(tag, tagging, kind)  # type: ignore[arg-type]
         except TagError:
+            continue
+        if kind == "line" and tagging.fluid_codes and groups.get("fluid") not in tagging.fluid_codes:
             continue
         kinds.append(kind)
     return kinds
@@ -151,10 +155,19 @@ def _model(data: Any) -> BaseModel | None:
         return None
 
 
+#: The keys a list item names its tag by: the shared lists use DEXPI's names for equipment and lines.
+TAG_KEYS = ("tag", "TagName", "LineNumber")
+
+#: The kinds of tag the lists are the complete register of. Instrument tags also cover valves and
+#: other final elements, which live only on the P&ID; they are checked once the P&ID is DEXPI YAML.
+LISTED_KINDS = frozenset({"equipment", "line"})
+
+
 def _tag_values(node: Any) -> Iterator[str]:
     if isinstance(node, dict):
-        if isinstance(node.get("tag"), str):
-            yield node["tag"]
+        for key in TAG_KEYS:
+            if isinstance(node.get(key), str):
+                yield node[key]
         for value in node.values():
             yield from _tag_values(value)
     elif isinstance(node, list):
@@ -171,7 +184,7 @@ def _tag_findings(file: str, model: BaseModel, lines: dict[Path, int], tagging: 
         if tagging is not None and not kinds:
             findings.append(Finding(file, line, "error", "pac.tag-invalid", f"{where}: {tag!r} follows none of the plant's tag patterns",
                                     "check the tag against tagging.yaml", (tag,), path))
-        elif register and tag not in register and (covered is None or covered & set(kinds)):
+        elif register and tag not in register and (covered is None or covered & set(kinds) & LISTED_KINDS):
             findings.append(Finding(file, line, "error", "pac.tag-unknown", f"{where}: {tag!r} is in none of the plant's lists",
                                     "add it to the list, or correct the tag", (tag,), path))
     return findings
@@ -233,8 +246,8 @@ def safety_findings(loaded: Loaded) -> list[Finding]:
     """The cross-document findings of a plant's safety documents (``PLANT_CHECKS``).
 
     - every tag a safety document names follows the plant's tagging.yaml (``pac.tag-invalid``);
-    - where the plant has shared lists (a ``pac/`` document whose items carry a ``tag``), a tag of
-      a kind those lists hold is in them (``pac.tag-unknown``);
+    - where the plant has shared lists, an equipment or line tag is in them (``pac.tag-unknown``);
+      instrument-kind tags (which include valves, drawn only on the P&ID) wait for the P&ID;
     - a hazard study's SIF names a C&E function of class sif, and its safeguards' tags are that
       function's initiators and final elements (``pac.sif-mismatch``);
     - a hazardous-area substance's component is in the plant's component list
