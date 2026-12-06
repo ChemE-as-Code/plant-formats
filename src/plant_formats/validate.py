@@ -16,7 +16,7 @@ from pydantic import BaseModel, ValidationError
 
 from .core import TBD, Composition, Quantity
 from .documents import UnknownFormat, model_for
-from .findings import Finding
+from .findings import Finding, Level
 from .units import legacy_replacement
 from .yamlio import Path, line_of, load_with_lines
 
@@ -102,18 +102,60 @@ def _walk(node: Any, path: Path, provenance: str | None, status: str | None) -> 
             yield from _walk(value, (*path, i), provenance, status)
 
 
+def _quantity_rules(
+    value: Quantity | Composition, provenance: str | None, status: str | None, file: str, path: Path, line: int, ids: tuple[str, ...], level: Level
+) -> list[Finding]:
+    """The rules that need a quantity's context: inherited provenance and status, legacy units."""
+    where = ".".join(map(str, path))
+    findings = []
+    if provenance is None:
+        findings.append(Finding(file, line, level, "pac.provenance-missing", f"{where}: no provenance, here or in an enclosing object", "state specified, given, assumed or calculated", ids, path))
+    if isinstance(value, Quantity):
+        if value.value == TBD and status not in (None, "draft"):
+            findings.append(Finding(file, line, level, "pac.tbd-not-draft", f"{where}: TBD in a {status} value", "give the value, or set status: draft", ids, path))
+        if replacement := legacy_replacement(value.unit):
+            findings.append(Finding(file, line, "warning", "pac.unit-legacy", f"{where}: unit {value.unit!r} is not UCUM", f"write {replacement!r}", ids, path))
+    return findings
+
+
 def _context_findings(model: BaseModel, file: str, data: Any, lines: dict[Path, int]) -> list[Finding]:
     findings = []
     for path, value, provenance, status in _walk(model, (), None, None):
-        where = ".".join(map(str, path))
-        line, ids = line_of(path, lines), _ids(path, data)
-        if provenance is None:
-            findings.append(Finding(file, line, "error", "pac.provenance-missing", f"{where}: no provenance, here or in an enclosing object", "state specified, given, assumed or calculated", ids, path))
-        if isinstance(value, Quantity):
-            if value.value == TBD and status not in (None, "draft"):
-                findings.append(Finding(file, line, "error", "pac.tbd-not-draft", f"{where}: TBD in a {status} value", "give the value, or set status: draft", ids, path))
-            if replacement := legacy_replacement(value.unit):
-                findings.append(Finding(file, line, "warning", "pac.unit-legacy", f"{where}: unit {value.unit!r} is not UCUM", f"write {replacement!r}", ids, path))
+        findings += _quantity_rules(value, provenance, status, file, path, line_of(path, lines), _ids(path, data), "error")
+    return findings
+
+
+def raw_quantity_findings(data: Any, lines: dict[Path, int], file: str) -> list[Finding]:
+    """Check every quantity-shaped mapping (one with ``value`` and ``unit``) in a file that has
+    no shared format yet, as a migration aid. Every finding is a warning: the file is not a
+    shared format, so nothing in it is wrong yet."""
+    findings: list[Finding] = []
+
+    def walk(node: Any, path: Path, provenance: str | None, status: str | None) -> None:
+        if isinstance(node, dict):
+            if "value" in node and "unit" in node:
+                ids, line = _ids(path, data), line_of(path, lines)
+                try:
+                    quantity = Quantity.model_validate(node)
+                except ValidationError as exc:
+                    for f in _model_findings(exc, file, node, {(): line}):
+                        full = ".".join(map(str, (*path, *f.path)))
+                        message = f"unknown field {full}" if f.rule == "pac.field-unknown" else f"{full}: {f.message.split(': ', 1)[-1]}"
+                        findings.append(Finding(file, line, "warning", f.rule, message, f.hint, ids, (*path, *f.path)))
+                    return
+                findings.extend(_quantity_rules(quantity, quantity.provenance or provenance, quantity.status or status, file, path, line, ids, "warning"))
+                return
+            if isinstance(node.get("provenance"), str):
+                provenance = node["provenance"]
+            if isinstance(node.get("status"), str):
+                status = node["status"]
+            for key, value in node.items():
+                walk(value, (*path, key), provenance, status)
+        elif isinstance(node, list):
+            for i, value in enumerate(node):
+                walk(value, (*path, i), provenance, status)
+
+    walk(data, (), None, None)
     return findings
 
 
@@ -140,5 +182,17 @@ def validate_text(text: str, file: str = "<text>") -> list[Finding]:
 
 
 def validate_file(path: str | FsPath) -> list[Finding]:
+    """Findings for one file; for a plant manifest (or a directory holding ``plant.yaml``),
+    also for every document it declares and the references between them."""
     path = FsPath(path)
-    return validate_text(path.read_text(encoding="utf-8"), str(path))
+    if path.is_dir():
+        path = path / "plant.yaml"
+    text = path.read_text(encoding="utf-8")
+    findings = validate_text(text, str(path))
+    if not any(f.level == "error" for f in findings):
+        data = yaml.safe_load(text)
+        if isinstance(data, dict) and str(data.get("schema", "")).startswith("pac/plant/"):
+            from .plant import Plant, validate_plant
+
+            findings += validate_plant(path, Plant.model_validate(data))
+    return findings

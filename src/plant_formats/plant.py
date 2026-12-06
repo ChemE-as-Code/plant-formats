@@ -1,0 +1,135 @@
+"""``pac/plant/0.1``: the plant manifest, and the checks that need all of a plant's documents.
+
+The manifest declares the aliases references use (decision 7: in the manifest, not in a README)
+and the document order that makes "references point upstream only" a check::
+
+    schema: pac/plant/0.1
+    name: Air separation unit
+    documents:
+      design_basis: design-basis.yaml
+      tagging: tagging.yaml
+      process: process/process.dexpi.yaml
+    order: [design_basis, process, pid, datasheets, layout, safety]
+
+Every YAML document is loaded; one with a ``schema: pac/...`` header is also validated as its
+format. A document without a header (a tool's own file, during migration) is still searched for
+references, so a plant can adopt the manifest before its files move to the shared formats.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterator
+from pathlib import Path as FsPath
+from typing import Any, Literal
+
+import yaml
+from pydantic import Field, field_validator, model_validator
+
+from .documents import Document
+from .findings import Finding
+from .refs import RefError, check_upstream, resolve
+from .yamlio import Path, line_of, load_with_lines
+
+ALIAS = r"^[a-z][a-z0-9_-]*$"
+YAML_SUFFIXES = (".yaml", ".yml")
+
+
+class Plant(Document):
+    """A plant's manifest (``plant.yaml``)."""
+
+    schema_: Literal["pac/plant/0.1"] = Field(alias="schema")
+    name: str | None = None
+    documents: dict[str, str] = Field(description="Alias -> path of the document, relative to the manifest.")
+    order: list[str] = Field(
+        default_factory=list,
+        description="Aliases from upstream to downstream; a reference may only point to its own or an earlier document.",
+    )
+
+    @field_validator("documents")
+    @classmethod
+    def _aliases(cls, value: dict[str, str]) -> dict[str, str]:
+        for alias, path in value.items():
+            if not re.fullmatch(ALIAS, alias):
+                raise ValueError(f"alias {alias!r}: lower-case letters, digits, '_' and '-', starting with a letter")
+            if FsPath(path).is_absolute() or ".." in FsPath(path).parts:
+                raise ValueError(f"{alias}: {path!r} must be a path inside the plant directory")
+        return value
+
+    @model_validator(mode="after")
+    def _order(self) -> Plant:
+        unknown = [a for a in self.order if a not in self.documents]
+        if unknown:
+            raise ValueError(f"order names undeclared documents: {', '.join(unknown)}")
+        if len(set(self.order)) != len(self.order):
+            raise ValueError("order names a document twice")
+        return self
+
+
+def _refs(node: Any, path: Path = ()) -> Iterator[tuple[Path, str]]:
+    """Every ``{ref: "..."}`` value in loaded YAML data, with its path."""
+    if isinstance(node, dict):
+        if set(node) == {"ref"} and isinstance(node["ref"], str):
+            yield path, node["ref"]
+            return
+        for key, value in node.items():
+            yield from _refs(value, (*path, key))
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            yield from _refs(value, (*path, i))
+
+
+def validate_plant(manifest: FsPath, plant: Plant) -> list[Finding]:
+    """Findings across the plant's documents: missing files, per-file findings of shared
+    formats, and references that do not resolve or point downstream."""
+    from .validate import raw_quantity_findings, validate_text
+
+    root = manifest.parent
+    findings: list[Finding] = []
+    loaded: dict[str, tuple[str, Any, dict[Path, int]]] = {}
+    _, manifest_lines = load_with_lines(manifest.read_text(encoding="utf-8"))
+    for alias, rel in plant.documents.items():
+        path = root / rel
+        if not path.is_file():
+            findings.append(
+                Finding(str(manifest), line_of(("documents", alias), manifest_lines), "error", "pac.document-missing",
+                        f"documents.{alias}: {rel} does not exist", "fix the path, or remove the entry", (), ("documents", alias))
+            )
+            continue
+        if path.suffix not in YAML_SUFFIXES:
+            continue  # an XML, IFC or other file: listed, not searched for references
+        text = path.read_text(encoding="utf-8")
+        try:
+            data, lines = load_with_lines(text)
+        except yaml.YAMLError:
+            findings.extend(validate_text(text, str(path)))
+            continue
+        loaded[alias] = (str(path), data, lines)
+        if isinstance(data, dict) and isinstance(data.get("schema"), str) and data["schema"].startswith("pac/"):
+            findings.extend(validate_text(text, str(path)))
+        else:
+            findings.extend(raw_quantity_findings(data, lines, str(path)))
+
+    documents = {alias: data for alias, (_, data, _) in loaded.items()}
+    for alias, (file, data, lines) in loaded.items():
+        for path, text in _refs(data):
+            where, line = ".".join(map(str, path)), line_of(path, lines)
+            try:
+                resolve(text, documents)
+            except RefError as exc:
+                target = text.partition("#")[0]
+                hint = (
+                    f"declare {target} in plant.yaml documents" if target not in plant.documents
+                    else f"{target} is not a YAML document" if target not in documents
+                    else "check the path against the target document"
+                )
+                findings.append(Finding(file, line, "error", "pac.ref-unresolved", f"{where}: {exc}", hint, (), path))
+                continue
+            try:
+                check_upstream(alias, text, plant.order)
+            except RefError as exc:
+                findings.append(
+                    Finding(file, line, "error", "pac.ref-downstream", f"{where}: {exc}",
+                            "move the value upstream, or derive it instead of referring to it", (), path)
+                )
+    return findings

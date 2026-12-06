@@ -2,8 +2,8 @@ plant-formats
 Copyright 2026 The plant-formats contributors
 
 The code (src/, tests/) and the generated JSON Schemas (schemas/) are licensed under the Apache
-License, Version 2.0 (LICENSE). The specification (spec/, docs/) and the conformance suite
-(conformance/) are licensed under the Creative Commons Attribution 4.0 International License
+License, Version 2.0 (LICENSE). The specification (spec/, docs/), the conformance suite
+(conformance/) and the examples (examples/) are licensed under the Creative Commons Attribution 4.0 International License
 (LICENSE-SPEC).
 
 Attribution:
@@ -12,6 +12,9 @@ Attribution:
   README and formats/, CC BY 4.0), in particular the tagging format (pac/tagging), the reference
   syntax ({ref: "<alias>#<path>"}) and the quantity notation. No Plant as Code example plant
   (CC BY-NC 4.0) is included in this repository.
+- examples/asu-1/ contains data from the ChemE-as-Code process library (processes/asu-1, commit
+  8696f6d6), "ChemE-as-Code process library, Process Intelligence Research, Delft University of
+  Technology", CC BY 4.0, rewritten in the shared notation.
 - The core types and validation conventions build on ChemE-as-Code (https://github.com/ChemE-as-Code),
   Process Intelligence Research, Delft University of Technology.
 

@@ -1,0 +1,8 @@
+equipment:
+  - id: eq_p101
+    tag: P-101
+    count: {value: 2, unit: "1", provenance: specified}
+    design_pressure: {value: 16, unit: "bar{g}"}
+    elevation: {ref: "design_basis#site.elevation"}
+    head: {ref: "design_basis#site.pump_head"}
+    noise: {ref: "acoustics#limits.day"}

@@ -1,0 +1,48 @@
+# ASU-1 tag conventions (decision D-007 of the plant). From the ChemE-as-Code process library, CC BY 4.0.
+# The section digit names the P&ID sheet: 1 = P-01 (MAC, precooling) ... 4 = P-04 (products, storage).
+schema: pac/tagging/0.1
+
+structure:
+  unit: PlantSection          # the section digit is the sheet's plant section
+
+# K-1101, KT-3101, P-4101A: letters, section digit, number from 101, A/B for installed spares.
+equipment_tag:
+  pattern: "^(?<code>[A-Z]{1,2})-(?<unit>[1-4])(?<seq>[0-9]{3})(?<train>[AB])?$"
+
+# The DEXPI classes each code stands for, as the plant uses them (silencers, code S, are piping components).
+equipment_codes:
+  K: [CentrifugalCompressor]            # compressor, booster
+  KT: [Turbine]                          # expander turbine
+  E: [TubularHeatExchanger, PlateHeatExchanger, HeatExchanger, ElectricHeater]   # also heaters and vaporizers
+  C: [ProcessColumn]                     # column, contact tower
+  V: [PressureVessel, Tank]              # vessel, adsorber
+  T: [Tank]                              # storage tank
+  P: [CentrifugalPump]
+  F: [GasFilter]
+
+# FIC-1101, LSHH-1106: ISA-5.1 letters and the loop number <section><nnn>; trips share the loop.
+instrument_tag:
+  pattern: "^(?<letters>[A-Z]{2,6})-(?<loop>[1-4][0-9]{3})(?<suffix>[A-Z])?$"
+  loop_prefix: {group: unit, digits: 1}
+
+# AIR-1001, CHWR-3001: fluid code, section digit, number.
+line_number:
+  pattern: "^(?<fluid>[A-Z]{2,4})-(?<unit>[1-4])(?<seq>[0-9]{3})$"
+
+fluid_codes:
+  AIR: Air
+  GOX: Gaseous oxygen
+  GAN: Gaseous nitrogen
+  WN: Waste nitrogen
+  RG: Regeneration gas (waste nitrogen)
+  RL: Rich liquid
+  LN: Liquid nitrogen reflux
+  LOX: Liquid oxygen
+  LIN: Liquid nitrogen
+  UN: Utility nitrogen
+  VNT: Vent
+  CW: Cooling water supply
+  CWR: Cooling water return
+  CHW: Chilled water supply
+  CHWR: Chilled water return
+  CD: Condensate

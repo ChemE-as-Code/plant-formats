@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/plant-0.1.schema.json",
+  "title": "Plant",
+  "additionalProperties": false,
+  "description": "A plant's manifest (``plant.yaml``).",
+  "properties": {
+    "schema": {
+      "const": "pac/plant/0.1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Name"
+    },
+    "documents": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Alias -> path of the document, relative to the manifest.",
+      "title": "Documents",
+      "type": "object"
+    },
+    "order": {
+      "description": "Aliases from upstream to downstream; a reference may only point to its own or an earlier document.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Order",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "documents"
+  ],
+  "type": "object"
+}
