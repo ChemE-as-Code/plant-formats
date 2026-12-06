@@ -37,7 +37,10 @@ Validating the manifest (or its directory) validates the whole plant:
 - a reference points to its own document or one earlier in `order` (`pac.ref-downstream`).
   Documents not named in `order` are not constrained.
 
-Documents that are not YAML can be declared. An IFCX file (`.ifcx`) is checked as IFCX (structure,
+A P&ID or process model in pyDEXPI's YAML notation (`*.dexpi.yaml`, decision 10) is checked by
+pyDEXPI when it is installed (`pac.dexpi-invalid`), otherwise reported as `pac.dexpi-unchecked`
+(info); its drawing file is read with it. A DEXPI YAML document is a target of references (the
+lists refer into the P&ID), but its values are not checked as quantities here. Other documents that are not YAML can be declared. An IFCX file (`.ifcx`) is checked as IFCX (structure,
 IFC 4.3 classes, the `pac::` namespace, clashes: spec/ifcx.md); others (DEXPI XML, IFC) for existence only.
 
 ## Rule ids
@@ -46,6 +49,8 @@ IFC 4.3 classes, the `pac::` namespace, clashes: spec/ifcx.md); others (DEXPI XM
 | --- | --- | --- |
 | `pac.document-missing` | error | A declared document does not exist |
 | `pac.ref-unresolved` | error | A reference names an undeclared alias, a non-YAML document, or a path with nothing at it |
+| `pac.dexpi-invalid` | error | A `*.dexpi.yaml` document does not load in pyDEXPI's YAML notation |
+| `pac.dexpi-unchecked` | info | pyDEXPI is not installed, so a `*.dexpi.yaml` document was not checked |
 | `pac.ref-downstream` | error | A reference points to a document later in `order` |
 | `pac.component-unknown` | error (warning in a file without a header) | A composition or other component-keyed value names a component the plant's `pac/components` list does not declare |
 

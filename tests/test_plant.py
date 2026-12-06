@@ -56,3 +56,17 @@ def test_every_plant_has_expectations() -> None:
 def test_manifest_rules(documents: dict, order: list, message: str) -> None:
     with pytest.raises(ValidationError, match=message):
         Plant.model_validate({"schema": "pac/plant/0.1", "documents": documents, "order": order})
+
+
+def test_dexpi_yaml_is_left_to_pydexpi(tmp_path: Path) -> None:
+    """A *.dexpi.yaml document is pyDEXPI's (decision 10): checked by it when installed, otherwise
+    reported as not checked, never searched for quantities or references here."""
+    (tmp_path / "pid.dexpi.yaml").write_text("model: {class: EngineeringModel}\nnot_a_quantity: {value: 1, unit: Foo}\n", encoding="utf-8")
+    (tmp_path / "plant.yaml").write_text("schema: pac/plant/0.1\ndocuments:\n  pid: pid.dexpi.yaml\n", encoding="utf-8")
+    rules = {f.rule for f in validate_file(tmp_path)}
+    try:
+        import pydexpi.loaders.yaml_notation  # noqa: F401
+    except ImportError:
+        assert rules == {"pac.dexpi-unchecked"}
+    else:
+        assert "pac.unit-legacy" not in rules and "pac.value-invalid" not in rules

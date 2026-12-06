@@ -8,8 +8,8 @@ The formats follow the standards wherever one exists: DEXPI 2.0.1 for P&IDs and 
 CFIHOS 2.0 for datasheet properties, IFC 4.3 / IFCX for 3D, ISA-88 / BatchML for recipes,
 BCF 3.0 for reviews and UCUM for units. Where no standard has a word, the format says so.
 
-> Status: **0.1, alpha.** The core types are drafted for review by both projects. Nothing is
-> frozen until 1.0.
+> Status: **0.2, alpha.** Every format family of the joint plan is drafted (23 formats and the
+> IFCX `pac::` namespace) and awaits review by both projects. Nothing is frozen until 1.0.
 
 ## What is in it
 
@@ -20,11 +20,37 @@ BCF 3.0 for reviews and UCUM for units. Where no standard has a word, the format
 | JSON Schema 2020-12, generated from the models | [`schemas/`](schemas/) | Apache-2.0 |
 | Plant as Code's format overlays (`pac/format-overlay/0.1`), generated from the models: `plant-formats overlay` | [`overlays/`](overlays/) | Apache-2.0 |
 | Conformance suite: valid and invalid files with the expected findings | [`conformance/`](conformance/) | CC BY 4.0 |
-| A validator, `plant-formats validate` | [`src/plant_formats/cli.py`](src/plant_formats/cli.py) | Apache-2.0 |
-| A worked example: an air separation unit from the ChemE-as-Code library | [`examples/asu-1/`](examples/asu-1/) | CC BY 4.0 |
+| A validator, `plant-formats validate`, with an IFCX checker and writer and a clash check | [`src/plant_formats/`](src/plant_formats/) | Apache-2.0 |
+| Worked examples from the ChemE-as-Code library: an air separation unit (every format family) and a lactic acid fermentation (batch recipe) | [`examples/`](examples/) | CC BY 4.0 |
 
-Formats in 0.1: `pac/plant` (the [plant manifest](spec/plant.md): document aliases and their
-order, so references can be checked across files) and `pac/tagging` (a plant's tag convention).
+## Formats
+
+| Family | Format | Standard it follows | Spec |
+| --- | --- | --- | --- |
+| Plant | `pac/plant/0.1`: document aliases and their order | — | [plant](spec/plant.md) |
+| | `pac/tagging/0.1`: the plant's tag convention | ISA-5.1, DEXPI tag names | [core types](spec/core-types.md) |
+| | `pac/design-basis/0.8`: the owner's brief | DEXPI, IFC 4.3 IfcSite, CFIHOS, ISA-95 | [design basis](spec/design-basis.md) |
+| Process | `pac/components/0.1`: the chemical components | DEXPI MaterialComponent | [components](spec/components.md) |
+| | `pac/simulation-basis/0.2` (profile `pac-process`): thermo method, cases, specs, tears | DEXPI process model ids, CAPE-OPEN | [simulation basis](spec/simulation-basis.md) |
+| P&ID | pyDEXPI's YAML notation (`*.dexpi.yaml`), owned and checked by pyDEXPI | DEXPI 2.0.1 | [plant](spec/plant.md) |
+| Lists and datasheets | `pac/equipment-list/0.1`, `pac/line-list/0.1`, `pac/instrument-list/0.1` | DEXPI 2.0.1 attribute names | [lists](spec/lists.md) |
+| | `pac/datasheet/0.3` | CFIHOS 2.0 property names | [datasheet](spec/datasheet.md) |
+| | `pac/pipe-classes/0.3` | — | [pipe classes](spec/pipe-classes.md) |
+| Lifecycle | `pac/batchml-recipe/0.2` | ISA-88 / BatchML | [recipe](spec/batchml-recipe.md) |
+| | `pac/bcf-review/0.2`, `pac/review-actions/0.2` | BCF 3.0 | [review](spec/bcf-review.md) |
+| | `pac/issues/0.1`, `pac/holds/0.1` | DEXPI approval life cycle | [issues](spec/issues.md) |
+| | `pac/deviations/0.4`: accepted findings | — | [deviations](spec/deviations.md) |
+| Safety | `pac/hazop/0.3`: one linked scenario model; HAZOP, LOPA and bow-tie views generated | IEC 61882, LOPA, IEC 61511 | [hazop](spec/hazop.md) |
+| | `pac/cause-effect/0.4` | IEC 61511 | [cause and effect](spec/cause-effect.md) |
+| | `pac/relief-cases/0.2` | API 520 / 521 / 526 | [relief cases](spec/relief-cases.md) |
+| | `pac/hazardous-areas/0.2` | IEC 60079-10-1 | [hazardous areas](spec/hazardous-areas.md) |
+| Layout and 3D | `pac/layout-requirements/0.3`, `pac/layout-concept/0.3`, `pac/routing/0.2` | IFC 4.3 classes | [layout concept](spec/layout-concept.md) |
+| | IFCX files with IFC 4.3 classes and the declared `pac::` namespace 0.9 | IFC 4.3, IFCX | [IFCX](spec/ifcx.md) |
+
+Validating a plant (`plant-formats validate <plant dir>`) checks every document as its format,
+every reference across documents, the cross-document rules of each family (components, tags,
+lists, SIFs, layout clashes), applies the plant's accepted deviations, and leaves `*.dexpi.yaml`
+to pyDEXPI.
 
 What is **not** in it: tool-specific formats (they stay in each tool until a second party needs
 them), and physical or safety rules (balances, hydraulics, relief), which stay in each tool as
@@ -56,7 +82,9 @@ ambient_max: {ref: "design_basis#climate.'upper limit site ambient temperature'"
 pip install plant-formats            # not yet on PyPI; for now: pip install git+https://github.com/ChemE-as-Code/plant-formats
 plant-formats validate tagging.yaml
 plant-formats validate examples/asu-1   # a whole plant: every document and every reference
-plant-formats schema --out schemas   # regenerate the JSON Schemas
+plant-formats ifcx check examples/asu-1/layout.ifcx
+plant-formats schema --out schemas   # regenerate the JSON Schemas (and the pac:: namespace)
+plant-formats overlay --out overlays # regenerate Plant as Code's overlays
 ```
 
 Editors get completion from the JSON Schema:
@@ -74,5 +102,6 @@ Plant as Code (November–December 2026); the decisions are recorded in
 
 ## Licence
 
-Code and generated schemas: [Apache-2.0](LICENSE). Specification text and conformance files:
+Code, generated schemas and overlays: [Apache-2.0](LICENSE). Specification text, conformance files
+and examples:
 [CC BY 4.0](LICENSE-SPEC). Both allow commercial use. See [NOTICE](NOTICE) for attribution.

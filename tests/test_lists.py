@@ -89,8 +89,8 @@ def test_datasheet_refers_through_the_list_to_the_pid(tmp_path: Path) -> None:
     dimension check follows the chain to the P&ID's quantity."""
     plant = _plant(
         tmp_path,
-        {"pid": "pid.dexpi.yaml", "equipment_list": "equipment-list.yaml", "ds_p101": "ds.yaml"},
-        {"pid.dexpi.yaml": PID, "equipment-list.yaml": LIST_WITH_PID, "ds.yaml": SHEET},
+        {"pid": "pid.yaml", "equipment_list": "equipment-list.yaml", "ds_p101": "ds.yaml"},
+        {"pid.yaml": PID, "equipment-list.yaml": LIST_WITH_PID, "ds.yaml": SHEET},
     )
     found = [(f.rule, f.line, f.path[-1]) for f in validate_file(plant)]
     assert found == [("pac.ref-type", 6, "upper limit design temperature")]

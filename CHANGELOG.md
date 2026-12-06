@@ -1,0 +1,26 @@
+# Changelog
+
+## 0.2.0 (2026-12-06)
+
+Every format family of the joint plan, drafted for review by both projects.
+
+- Plant: `pac/design-basis/0.8` (continues Plant as Code's 0.7, also reads it).
+- Process: `pac/components/0.1`, `pac/simulation-basis/0.2` with the `pac-process` profile.
+- P&ID: `*.dexpi.yaml` documents are checked by pyDEXPI's YAML notation when it is installed.
+- Lists and datasheets: equipment, line and instrument lists, `pac/datasheet/0.3` (CFIHOS 2.0
+  property names only; CFIHOS reference data has no open licence), `pac/pipe-classes/0.3`.
+- Lifecycle: BatchML recipes, BCF reviews and review actions, issues, holds, deviations; a
+  plant's accepted deviations are applied when it is validated.
+- Safety: `pac/hazop/0.3`, one linked scenario model with HAZOP, LOPA and bow-tie views and a
+  worksheet-row export; cause and effect, relief cases, hazardous areas.
+- Layout and 3D: layout requirements, layout concept, routing; IFCX checker and writer with the
+  declared `pac::` namespace 0.9; clash check.
+- Plant as Code's format overlays are generated from the models (`plant-formats overlay`).
+- Formats and cross-document checks register themselves (`FORMATS`, `PLANT_CHECKS`).
+- Legacy spellings (`barg`, `bar(a)`, `°C`, provenance `estimated`) are read with a warning.
+- Examples: ASU-1 in every family; lactic acid fermentation for the batch recipe.
+
+## 0.1.0 (2026-12-06)
+
+Core types (Quantity, Composition, Ref, Id, Status, field metadata), `pac/tagging/0.1`,
+`pac/plant/0.1`, the validator, JSON Schema generation and the conformance suite.
