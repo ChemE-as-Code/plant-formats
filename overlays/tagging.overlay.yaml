@@ -1,0 +1,34 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: tagging
+documents: [tagging]
+schemas: [pac/tagging/0.1]
+
+sections:
+  - {path: structure, standard: pac}
+  - {path: equipment_tag, standard: DEXPI 2.0.1 TagName}
+  - {path: equipment_codes, standard: pac}
+  - {path: instrument_tag, standard: ISA-5.1 letters; DEXPI ProcessInstrumentationFunctionNumber}
+  - {path: line_number, standard: 'DEXPI 2.0.1 LineNumber, FluidCode'}
+  - {path: line_designation, standard: pac}
+  - {path: fluid_codes, standard: pac}
+
+fields:
+  - {path: structure, type: mapping, mode: value}
+  - {path: structure.unit, standard: DEXPI 2.0.1 PlantStructure, type: text, mode: value, note: 'The DEXPI class a tag''s unit group names, e.g. PlantSection.'}
+  - {path: equipment_tag, type: mapping, mode: value, required: true}
+  - {path: equipment_tag.pattern, type: text, mode: value, required: true, note: 'ECMA-262 regular expression with named groups, anchored with ^ and $.'}
+  - {path: equipment_codes, type: mapping, mode: value, note: An equipment code and the DEXPI classes it may stand for.}
+  - {path: 'equipment_codes[*]', type: list, mode: value}
+  - {path: 'equipment_codes[*][*]', type: text, mode: value}
+  - {path: instrument_tag, type: mapping, mode: value, required: true}
+  - {path: instrument_tag.pattern, type: text, mode: value, required: true, note: 'ECMA-262 regular expression with named groups, anchored with ^ and $.'}
+  - {path: instrument_tag.loop_prefix, type: mapping, mode: value}
+  - {path: instrument_tag.loop_prefix.group, type: text, mode: value, note: 'The equipment-tag group a loop number starts with, e.g. unit.'}
+  - {path: instrument_tag.loop_prefix.digits, type: number, mode: value, note: How many of that group's characters the loop number starts with.}
+  - {path: line_number, type: mapping, mode: value, required: true}
+  - {path: line_number.pattern, type: text, mode: value, required: true, note: 'ECMA-262 regular expression with named groups, anchored with ^ and $.'}
+  - {path: line_designation, type: mapping, mode: value}
+  - {path: line_designation.pattern, type: text, mode: value, note: 'ECMA-262 regular expression with named groups, anchored with ^ and $.'}
+  - {path: fluid_codes, type: mapping, mode: value}
+  - {path: 'fluid_codes[*]', type: text, mode: value}

@@ -70,15 +70,17 @@ def meta(
     cfihos: str | None = None,
     mode: Mode = "value",
     dimension: str | None = None,
+    of: list[str] | None = None,
     description: str | None = None,
     **kwargs: Any,
 ) -> Any:
     """A pydantic ``Field`` carrying the shared field metadata (``x-pac`` in the JSON Schema).
 
     The overlay, the JSON Schema and the docs are generated from this, so a field's standard,
-    CFIHOS id, mode and dimension are written once.
+    CFIHOS id, mode and dimension are written once. ``of`` makes a text field a typed bare id:
+    the paths of the entries it names, e.g. ``["design_basis#standards[*]"]`` (decision 7).
     """
-    data = {k: v for k, v in {"standard": standard, "cfihos": cfihos, "mode": mode, "dimension": dimension}.items() if v}
+    data = {k: v for k, v in {"standard": standard, "cfihos": cfihos, "mode": mode, "dimension": dimension, "of": of}.items() if v}
     if mode == "derived":
         kwargs.setdefault("default", None)
     return Field(description=description, json_schema_extra={"x-pac": data}, **kwargs)
@@ -197,11 +199,22 @@ def _dimension_check(dimension: str):
     return check
 
 
+class _Dimension:
+    """Writes a quantity field's dimension into its JSON Schema as ``x-dimension``. It sits on the
+    type, not the field, so a field's own ``meta()`` (its ``x-pac``) cannot overwrite it."""
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+
+    def __get_pydantic_json_schema__(self, core_schema: Any, handler: Any) -> dict[str, Any]:
+        return {**handler(core_schema), "x-dimension": self.name}
+
+
 def quantity(dimension: str) -> Any:
     """A ``Quantity`` type whose unit must belong to ``dimension`` (a key of ``units.DIMENSIONS``)."""
     if dimension not in units.DIMENSIONS:
         raise ValueError(f"unknown dimension {dimension!r}")
-    return Annotated[Quantity, AfterValidator(_dimension_check(dimension)), Field(json_schema_extra={"x-pac": {"dimension": dimension}})]
+    return Annotated[Quantity, AfterValidator(_dimension_check(dimension)), _Dimension(dimension)]
 
 
 #: Relative tolerance on a composition's sum.

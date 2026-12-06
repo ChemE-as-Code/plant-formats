@@ -58,9 +58,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "mass"
-              }
+              "x-dimension": "mass"
             },
             {
               "type": "null"
@@ -72,9 +70,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "mass"
-              }
+              "x-dimension": "mass"
             },
             {
               "type": "null"
@@ -86,9 +82,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "time"
-              }
+              "x-dimension": "time"
             },
             {
               "type": "null"
@@ -156,9 +150,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "temperature"
-              }
+              "x-dimension": "temperature"
             },
             {
               "type": "null"
@@ -174,9 +166,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "temperature"
-              }
+              "x-dimension": "temperature"
             },
             {
               "type": "null"
@@ -192,9 +182,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "temperature"
-              }
+              "x-dimension": "temperature"
             },
             {
               "type": "null"
@@ -210,9 +198,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "dimensionless"
-              }
+              "x-dimension": "dimensionless"
             },
             {
               "type": "null"
@@ -228,9 +214,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "dimensionless"
-              }
+              "x-dimension": "dimensionless"
             },
             {
               "type": "null"
@@ -246,9 +230,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "dimensionless"
-              }
+              "x-dimension": "dimensionless"
             },
             {
               "type": "null"
@@ -264,9 +246,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "pressure"
-              }
+              "x-dimension": "pressure"
             },
             {
               "type": "null"
@@ -436,9 +416,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "length"
-              }
+              "x-dimension": "length"
             },
             {
               "type": "null"
@@ -465,9 +443,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "pressure"
-              }
+              "x-dimension": "pressure"
             },
             {
               "type": "null"
@@ -479,9 +455,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "temperature"
-              }
+              "x-dimension": "temperature"
             },
             {
               "type": "null"
@@ -564,9 +538,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "length"
-              }
+              "x-dimension": "length"
             },
             {
               "type": "null"
@@ -697,9 +669,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "mass_flow"
-              }
+              "x-dimension": "mass_flow"
             },
             {
               "type": "null"
@@ -711,9 +681,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "mass_flow"
-              }
+              "x-dimension": "mass_flow"
             },
             {
               "type": "null"
@@ -893,9 +861,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "time"
-              }
+              "x-dimension": "time"
             },
             {
               "type": "null"
@@ -919,9 +885,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "dimensionless"
-              }
+              "x-dimension": "dimensionless"
             },
             {
               "type": "null"
@@ -933,9 +897,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "dimensionless"
-              }
+              "x-dimension": "dimensionless"
             },
             {
               "type": "null"
@@ -951,9 +913,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "dimensionless"
-              }
+              "x-dimension": "dimensionless"
             },
             {
               "type": "null"
@@ -1633,9 +1593,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "pressure"
-              }
+              "x-dimension": "pressure"
             },
             {
               "type": "null"
@@ -1647,9 +1605,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "temperature"
-              }
+              "x-dimension": "temperature"
             },
             {
               "type": "null"
@@ -1661,9 +1617,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "temperature"
-              }
+              "x-dimension": "temperature"
             },
             {
               "type": "null"
@@ -1675,9 +1629,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "mass_flow"
-              }
+              "x-dimension": "mass_flow"
             },
             {
               "type": "null"
@@ -1693,9 +1645,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "power"
-              }
+              "x-dimension": "power"
             },
             {
               "type": "null"
@@ -1711,9 +1661,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "voltage"
-              }
+              "x-dimension": "voltage"
             },
             {
               "type": "null"
@@ -1729,9 +1677,7 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Quantity",
-              "x-pac": {
-                "dimension": "frequency"
-              }
+              "x-dimension": "frequency"
             },
             {
               "type": "null"

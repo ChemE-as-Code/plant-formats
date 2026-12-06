@@ -144,7 +144,8 @@ safety).
 A format field states, once, in its model: the standard and clause it follows, its CFIHOS id where
 one exists, its dimension, and its **mode**: `value` (written in the file), `ref` (a reference),
 `value_or_ref`, or `derived` (computed from other files, never written in a source file; writing
-one is an error). The metadata appears in the JSON Schema as `x-pac`.
+one is an error). The metadata appears in the JSON Schema as `x-pac`, a quantity field's dimension as
+`x-dimension`, and Plant as Code's overlays (`overlays/`) are generated from the same models.
 
 ## Findings
 

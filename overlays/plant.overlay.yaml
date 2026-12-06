@@ -1,0 +1,17 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: plant
+documents: [plant]
+schemas: [pac/plant/0.1]
+
+sections:
+  - {path: name, standard: pac}
+  - {path: documents, standard: pac}
+  - {path: order, standard: pac}
+
+fields:
+  - {path: name, type: text, mode: value}
+  - {path: documents, type: mapping, mode: value, required: true, note: 'Alias -> path of the document, relative to the manifest.'}
+  - {path: 'documents[*]', type: text, mode: value}
+  - {path: order, type: list, mode: value, note: Aliases from upstream to downstream; a reference may only point to its own or an earlier document.}
+  - {path: 'order[*]', type: text, mode: value}

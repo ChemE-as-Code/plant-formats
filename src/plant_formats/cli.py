@@ -1,4 +1,4 @@
-"""``plant-formats``: validate shared files and write the JSON Schemas."""
+"""``plant-formats``: validate shared files and write the JSON Schemas and PaC overlays."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import __version__, schema
+from . import __version__, overlay, schema
 from .validate import validate_file
 
 
@@ -32,6 +32,18 @@ def _schema(args: argparse.Namespace) -> int:
     return 0
 
 
+def _overlay(args: argparse.Namespace) -> int:
+    directory = Path(args.out)
+    if args.check:
+        stale = overlay.stale(directory)
+        for file in stale:
+            print(f"{directory / file}: out of date; run plant-formats overlay --out {directory}")
+        return 1 if stale else 0
+    for path in overlay.write(directory):
+        print(path)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="plant-formats", description=__doc__)
     parser.add_argument("--version", action="version", version=f"plant-formats {__version__}")
@@ -44,6 +56,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--out", default="schemas")
     s.add_argument("--check", action="store_true", help="exit 1 if the files differ from the models")
     s.set_defaults(run=_schema)
+    o = sub.add_parser("overlay", help="write Plant as Code's format overlays generated from the models")
+    o.add_argument("--out", default="overlays")
+    o.add_argument("--check", action="store_true", help="exit 1 if the files differ from the models")
+    o.set_defaults(run=_overlay)
     args = parser.parse_args(argv)
     return args.run(args)
 
