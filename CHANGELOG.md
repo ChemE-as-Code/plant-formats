@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1 (2026-12-09)
+
+No change to the formats, the models or the validator.
+
+- ADR 0002 settles the open points of 0.2. Pressure is spelled with UCUM annotations (`bar{g}`,
+  `bar{a}`), and the legacy spellings stay readable with a warning through 1.x (#2). The
+  provenance words are `specified`, `given`, `assumed` and `calculated`, and `estimated` stays
+  readable as `assumed` (#3). The modelling decisions of 0.2 are confirmed for 0.x (#17).
+- The package is published on PyPI.
+
 ## 0.2.0 (2026-12-06)
 
 Every format family of the joint plan, drafted for review by both projects.

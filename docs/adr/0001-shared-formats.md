@@ -19,7 +19,7 @@ more closely, while CaC has the stronger executable validation, and proposed one
 | 3 | Schema language: pydantic v2 models are the source; JSON Schema 2020-12 and PaC's overlays are generated from them. |
 | 4 | Format ids `pac/<name>/<major.minor>` for shared formats; tool-only kinds keep their own ids (`cheme/<kind>/vN`) until a second party needs them, then move here. |
 | 5 | Quantity notation: the standard's own spelling inside a standard's notation (DEXPI), one lowercase `Quantity` in the shared formats; both load into one type; no bare numbers, no units in key names. |
-| 6 | Units: UCUM codes; gauge or absolute always explicit for pressure; a short list of agreed extensions (spelling to settle before 1.0). |
+| 6 | Units: UCUM codes; gauge or absolute always explicit for pressure; a short list of agreed extensions. The spelling is the UCUM annotation, `bar{g}` / `bar{a}` (ADR 0002). |
 | 7 | References: `{ref: "<alias>#<path>"}` for values; typed bare ids where the schema names the target; aliases declared in the plant manifest. |
 | 8 | Compositions keyed by component id. |
 | 9 | Process model: DEXPI Process YAML as the shared structure; CaC's cases, tears, specs and thermo method as a joint profile `pac-process` (with an optional CAPE-OPEN property package reference). |
