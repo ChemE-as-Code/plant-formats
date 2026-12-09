@@ -221,6 +221,13 @@
         },
         {
           "path": "bracing",
+          "type": "text",
+          "also": [
+            "mapping"
+          ]
+        },
+        {
+          "path": "bracing[*]",
           "type": "text"
         },
         {

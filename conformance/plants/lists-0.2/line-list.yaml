@@ -3,3 +3,4 @@ provenance: assumed
 lines:
   - {id: ln_ps_101, from: eq_v101, to: si_psv_101}
   - {id: ln_ps_102, from: eq_v101, to: si_psv_999}
+  - {id: ln_ps_103, from: eq_v101, to: si_psv_101}

@@ -1,0 +1,5 @@
+schema: pac/equipment-list/0.2
+equipment:
+  - {id: eq_k1101, TagName: K-1101}
+x-cheme:
+  spare: {TagName: K-1102}

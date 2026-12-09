@@ -28,7 +28,7 @@ from typing import Any, Literal
 import yaml
 from pydantic import Field, field_validator, model_validator
 
-from .core import is_extension_key
+from .core import without_extensions
 from .documents import Document
 from .findings import Finding
 from .refs import RefError, check_upstream, resolve
@@ -70,15 +70,13 @@ class Plant(Document):
 
 
 def _refs(node: Any, path: Path = ()) -> Iterator[tuple[Path, str]]:
-    """Every ``{ref: "..."}`` value in loaded YAML data, with its path; a tool's extension
-    (``x-<tool>``) is its own business and not searched."""
+    """Every ``{ref: "..."}`` value in loaded YAML data, with its path."""
     if isinstance(node, dict):
         if set(node) == {"ref"} and isinstance(node["ref"], str):
             yield path, node["ref"]
             return
         for key, value in node.items():
-            if not is_extension_key(key):
-                yield from _refs(value, (*path, key))
+            yield from _refs(value, (*path, key))
     elif isinstance(node, list):
         for i, value in enumerate(node):
             yield from _refs(value, (*path, i))
@@ -119,11 +117,12 @@ def validate_plant(manifest: FsPath, plant: Plant) -> list[Finding]:
         except yaml.YAMLError:
             findings.extend(validate_text(text, str(path)))
             continue
-        loaded[alias] = (str(path), data, lines)
         if isinstance(data, dict) and isinstance(data.get("schema"), str) and data["schema"].startswith("pac/"):
             findings.extend(validate_text(text, str(path)))
+            data = _shared_data(data)
         elif not dexpi:
             findings.extend(raw_quantity_findings(data, lines, str(path)))
+        loaded[alias] = (str(path), data, lines)
 
     documents = {alias: data for alias, (_, data, _) in loaded.items()}
     for alias, (file, data, lines) in loaded.items():
@@ -150,6 +149,21 @@ def validate_plant(manifest: FsPath, plant: Plant) -> list[Finding]:
     for check in plant_checks():
         findings.extend(check(loaded))
     return findings
+
+
+def _shared_data(data: dict[str, Any]) -> Any:
+    """A shared document's data without its tools' extensions (``x-<tool>``), which the checks
+    across the plant, the references and every ``PLANT_CHECKS`` function never read. A document
+    that is not valid is left as it is: its own validation reports it."""
+    from pydantic import ValidationError
+
+    from .documents import UnknownFormat, model_for
+
+    try:
+        model = model_for(data["schema"]).model_validate(data)
+    except (UnknownFormat, ValidationError):
+        return data
+    return without_extensions(data, model)
 
 
 def _dexpi_findings(manifest: FsPath, alias: str, path: FsPath, manifest_lines: dict[Path, int]) -> list[Finding]:

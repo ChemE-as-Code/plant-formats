@@ -23,3 +23,9 @@ el-dimension-wrong-unit.yaml:
   - {rule: pac.value-invalid, line: 6}
 el-extension-key-misspelt.yaml:
   - {rule: pac.field-unknown, line: 5}
+el-extension-key-on-a-value.yaml:
+  - {rule: pac.field-unknown, line: 5}
+el-pid-list-empty.yaml:
+  - {rule: pac.value-invalid, line: 2}
+el-pid-list-not-aliases.yaml:
+  - {rule: pac.value-invalid, line: 2}

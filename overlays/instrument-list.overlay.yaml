@@ -3,6 +3,7 @@ schema: pac/format-overlay/0.1
 format: instrument-list
 documents: [instrument_list]
 schemas: [pac/instrument-list/0.1]
+extensions: {keys: '^x-[a-z][a-z0-9-]*$', note: 'A tool''s own data on any object (ADR 0003): ignore keys that match.'}
 
 sections:
   - {path: pid, standard: pac}
@@ -10,7 +11,7 @@ sections:
   - {path: instruments, standard: DEXPI 2.0.1 ProcessInstrumentationFunction}
 
 fields:
-  - {path: pid, type: text, mode: value, note: 'The alias of the plant''s DEXPI P&ID, or a list of them (one per sheet; a list added in 0.2). Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'}
+  - {path: pid, type: text, mode: value, note: 'The alias of the plant''s DEXPI P&ID. Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'}
   - {path: description, type: text, mode: value}
   - {path: instruments, type: list, mode: value}
   - {path: 'instruments[*]', type: mapping, mode: value}

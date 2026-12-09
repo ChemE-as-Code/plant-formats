@@ -231,7 +231,47 @@ def test_pid_names_one_or_several_pids() -> None:
 
 
 def test_dimensions_agree_with_the_datasheet_in_any_unit(tmp_path: Path) -> None:
-    """1200 mm and 1.2 m agree; 3.2 t and 3.5 t do not (a warning)."""
+    """1200 mm and 1.2 m agree; 3.2 t and 3.5 t do not, nor do the support types (warnings)."""
     plant = ROOT / "conformance" / "plants" / "lists-0.2"
-    found = [(f.rule, f.level, f.path[-1]) for f in validate_file(plant) if f.rule == "pac.value-conflict"]
-    assert found == [("pac.value-conflict", "warning", "dry weight")]
+    found = [(f.level, f.path[-1]) for f in validate_file(plant) if f.rule == "pac.value-conflict" and "dimensions" in f.path]
+    assert found == [("warning", "dry weight"), ("warning", "support type")]
+
+
+def test_a_free_keyed_mapping_keeps_its_x_keys_as_data() -> None:
+    """Only an object a model reads has extension keys: a ``facts`` entry named ``x-p`` is a fact,
+    and its legacy provenance word is still reported."""
+    text = (ASU / "simulation-basis.yaml").read_text(encoding="utf-8")
+    text = text.replace("      is_polar: true\n", '      is_polar: true\n      x-p: {value: 1, unit: "1", provenance: estimated}\n')
+    found = [(f.rule, f.path) for f in validate_text(text) if f.rule == "pac.provenance-legacy"]
+    assert found == [("pac.provenance-legacy", ("property_method", "selection", "facts", "x-p", "provenance"))]
+
+
+def test_dimensions_are_compared_with_the_first_datasheet_of_an_item(tmp_path: Path) -> None:
+    """A second datasheet of an item is pac.id-duplicate; the dimensions are checked against the
+    first, as the id check keeps it."""
+    listed = "schema: pac/equipment-list/0.2\nprovenance: assumed\nequipment:\n  - {id: eq_v101, dimensions: {'dry weight': {value: 3, unit: t}}}\n"
+    sheet = "schema: pac/datasheet/0.3\nprovenance: assumed\nequipment: eq_v101\nmechanical:\n  weights: {'dry weight': {value: %s, unit: t}}\n"
+    plant = _plant(
+        tmp_path,
+        {"equipment_list": "el.yaml", "ds_a": "a.yaml", "ds_b": "b.yaml"},
+        {"el.yaml": listed, "a.yaml": sheet % 3, "b.yaml": sheet % 4},
+    )
+    found = sorted((f.rule, f.file.rsplit("/", 1)[-1]) for f in validate_file(plant))
+    assert found == [("pac.id-duplicate", "b.yaml")]
+
+
+@pytest.mark.parametrize(("name", "pid", "valid"), [
+    ("equipment-list-0.2", "pid_p_01", True),
+    ("equipment-list-0.2", ["pid_p_01", "pid_p_02"], True),
+    ("equipment-list-0.2", "P-01", False),
+    ("equipment-list-0.2", [], False),
+    ("equipment-list-0.2", ["P-01"], False),
+    ("equipment-list-0.2", ["a", "a"], False),
+    ("instrument-list-0.1", "pid_p_01", True),
+    ("instrument-list-0.1", ["pid_p_01"], False),
+])
+def test_the_json_schema_and_the_models_agree_on_pid(name: str, pid: object, valid: bool) -> None:
+    schema_id, version = name.rsplit("-", 1)
+    data = {"schema": f"pac/{schema_id}/{version}", "pid": pid}
+    assert jsonschema.Draft202012Validator(schema.format_schemas()[f"{name}.schema.json"]).is_valid(data) is valid
+    assert (validate_text(yaml.safe_dump(data)) == []) is valid

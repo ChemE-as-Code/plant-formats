@@ -1,4 +1,4 @@
 schema: pac/instrument-list/0.1
-pid: [pid_p_01]
+pid: pid_p_01
 instruments:
   - {id: in_pi_101}

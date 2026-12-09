@@ -21,7 +21,7 @@ from typing import Any, Literal
 
 from pydantic import Field, field_validator, model_validator
 
-from .core import Id, Provenance, Status, Strict, is_extension_key, meta, quantity
+from .core import Id, Provenance, Status, Strict, meta, quantity
 from .documents import Document
 from .findings import Finding
 from .yamlio import Path, line_of
@@ -128,8 +128,7 @@ def _compositions(node: Any, path: Path = ()) -> Iterator[tuple[Path, dict[str, 
             yield path, node
             return
         for key, value in node.items():
-            if not is_extension_key(key):
-                yield from _compositions(value, (*path, key))
+            yield from _compositions(value, (*path, key))
     elif isinstance(node, list):
         for i, value in enumerate(node):
             yield from _compositions(value, (*path, i))

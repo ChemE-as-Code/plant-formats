@@ -3,6 +3,7 @@ schema: pac/format-overlay/0.1
 format: line-list
 documents: [line_list]
 schemas: [pac/line-list/0.1, pac/line-list/0.2]
+extensions: {keys: '^x-[a-z][a-z0-9-]*$', note: 'A tool''s own data on any object (ADR 0003): ignore keys that match.'}
 
 sections:
   - {path: pid, standard: pac}
@@ -10,7 +11,12 @@ sections:
   - {path: lines, standard: DEXPI 2.0.1 PipingNetworkSystem}
 
 fields:
-  - {path: pid, type: text, mode: value, note: 'The alias of the plant''s DEXPI P&ID, or a list of them (one per sheet; a list added in 0.2). Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'}
+  - path: pid
+    type: text
+    also: [list]
+    mode: value
+    note: 'The alias of the plant''s DEXPI P&ID, or a list of them, one per sheet. Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'
+  - {path: 'pid[*]', type: text, mode: value}
   - {path: description, type: text, mode: value}
   - {path: lines, type: list, mode: value}
   - {path: 'lines[*]', type: mapping, mode: value}
@@ -25,15 +31,21 @@ fields:
   - path: lines[*].from
     standard: pac (DEXPI connectivity)
     type: id
+    also: [mapping]
     of: ['equipment_list#equipment[*]', 'line_list#lines[*]', 'special_item_list#special_items[*]']
     mode: value_or_ref
     note: 'An equipment, line or special item id; a boundary (battery_limit, atmosphere, drain, road_tanker, utility_header); or {boundary, description}. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'
+  - {path: 'lines[*].from.boundary', type: text, mode: value}
+  - {path: 'lines[*].from.description', type: text, mode: value}
   - path: lines[*].to
     standard: pac (DEXPI connectivity)
     type: id
+    also: [mapping]
     of: ['equipment_list#equipment[*]', 'line_list#lines[*]', 'special_item_list#special_items[*]']
     mode: value_or_ref
     note: 'As from. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'
+  - {path: 'lines[*].to.boundary', type: text, mode: value}
+  - {path: 'lines[*].to.description', type: text, mode: value}
   - {path: 'lines[*].sheet', standard: pac, type: text, mode: value_or_ref, note: 'The P&ID sheet the line starts on. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
   - {path: 'lines[*].UpperLimitDesignPressure', standard: DEXPI 2.0.1, type: quantity, dimension: pressure, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
   - {path: 'lines[*].UpperLimitDesignTemperature', standard: DEXPI 2.0.1, type: quantity, dimension: temperature, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}

@@ -535,20 +535,28 @@
     "pid": {
       "anyOf": [
         {
-          "type": "string"
-        },
-        {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "items": {
+                "pattern": "^[a-z][a-z0-9_-]*$",
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          ]
         },
         {
           "type": "null"
         }
       ],
       "default": null,
-      "description": "The alias of the plant's DEXPI P&ID, or a list of them (one per sheet; a list added in 0.2). Set: the P&ID owns the list's P&ID fields, which are then written only as {ref}.",
+      "description": "The alias of the plant's DEXPI P&ID, or a list of them, one per sheet. Set: the P&ID owns the list's P&ID fields, which are then written only as {ref}.",
       "title": "Pid",
       "x-pac": {
         "mode": "value"

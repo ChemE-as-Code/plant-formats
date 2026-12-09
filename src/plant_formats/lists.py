@@ -52,6 +52,23 @@ BOUNDARIES = ("battery_limit", "atmosphere", "drain", "road_tanker", "utility_he
 Boundary = Literal["battery_limit", "atmosphere", "drain", "road_tanker", "utility_header"]
 
 DexpiClass = Annotated[str, StringConstraints(pattern=DEXPI_CLASS)]
+#: A document alias of the plant manifest, as a list's ``pid`` names one.
+Alias = Annotated[str, StringConstraints(pattern=ALIAS)]
+
+
+def _one_or_several(value: Any) -> str:
+    return "several" if isinstance(value, list) else "one"
+
+
+#: ``pid``: one alias, or a list of them (one per sheet), told apart by their shape so that an
+#: error names the one that was meant.
+Pids = Annotated[
+    Union[  # noqa: UP007
+        Annotated[Alias, Tag("one")],
+        Annotated[list[Alias], Field(min_length=1, json_schema_extra={"uniqueItems": True}), Tag("several")],
+    ],
+    Discriminator(_one_or_several),
+]
 
 
 def pid_field(standard: str, description: str = "", **kwargs: Any) -> Any:
@@ -188,7 +205,9 @@ class SpecialItem(Item):
 
     PID_FIELDS = ("TagName", "dexpi_class", "line", "sheet")
     TAG = "TagName"
-    KIND = "instrument"  # not checked against tagging.yaml until it has a kind for special items
+    #: Unused: tagging.yaml (pac/tagging/0.1) has no kind for special items, so their tags are
+    #: checked for duplicates only; ``_check_tags`` skips the convention for them.
+    KIND = "instrument"
 
     TagName: value_or_ref(str) | None = pid_field(f"{_DEXPI} TagName")  # type: ignore[valid-type]
     dexpi_class: value_or_ref(DexpiClass) | None = pid_field(f"{_DEXPI} class", "e.g. SpringLoadedGlobeSafetyValve, Silencer.", alias="type")  # type: ignore[valid-type]
@@ -202,23 +221,18 @@ class PlantList(Document):
 
     ITEMS: ClassVar[str] = ""
 
-    pid: str | list[str] | None = meta(
+    pid: Pids | None = meta(
         default=None,
-        description="The alias of the plant's DEXPI P&ID, or a list of them (one per sheet; a list added in 0.2). "
+        description="The alias of the plant's DEXPI P&ID, or a list of them, one per sheet. "
         "Set: the P&ID owns the list's P&ID fields, which are then written only as {ref}.",
     )
     description: str | None = None
 
     @field_validator("pid")
     @classmethod
-    def _aliases(cls, value: str | list[str] | None) -> str | list[str] | None:
-        import re
-
-        for alias in [value] if isinstance(value, str) else value or []:
-            if not re.fullmatch(ALIAS, alias):
-                raise ValueError(f"pid {alias!r}: an alias, lower-case letters, digits, '_' and '-', starting with a letter")
-        if isinstance(value, list) and not value:
-            raise ValueError("pid lists no alias; leave it out instead")
+    def _each_alias_once(cls, value: str | list[str] | None) -> str | list[str] | None:
+        if isinstance(value, list) and len(set(value)) != len(value):
+            raise ValueError(f"pid names {', '.join(sorted({a for a in value if value.count(a) > 1}))} twice")
         return value
 
     def pids(self) -> list[str]:
@@ -272,10 +286,15 @@ class LineList(PlantList):
 
 
 class InstrumentList(PlantList):
-    """A plant's instrument list (``instrument-list.yaml``)."""
+    """A plant's instrument list (``instrument-list.yaml``). 0.1 gains only the extension keys: its
+    ``pid`` names one P&ID, as it did."""
 
     ITEMS = "instruments"
     schema_: Literal["pac/instrument-list/0.1"] = Field(alias="schema")
+    pid: Alias | None = meta(  # type: ignore[assignment]
+        default=None,
+        description="The alias of the plant's DEXPI P&ID. Set: the P&ID owns the list's P&ID fields, which are then written only as {ref}.",
+    )
     instruments: list[Instrument] = meta(default_factory=list, standard="DEXPI 2.0.1 ProcessInstrumentationFunction")
 
 
@@ -419,6 +438,8 @@ def _check_ids(plant: _Plant, tagging: Tagging | None) -> None:
     have_lists = {kind: bool(plant.of(kind)) for kind in (EquipmentList, LineList, InstrumentList, SpecialItemList)}
     places = equipment.keys() | lines.keys()  # where an instrument measures
     ends = places | special.keys()  # where a line starts or ends, besides a boundary
+    special_lines = {item.id: item.line if isinstance(item.line, str) else None
+                     for _, special_list in plant.of(SpecialItemList) for item in special_list.special_items}
     located = have_lists[EquipmentList] or have_lists[LineList]
     pipe_classes = plant.of(PipeClasses)
     class_codes = {c.PipingClassCode for _, pc in pipe_classes for c in pc.classes}
@@ -441,6 +462,10 @@ def _check_ids(plant: _Plant, tagging: Tagging | None) -> None:
                     if located and isinstance(value, str) and value not in ends and value not in BOUNDARIES:
                         unresolved(alias, _item_path(plant_list, i, item, name), value, "an equipment, line or special item id or a boundary",
                                    f"use an id from the lists, or one of {', '.join(BOUNDARIES)}", item.id)
+                    elif isinstance(value, str) and value in special_lines and special_lines[value] not in (None, item.id):
+                        plant.add(alias, _item_path(plant_list, i, item, name), "pac.value-conflict",
+                                  f"{value} sits on {special_lines[value]}, not on this line",
+                                  "end the line at the special item on it, or fix the item's line", (item.id, value), level="warning")
                 if isinstance(item.PipingClassCode, str) and pipe_classes and item.PipingClassCode not in class_codes:
                     unresolved(alias, _item_path(plant_list, i, item, "PipingClassCode"), item.PipingClassCode, "a class of the pipe classes",
                                "add the class to pipe-classes.yaml, or fix the code", item.id)
@@ -506,7 +531,9 @@ def _same(listed: Any, written: Any) -> bool:
 
 def _check_dimensions(plant: _Plant) -> None:
     """An item's dimensions in the equipment list agree with its datasheet where both give one."""
-    sheets = {sheet.equipment: (alias, sheet) for alias, sheet in plant.of(Datasheet)}
+    sheets: dict[str, tuple[str, Datasheet]] = {}
+    for alias, sheet in plant.of(Datasheet):
+        sheets.setdefault(sheet.equipment, (alias, sheet))  # a second datasheet is pac.id-duplicate
     for alias, plant_list in plant.of(EquipmentList):
         for i, item in enumerate(plant_list.equipment):
             if item.dimensions is None or item.id not in sheets or sheets[item.id][1].mechanical is None:

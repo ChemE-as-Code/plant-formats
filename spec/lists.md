@@ -45,7 +45,7 @@ The document's `provenance` and `status` are the defaults for every quantity in 
 
 | Field | Standard | P&ID | Content |
 | --- | --- | --- | --- |
-| `pid` | pac | | The alias of the DEXPI YAML P&ID (see above) |
+| `pid` | pac | | The alias of the DEXPI YAML P&ID, or a list of aliases, one per sheet (see above) |
 | `description` | — | | |
 | `equipment[*].id` | shared `Id` | | Required, unique; the list's own |
 | `TagName` | DEXPI 2.0.1 | yes | The tag, unique; checked against `tagging.yaml` |
@@ -104,7 +104,7 @@ Compared with the datasheet: `'outside diameter'` with `mechanical.shell`, `leng
 
 | Field | Standard | P&ID | Content |
 | --- | --- | --- | --- |
-| `pid`, `description` | as above | | |
+| `pid`, `description` | as above, but one alias only (0.1) | | |
 | `instruments[*].id` | shared `Id` | | Required, unique |
 | `tag` | ISA-5.1; DEXPI 2.0.1 `ProcessInstrumentationFunctionCategory` + `ProcessInstrumentationFunctions` + `ProcessInstrumentationFunctionNumber` | yes | Unique; checked against `tagging.yaml` |
 | `sheet` | pac | yes | |
@@ -124,7 +124,7 @@ A line may start or end at one.
 | `special_items[*].id` | shared `Id` | | Required, unique |
 | `TagName` | DEXPI 2.0.1 | yes | Unique (not yet checked against `tagging.yaml`, which has no kind for special items) |
 | `type` | DEXPI 2.0.1 class | yes | e.g. `SpringLoadedGlobeSafetyValve`, `Silencer` |
-| `line` | pac (DEXPI connectivity) | yes | The id of the line it sits in |
+| `line` | pac (DEXPI connectivity) | yes | The id of the line it sits in; a line that ends at the item is that line (`pac.value-conflict`, warning) |
 | `sheet` | pac | yes | |
 | `'set pressure'` | CFIHOS 2.0 property name | | A pressure, or a reference |
 | `note` | — | | |
@@ -149,7 +149,7 @@ runs when the plant has the documents it needs):
 | `pac.tag-duplicate` | error | A tag is listed in two documents |
 | `pac.id-duplicate` | error | An id is in two lists of the same kind; two datasheets for one item |
 | `pac.id-unresolved` | error | A line end, a special item's `line`, `SensingLocation`, `PipingClassCode`, `InsulationType`, a datasheet's `equipment` or a level's `instrument` names nothing the plant's lists or pipe classes declare; a `pid` alias that is not a YAML document of the plant |
-| `pac.value-conflict` | warning | An item's `dimensions` and its datasheet give different values for the same property |
+| `pac.value-conflict` | warning | An item's `dimensions` and its datasheet give different values for the same property; a line ends at a special item that sits on another line |
 | `pac.ref-type` | error | A `{ref}` in a field with a dimension does not lead (through references to references) to a quantity of that dimension |
 
 Conventional aliases (the overlays' `of:`): `equipment_list`, `line_list`, `instrument_list`,

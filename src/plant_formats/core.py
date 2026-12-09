@@ -81,8 +81,11 @@ class Strict(BaseModel):
     """Base of every shared model: unknown keys are refused, so a typo is never ignored.
 
     An object may carry a tool's extension keys (``x-<tool>``, ADR 0003): they are set aside before
-    validation, kept in ``extensions`` and written back on a dump. A value type (Quantity,
-    Composition, Ref, Range, Uncertainty) sets ``EXTENSIONS = False``: a value carries no tool data.
+    validation, kept in ``extensions`` and written back on a dump, after the object's fields (a
+    dump does not keep their place among them). A value type (Quantity, Composition, Ref, Range,
+    Uncertainty) sets ``EXTENSIONS = False``: a value carries no tool data. Only an object a model
+    reads has extension keys: the keys of a free-keyed mapping (``facts``, a code-keyed table) are
+    data, whatever they look like.
     """
 
     model_config = ConfigDict(extra="forbid", populate_by_name=True, json_schema_extra=_extension_schema)
@@ -111,8 +114,9 @@ class Strict(BaseModel):
 
     @property
     def extensions(self) -> dict[str, Any]:
-        """The tools' extension keys written on this object (``x-<tool>`` -> value)."""
-        return dict(self._extensions)
+        """The tools' extension keys written on this object (``x-<tool>`` -> value), a copy."""
+        return copy.deepcopy(self._extensions)
+
 
     @model_validator(mode="after")
     def _no_derived_fields(self) -> Strict:
@@ -123,6 +127,31 @@ class Strict(BaseModel):
             if isinstance(meta, dict) and meta.get("mode") == "derived":
                 raise ValueError(f"{info.alias or name} is derived from other files; do not write it")
         return self
+
+
+def without_extensions(data: Any, model: Any) -> Any:
+    """``data`` as loaded, without the extension keys of the objects ``model`` read from it.
+
+    The cross-file checks walk loaded YAML; this gives them the data the format defines, so that
+    nothing in a tool's extension is taken for shared data (a tag, an id, a reference). A free-keyed
+    mapping's keys are kept, as its model reads them as data.
+    """
+    if isinstance(model, BaseModel) and isinstance(data, dict):
+        extensions = model._extensions if isinstance(model, Strict) else {}
+        names: dict[str, str] = {}
+        for name, info in type(model).model_fields.items():
+            names[info.alias or name] = name
+            names.setdefault(name, name)
+        return {
+            key: without_extensions(value, getattr(model, names[key])) if key in names else value
+            for key, value in data.items()
+            if key not in extensions
+        }
+    if isinstance(model, list) and isinstance(data, list) and len(model) == len(data):
+        return [without_extensions(item, read) for item, read in zip(data, model)]
+    if isinstance(model, dict) and isinstance(data, dict):
+        return {key: without_extensions(value, model[key]) if key in model else value for key, value in data.items()}
+    return data
 
 
 def meta(

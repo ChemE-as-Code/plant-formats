@@ -1,0 +1,3 @@
+schema: pac/instrument-list/0.1
+pid: [pid_p_01, pid_p_02]
+instruments: []

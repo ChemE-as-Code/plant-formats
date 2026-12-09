@@ -8,3 +8,4 @@ equipment:
       outside diameter: {value: 1200, unit: mm}
       dry weight: {value: 3.2, unit: t}
       orientation: vertical
+      support type: skirt

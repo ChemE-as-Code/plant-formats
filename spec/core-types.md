@@ -142,16 +142,20 @@ safety).
 
 ## Extension keys
 
-An object of a shared format (a document, a list item, a section, any mapping the format defines
-besides the value types below) may carry keys named `x-<tool>`: `x-` followed by a lower-case
-letter, then lower-case letters, digits and `-` (`^x-[a-z][a-z0-9-]*$`), e.g. `x-cheme`, `x-pac`.
-Such a key holds one tool's own data. A validator neither checks it nor refuses it, follows no
-reference in it, and a tool that rewrites the file keeps it. Every other unknown key is still
-refused (`pac.field-unknown`). The value types (Quantity, Composition, Ref, Range, Uncertainty) take
-no extension keys: a value carries no tool data.
+An object a shared format models (a document, a list item, a section) may carry keys named
+`x-<tool>`: `x-` followed by a lower-case letter, then lower-case letters, digits and `-`
+(`^x-[a-z][a-z0-9-]*$`), e.g. `x-cheme`, `x-pac`. Such a key holds one tool's own data. A validator
+neither checks it nor refuses it, no check across the plant reads it (no tag, id or reference in it
+counts), and a tool that rewrites the file keeps it; it may move it after the object's fields.
+Every other unknown key is still refused (`pac.field-unknown`). A free-keyed mapping (`facts`, a
+code-keyed table) has no extension keys: its keys are data, whatever they look like. The value
+types (Quantity, Composition, Ref, Range, Uncertainty) take no extension keys: a value carries no
+tool data.
 
 Shared data never goes in an extension key. A field that a second tool needs moves out of `x-` into
-the format, by an ADR (ADR 0003). The JSON Schema declares the keys as `patternProperties`.
+the format, by an ADR (ADR 0003). The JSON Schema declares the keys as `patternProperties`, the
+overlays name their pattern as `extensions`. No format's version changed when they were allowed:
+a validator older than plant-formats 0.3 refuses them as unknown fields.
 
 ```yaml
 equipment:

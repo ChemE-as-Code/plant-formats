@@ -16,7 +16,12 @@ A path walks keys with ``.`` and list items or mapping values with ``[*]``; a ke
 plain name is quoted (``climate.'upper limit site ambient temperature'``), as in references.
 ``required: true`` means every file has the field: it and every field above it are required,
 and no list or mapping lies between. Field metadata comes from ``meta()`` (``x-pac``); the
-description is the note.
+description is the note. A field that takes more than one shape (a line end: an id or a
+``{boundary, description}`` mapping) has ``type`` for the first and ``also`` for the others; a
+mapping's fields are listed below its path either way.
+
+Every object of a format may carry a tool's extension keys (``x-<tool>``, ADR 0003): the overlay's
+``extensions`` names their pattern, and a tool ignores keys that match it.
 """
 
 from __future__ import annotations
@@ -34,7 +39,7 @@ import yaml
 from pydantic import BaseModel
 from pydantic.fields import FieldInfo
 
-from .core import Composition, Quantity, Ref, _Dimension
+from .core import EXTENSION_KEY, Composition, Quantity, Ref, _Dimension
 from .documents import Document, formats
 
 OVERLAY_SCHEMA = "pac/format-overlay/0.1"
@@ -52,6 +57,7 @@ class _Shape:
     ref: bool = False  # a Ref is also accepted
     model: type[BaseModel] | None = None  # fields below, joined with "."
     item: Any = None  # the annotation of list items or mapping values, joined with "[*]"
+    also: tuple[_Shape, ...] = ()  # the other shapes a union takes
 
 
 def _dimension(extras: Sequence[Any]) -> str | None:
@@ -73,8 +79,13 @@ def _shape(annotation: Any, extras: Sequence[Any] = ()) -> _Shape:
         values = [s for s in shapes if s.type != "ref"]
         if not values:
             return shapes[0]
-        first = values[0]
-        return _Shape(first.type, first.dimension, any(s.ref or s.type == "ref" for s in shapes), first.model, first.item)
+        first, *others = values
+        also = [*first.also]
+        for other in others:
+            for shape in (other, *other.also):
+                if shape.type != first.type and all(shape.type != s.type for s in also):
+                    also.append(shape)
+        return _Shape(first.type, first.dimension, any(s.ref or s.type == "ref" for s in shapes), first.model, first.item, tuple(also))
     if origin is Literal:
         kinds = {type(v) for v in get_args(annotation)}
         return _Shape("bool" if kinds == {bool} else "number" if kinds <= {int, float} else "text")
@@ -143,6 +154,8 @@ class _Walker:
                 entry[key] = field[key]
         if kind:
             entry["type"] = kind
+        if shape.also:
+            entry["also"] = [s.type for s in shape.also if s.type]
         if kind == "quantity" and (shape.dimension or inherited.get("dimension")):
             entry["dimension"] = shape.dimension or inherited["dimension"]
         if kind == "id":
@@ -176,12 +189,13 @@ class _Walker:
     def below(self, path: str, shape: _Shape, required: bool, mode: str, inherited: dict[str, Any], seen: tuple[type, ...]) -> None:
         """The entries under ``path``: a nested model's fields, or the items of a list or mapping."""
         item_mode = "derived" if mode == "derived" else "value"
-        if shape.model is not None:
-            self.model(shape.model, path, required, item_mode, seen)
-        elif shape.item is not None:
-            item = _shape(shape.item)
-            self.entry(f"{path}[*]", item, mode=item_mode, inherited=inherited, field={})
-            self.below(f"{path}[*]", item, False, item_mode, inherited, seen)
+        for one in (shape, *shape.also):
+            if one.model is not None:
+                self.model(one.model, path, required and one is shape, item_mode, seen)
+            elif one.item is not None:
+                item = _shape(one.item)
+                self.entry(f"{path}[*]", item, mode=item_mode, inherited=inherited, field={})
+                self.below(f"{path}[*]", item, False, item_mode, inherited, seen)
 
 
 def _section(name: str, info: FieldInfo) -> dict[str, Any]:
@@ -211,6 +225,7 @@ def overlay(name: str, versions: Mapping[str, type[Document]]) -> dict[str, Any]
         "format": name,
         "documents": [name.replace("-", "_")],
         "schemas": [f"pac/{name}/{v}" for v in ordered],
+        "extensions": {"keys": EXTENSION_KEY, "note": "A tool's own data on any object (ADR 0003): ignore keys that match."},
         "sections": [_section(info.alias or n, info) for n, info in _own_fields(model).items()],
         "fields": walker.fields,
     }

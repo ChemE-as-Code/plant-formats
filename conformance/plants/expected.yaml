@@ -45,6 +45,14 @@ lists-crossfile:
   - {file: ds-x999.yaml, rule: pac.id-unresolved, line: 2}
 lists-0.2:
   - {file: line-list.yaml, rule: pac.id-unresolved, line: 5}
+  - {file: line-list.yaml, rule: pac.value-conflict, line: 6}
   - {file: special-item-list.yaml, rule: pac.id-unresolved, line: 5}
   - {file: instrument-list.yaml, rule: pac.id-unresolved, line: 2}
+  - {file: special-item-list-p02.yaml, rule: pac.id-unresolved, line: 2}
+  - {file: special-item-list-p02.yaml, rule: pac.id-unresolved, line: 2}
   - {file: equipment-list.yaml, rule: pac.value-conflict, line: 9}
+  - {file: equipment-list.yaml, rule: pac.value-conflict, line: 11}
+safety-extensions:
+  - {file: hazop.yaml, rule: pac.tag-unknown, line: 3}
+review-extensions:
+  - {file: review.yaml, rule: pac.object-unresolved, line: 7}

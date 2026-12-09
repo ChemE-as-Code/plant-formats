@@ -1,0 +1,4 @@
+schema: pac/special-item-list/0.1
+pid: [pid_p_02, pid_p_03]
+special_items:
+  - {id: si_vent_201, note: Drawn on P-02 only.}
