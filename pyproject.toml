@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "plant-formats"
-version = "0.2.0"
+version = "0.2.1"
 description = "Shared, standards-based file formats for chemical plants as code: core types, models, JSON Schema and a conformance suite"
 readme = "README.md"
 license = "Apache-2.0"

@@ -70,8 +70,8 @@ Unknown keys are refused. A field that holds a quantity may declare a **dimensio
 | `assumed` | The author's estimate or rule of thumb | `design-rule`, `estimate`, `literature` |
 | `calculated` | Computed by a tool from other values | `simulated`, `correlation` |
 
-Plant as Code 0.x writes `estimated`; it maps to `assumed` with origin `estimate`. (Open point: see
-the issue tracker.)
+Plant as Code 0.x writes `estimated`; it is read as `assumed` with origin `estimate`, with a
+warning, through every 1.x version, and never written (ADR 0002).
 
 ### Status
 
@@ -92,7 +92,8 @@ exponents, parentheses and annotations) and refuses anything else rather than gu
 - **Temperature**: `Cel` or `K` (or `[degF]`); a temperature difference is in `K`.
 - **Normal volume**: `m3{normal}`, e.g. `m3{normal}/h`.
 - **Legacy spellings** (`barg`, `bar(a)`, `°C`, `wt%`, `Nm3/h`, ...) are read with a warning
-  (`pac.unit-legacy`) that names the UCUM code to write. They are never written.
+  (`pac.unit-legacy`) that names the UCUM code to write, through every 1.x version. They are never
+  written (ADR 0002).
 
 ### Uncertainty
 
