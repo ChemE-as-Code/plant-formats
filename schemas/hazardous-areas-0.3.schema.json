@@ -209,7 +209,11 @@
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "description": "A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}.",
+          "x-pac": {
+            "mode": "value"
+          }
         },
         "min": {
           "anyOf": [
@@ -229,7 +233,11 @@
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "description": "A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}.",
+          "x-pac": {
+            "mode": "value"
+          }
         },
         "max": {
           "anyOf": [
@@ -249,7 +257,11 @@
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "description": "A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}.",
+          "x-pac": {
+            "mode": "value"
+          }
         },
         "basis": {
           "anyOf": [
@@ -711,7 +723,7 @@
             }
           ],
           "default": null,
-          "description": "Where, where the item does not say.",
+          "description": "Where, where the item does not say. A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}.",
           "x-pac": {
             "mode": "value"
           }

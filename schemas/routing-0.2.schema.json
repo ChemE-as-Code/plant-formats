@@ -85,7 +85,7 @@
           }
         },
         "levels": {
-          "$ref": "#/$defs/VectorQuantity",
+          "$ref": "#/$defs/Lengths",
           "x-dimension": "length"
         },
         "services": {
@@ -105,6 +105,169 @@
         "levels"
       ],
       "title": "Corridor",
+      "type": "object"
+    },
+    "Lengths": {
+      "additionalProperties": false,
+      "description": "A vector quantity: several numbers in one length unit, e.g. a point ``[x, y, z]``, a size\n``[length, width, height]`` or a box ``[x0, y0, x1, y1]``. Provenance and status work as for\nany quantity.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Lengths",
       "type": "object"
     },
     "LineIntent": {
@@ -376,7 +539,7 @@
         "tiers": {
           "anyOf": [
             {
-              "$ref": "#/$defs/VectorQuantity",
+              "$ref": "#/$defs/Lengths",
               "x-dimension": "length"
             },
             {
@@ -476,7 +639,7 @@
     },
     "Polyline": {
       "additionalProperties": false,
-      "description": "Points ``[[x, y], ...]`` or ``[[x, y, z], ...]`` in one unit: a road's or rack's axis, a\nroute.",
+      "description": "Points ``[[x, y], ...]`` or ``[[x, y, z], ...]`` in one length unit: a road's or rack's\naxis, a route.",
       "properties": {
         "value": {
           "anyOf": [
@@ -906,7 +1069,7 @@
           "title": "Name"
         },
         "box": {
-          "$ref": "#/$defs/VectorQuantity",
+          "$ref": "#/$defs/Lengths",
           "x-dimension": "length"
         }
       },
@@ -1138,7 +1301,7 @@
         "position": {
           "anyOf": [
             {
-              "$ref": "#/$defs/VectorQuantity",
+              "$ref": "#/$defs/Lengths",
               "x-dimension": "length"
             },
             {
@@ -1307,169 +1470,6 @@
         "distribution"
       ],
       "title": "Uncertainty",
-      "type": "object"
-    },
-    "VectorQuantity": {
-      "additionalProperties": false,
-      "description": "A vector quantity: several numbers in one unit, e.g. a point ``[x, y, z]``, a size\n``[length, width, height]`` or a box ``[x0, y0, x1, y1]`` (ADR 0004). Provenance, status and\nthe other fields work as for any quantity.",
-      "properties": {
-        "value": {
-          "anyOf": [
-            {
-              "items": {
-                "type": "number"
-              },
-              "type": "array"
-            },
-            {
-              "const": "TBD",
-              "type": "string"
-            }
-          ],
-          "title": "Value"
-        },
-        "unit": {
-          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
-          "title": "Unit",
-          "type": "string"
-        },
-        "provenance": {
-          "anyOf": [
-            {
-              "enum": [
-                "specified",
-                "given",
-                "assumed",
-                "calculated",
-                "estimated"
-              ],
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Provenance"
-        },
-        "status": {
-          "anyOf": [
-            {
-              "enum": [
-                "draft",
-                "checked",
-                "released"
-              ],
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Status"
-        },
-        "origin": {
-          "anyOf": [
-            {
-              "enum": [
-                "measured",
-                "vendor",
-                "literature",
-                "design-rule",
-                "estimate",
-                "simulated",
-                "correlation"
-              ],
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Origin"
-        },
-        "source": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Citation, document or ref the value comes from.",
-          "title": "Source"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Description"
-        },
-        "uncertainty": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Uncertainty"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "scope": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
-          "title": "Scope"
-        },
-        "range": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Range"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "case": {
-          "anyOf": [
-            {
-              "pattern": "^[a-z][a-z0-9_]*$",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "The operating or design case the value belongs to.",
-          "title": "Case"
-        }
-      },
-      "required": [
-        "value",
-        "unit"
-      ],
-      "title": "VectorQuantity",
       "type": "object"
     },
     "Vent": {

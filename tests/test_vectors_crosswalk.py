@@ -8,7 +8,7 @@ from pydantic import BaseModel, ValidationError
 
 from plant_formats import core, layout
 from plant_formats.core import Quantity, VectorQuantity, vector
-from plant_formats.lists import CROSSWALK, Datasheet, EquipmentList, _same
+from plant_formats.lists import CROSSWALK, TOLERANCE, Datasheet, EquipmentList, _agrees
 from plant_formats.validate import validate_text
 
 HA = """\
@@ -27,8 +27,16 @@ def _rules(text: str) -> list[tuple[str, str]]:
 
 
 def test_the_layout_vector_types_are_the_core_ones() -> None:
-    assert layout.Lengths is core.VectorQuantity
-    assert layout.Point3 is core.Point3 and layout.Path3 is core.Path3
+    """The layout keeps its own name, so its published schemas keep their ``$defs``."""
+    assert issubclass(layout.Lengths, core.VectorQuantity)
+    assert layout.Path3 is core.Path3 and layout.Polyline is core.Polyline
+
+
+def test_a_point_has_its_coordinates() -> None:
+    point = VectorQuantity(value=[3, 2, 12], unit="m")
+    assert (point.x, point.y, point.z) == (3, 2, 12)
+    with pytest.raises(ValueError, match="three numbers"):
+        _ = VectorQuantity(value=[1, 2], unit="m").z
 
 
 def test_a_vector_quantity_checks_its_dimension_and_count() -> None:
@@ -66,26 +74,48 @@ def test_a_point_in_the_new_spelling_needs_a_provenance_like_any_quantity() -> N
     assert _rules(_without_provenance("0.3", "{value: [3, 2, 12], unit: m, provenance: given}")) == []
     # 0.2 could not write one: no provenance is asked of a point in its spelling
     assert _rules(_without_provenance("0.2", "{x: 3, y: 2, z: 12, unit: m}")) == [("warning", "pac.value-legacy")]
+    # a 0.3 file asks it of every point, whatever its spelling
+    assert _rules(_without_provenance("0.3", "{x: 3, y: 2, z: 12, unit: m}")) == [
+        ("warning", "pac.value-legacy"),
+        ("error", "pac.provenance-missing"),
+    ]
 
 
 @pytest.mark.parametrize(
-    ("a", "b", "same"),
+    ("listed", "written", "relation", "agrees"),
     [
-        ({"value": 10.0, "unit": "bar{g}"}, {"value": 11.01325, "unit": "bar{a}"}, True),
-        ({"value": 10.0, "unit": "bar{g}"}, {"value": 10.0, "unit": "bar{a}"}, False),
-        ({"value": 200.0, "unit": "Cel"}, {"value": 473.15, "unit": "K"}, True),
-        ({"value": 1.2, "unit": "m"}, {"value": 1200.0, "unit": "mm"}, True),
-        ({"value": "TBD", "unit": "m", "status": "draft"}, {"value": 1.0, "unit": "m"}, True),
+        ({"value": 10.0, "unit": "bar{g}"}, {"value": 11.01325, "unit": "bar{a}"}, "equal", True),
+        ({"value": 10.0, "unit": "bar{g}"}, {"value": 11.013, "unit": "bar{a}"}, "equal", True),  # rounded
+        ({"value": 10.0, "unit": "bar{g}"}, {"value": 10.0, "unit": "bar{a}"}, "equal", False),
+        ({"value": 200.0, "unit": "Cel"}, {"value": 473.15, "unit": "K"}, "equal", True),
+        ({"value": 1.2, "unit": "m"}, {"value": 1200.0, "unit": "mm"}, "equal", True),
+        ({"value": "TBD", "unit": "m", "status": "draft"}, {"value": 1.0, "unit": "m"}, "equal", True),
+        # a datasheet's rating may exceed the design envelope, never fall inside it
+        ({"value": 10.0, "unit": "bar{g}"}, {"value": 16.0, "unit": "bar{g}"}, "upper", True),
+        ({"value": 10.0, "unit": "bar{g}"}, {"value": 8.0, "unit": "bar{g}"}, "upper", False),
+        ({"value": -40.0, "unit": "Cel"}, {"value": -46.0, "unit": "Cel"}, "lower", True),
+        ({"value": -40.0, "unit": "Cel"}, {"value": -20.0, "unit": "Cel"}, "lower", False),
     ],
 )
-def test_values_are_compared_in_a_common_unit(a: dict, b: dict, same: bool) -> None:
-    assert _same(Quantity.model_validate(a), Quantity.model_validate(b)) is same
+def test_values_are_compared_in_a_common_unit(listed: dict, written: dict, relation: str, agrees: bool) -> None:
+    assert _agrees(Quantity.model_validate(listed), Quantity.model_validate(written), relation) is agrees
+
+
+def test_materials_compare_without_case_and_spacing() -> None:
+    assert _agrees("SS 316", " ss  316 ")
+    assert not _agrees("SS316", "SS304")
+    assert TOLERANCE == 0.005
+
+
+def test_a_03_point_in_a_02_file_is_reported() -> None:
+    assert _rules(HA.format(version="0.2", point="{value: [3, 2, 12], unit: m}")) == [("warning", "pac.schema-version")]
 
 
 def test_every_crosswalk_path_is_a_field_of_both_models() -> None:
     item = EquipmentList.model_fields["equipment"].annotation.__args__[0]  # type: ignore[union-attr]
     mechanical = Datasheet.model_fields["mechanical"].annotation.__args__[0]  # type: ignore[union-attr]
-    for list_steps, sheet_steps in CROSSWALK:
+    for list_steps, sheet_steps, relation in CROSSWALK:
+        assert relation in ("equal", "upper", "lower")
         for model, steps in ((item, list_steps), (mechanical, sheet_steps)):
             for step in steps:
                 field = model.model_fields[step]

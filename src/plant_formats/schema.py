@@ -13,7 +13,7 @@ from typing import Any
 
 from pydantic import BaseModel, TypeAdapter
 
-from .core import Composition, Quantity, Range, Ref, Uncertainty
+from .core import Composition, Quantity, Range, Ref, Uncertainty, VectorQuantity
 from .documents import formats
 
 BASE_URL = "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/"
@@ -21,6 +21,7 @@ DIALECT = "https://json-schema.org/draft/2020-12/schema"
 
 CORE_TYPES: dict[str, type[BaseModel]] = {
     "Quantity": Quantity,
+    "VectorQuantity": VectorQuantity,
     "Composition": Composition,
     "Ref": Ref,
     "Uncertainty": Uncertainty,

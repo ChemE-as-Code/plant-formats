@@ -1,0 +1,8 @@
+schema: pac/datasheet/0.3
+provenance: specified
+equipment: eq_v102
+mechanical:
+  design:
+    upper limit design pressure: {value: 8, unit: "bar{g}"}
+    upper limit design temperature: {ref: "equipment_list#equipment[eq_v101].UpperLimitDesignTemperature"}
+    material: ' cs '

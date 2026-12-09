@@ -45,7 +45,7 @@ fields:
   - {path: 'sources_of_release[*].grade_of_release', standard: IEC 60079-10-1 concepts, type: text, mode: value}
   - {path: 'sources_of_release[*].item', type: text, mode: value, note: The equipment or line tag the release comes from.}
   - {path: 'sources_of_release[*].nozzle', type: text, mode: value, note: A nozzle of the item.}
-  - {path: 'sources_of_release[*].point', type: quantity, dimension: length, mode: value, note: 'Where, where the item does not say.'}
+  - {path: 'sources_of_release[*].point', type: quantity, dimension: length, mode: value, note: 'Where, where the item does not say. A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}.'}
   - {path: 'sources_of_release[*].room', type: text, mode: value, note: The building's room id.}
   - {path: 'sources_of_release[*].type', type: text, mode: value}
   - {path: 'sources_of_release[*].ventilation', standard: IEC 60079-10-1 concepts, type: mapping, mode: value}
@@ -62,9 +62,9 @@ fields:
   - {path: 'sources_of_release[*].extent[*].below', type: quantity, dimension: length, mode: value}
   - {path: 'sources_of_release[*].extent[*].to_floor', type: bool, mode: value}
   - {path: 'sources_of_release[*].extent[*].distance', type: quantity, dimension: length, mode: value}
-  - {path: 'sources_of_release[*].extent[*].centre', type: quantity, dimension: length, mode: value}
-  - {path: 'sources_of_release[*].extent[*].min', type: quantity, dimension: length, mode: value}
-  - {path: 'sources_of_release[*].extent[*].max', type: quantity, dimension: length, mode: value}
+  - {path: 'sources_of_release[*].extent[*].centre', type: quantity, dimension: length, mode: value, note: 'A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}.'}
+  - {path: 'sources_of_release[*].extent[*].min', type: quantity, dimension: length, mode: value, note: 'A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}.'}
+  - {path: 'sources_of_release[*].extent[*].max', type: quantity, dimension: length, mode: value, note: 'A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}.'}
   - {path: 'sources_of_release[*].extent[*].basis', type: text, mode: value, note: 'Where the extent comes from: a calculation, a table, a code''s figure.'}
   - {path: 'sources_of_release[*].status', type: text, mode: value}
   - {path: 'sources_of_release[*].note', type: text, mode: value}
@@ -85,9 +85,9 @@ fields:
   - {path: 'zones[*].box.below', type: quantity, dimension: length, mode: value}
   - {path: 'zones[*].box.to_floor', type: bool, mode: value}
   - {path: 'zones[*].box.distance', type: quantity, dimension: length, mode: value}
-  - {path: 'zones[*].box.centre', type: quantity, dimension: length, mode: value}
-  - {path: 'zones[*].box.min', type: quantity, dimension: length, mode: value}
-  - {path: 'zones[*].box.max', type: quantity, dimension: length, mode: value}
+  - {path: 'zones[*].box.centre', type: quantity, dimension: length, mode: value, note: 'A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}.'}
+  - {path: 'zones[*].box.min', type: quantity, dimension: length, mode: value, note: 'A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}.'}
+  - {path: 'zones[*].box.max', type: quantity, dimension: length, mode: value, note: 'A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}.'}
   - {path: 'zones[*].box.basis', type: text, mode: value, note: 'Where the extent comes from: a calculation, a table, a code''s figure.'}
   - {path: 'zones[*].sources', type: list, mode: value}
   - path: zones[*].sources[*]

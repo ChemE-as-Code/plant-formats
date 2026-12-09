@@ -193,7 +193,7 @@
           "title": "Name"
         },
         "box": {
-          "$ref": "#/$defs/VectorQuantity",
+          "$ref": "#/$defs/Lengths",
           "x-dimension": "length"
         },
         "kind": {
@@ -305,7 +305,7 @@
           "title": "Use"
         },
         "origin": {
-          "$ref": "#/$defs/VectorQuantity",
+          "$ref": "#/$defs/Lengths",
           "x-dimension": "length"
         },
         "rotation": {
@@ -850,7 +850,7 @@
       },
       "properties": {
         "x": {
-          "$ref": "#/$defs/VectorQuantity",
+          "$ref": "#/$defs/Lengths",
           "description": "Column lines along x, as offsets from the origin.",
           "x-dimension": "length",
           "x-pac": {
@@ -858,7 +858,7 @@
           }
         },
         "y": {
-          "$ref": "#/$defs/VectorQuantity",
+          "$ref": "#/$defs/Lengths",
           "description": "Column lines along y, as offsets from the origin.",
           "x-dimension": "length",
           "x-pac": {
@@ -1002,7 +1002,7 @@
           "title": "Block"
         },
         "position": {
-          "$ref": "#/$defs/VectorQuantity",
+          "$ref": "#/$defs/Lengths",
           "x-dimension": "length"
         },
         "rotation": {
@@ -1041,7 +1041,7 @@
         "size": {
           "anyOf": [
             {
-              "$ref": "#/$defs/VectorQuantity",
+              "$ref": "#/$defs/Lengths",
               "x-dimension": "length"
             },
             {
@@ -1346,7 +1346,7 @@
         "at": {
           "anyOf": [
             {
-              "$ref": "#/$defs/VectorQuantity",
+              "$ref": "#/$defs/Lengths",
               "x-dimension": "length"
             },
             {
@@ -1384,6 +1384,169 @@
         "to"
       ],
       "title": "Ladder",
+      "type": "object"
+    },
+    "Lengths": {
+      "additionalProperties": false,
+      "description": "A vector quantity: several numbers in one length unit, e.g. a point ``[x, y, z]``, a size\n``[length, width, height]`` or a box ``[x0, y0, x1, y1]``. Provenance and status work as for\nany quantity.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Lengths",
       "type": "object"
     },
     "Level": {
@@ -1499,7 +1662,7 @@
         "extent": {
           "anyOf": [
             {
-              "$ref": "#/$defs/VectorQuantity",
+              "$ref": "#/$defs/Lengths",
               "x-dimension": "length"
             },
             {
@@ -1753,7 +1916,7 @@
     },
     "Polyline": {
       "additionalProperties": false,
-      "description": "Points ``[[x, y], ...]`` or ``[[x, y, z], ...]`` in one unit: a road's or rack's axis, a\nroute.",
+      "description": "Points ``[[x, y], ...]`` or ``[[x, y, z], ...]`` in one length unit: a road's or rack's\naxis, a route.",
       "properties": {
         "value": {
           "anyOf": [
@@ -2164,7 +2327,7 @@
           "x-dimension": "length"
         },
         "tiers": {
-          "$ref": "#/$defs/VectorQuantity",
+          "$ref": "#/$defs/Lengths",
           "description": "Top of steel of each tier.",
           "x-dimension": "length",
           "x-pac": {
@@ -2446,7 +2609,7 @@
         "box": {
           "anyOf": [
             {
-              "$ref": "#/$defs/VectorQuantity",
+              "$ref": "#/$defs/Lengths",
               "x-dimension": "length"
             },
             {
@@ -2765,15 +2928,15 @@
           "title": "Name"
         },
         "origin": {
-          "$ref": "#/$defs/VectorQuantity",
+          "$ref": "#/$defs/Lengths",
           "x-dimension": "length"
         },
         "spans_x": {
-          "$ref": "#/$defs/VectorQuantity",
+          "$ref": "#/$defs/Lengths",
           "x-dimension": "length"
         },
         "spans_y": {
-          "$ref": "#/$defs/VectorQuantity",
+          "$ref": "#/$defs/Lengths",
           "x-dimension": "length"
         },
         "levels": {
@@ -2974,169 +3137,6 @@
       "title": "Uncertainty",
       "type": "object"
     },
-    "VectorQuantity": {
-      "additionalProperties": false,
-      "description": "A vector quantity: several numbers in one unit, e.g. a point ``[x, y, z]``, a size\n``[length, width, height]`` or a box ``[x0, y0, x1, y1]`` (ADR 0004). Provenance, status and\nthe other fields work as for any quantity.",
-      "properties": {
-        "value": {
-          "anyOf": [
-            {
-              "items": {
-                "type": "number"
-              },
-              "type": "array"
-            },
-            {
-              "const": "TBD",
-              "type": "string"
-            }
-          ],
-          "title": "Value"
-        },
-        "unit": {
-          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
-          "title": "Unit",
-          "type": "string"
-        },
-        "provenance": {
-          "anyOf": [
-            {
-              "enum": [
-                "specified",
-                "given",
-                "assumed",
-                "calculated",
-                "estimated"
-              ],
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Provenance"
-        },
-        "status": {
-          "anyOf": [
-            {
-              "enum": [
-                "draft",
-                "checked",
-                "released"
-              ],
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Status"
-        },
-        "origin": {
-          "anyOf": [
-            {
-              "enum": [
-                "measured",
-                "vendor",
-                "literature",
-                "design-rule",
-                "estimate",
-                "simulated",
-                "correlation"
-              ],
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Origin"
-        },
-        "source": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Citation, document or ref the value comes from.",
-          "title": "Source"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Description"
-        },
-        "uncertainty": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Uncertainty"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "scope": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
-          "title": "Scope"
-        },
-        "range": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Range"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "case": {
-          "anyOf": [
-            {
-              "pattern": "^[a-z][a-z0-9_]*$",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "The operating or design case the value belongs to.",
-          "title": "Case"
-        }
-      },
-      "required": [
-        "value",
-        "unit"
-      ],
-      "title": "VectorQuantity",
-      "type": "object"
-    },
     "Zone": {
       "additionalProperties": false,
       "description": "A volume: a box, a sphere or a vertical cylinder, or (``sources``) one a tool sizes from\nits release sources. Hazardous-area classification itself is the safety family's format.",
@@ -3249,7 +3249,7 @@
         "box": {
           "anyOf": [
             {
-              "$ref": "#/$defs/VectorQuantity",
+              "$ref": "#/$defs/Lengths",
               "x-dimension": "length"
             },
             {
@@ -3261,7 +3261,7 @@
         "centre": {
           "anyOf": [
             {
-              "$ref": "#/$defs/VectorQuantity",
+              "$ref": "#/$defs/Lengths",
               "x-dimension": "length"
             },
             {

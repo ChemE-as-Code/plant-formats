@@ -14,7 +14,15 @@ from typing import Any
 import yaml
 from pydantic import BaseModel, ValidationError
 
-from .core import LEGACY_PROVENANCE, TBD, Composition, Quantity, without_extensions
+from .core import (
+    LEGACY_PROVENANCE,
+    TBD,
+    Composition,
+    LegacyPoint,
+    Quantity,
+    VectorQuantity,
+    without_extensions,
+)
 from .documents import UnknownFormat, model_for
 from .findings import Finding, Level
 from .units import legacy_replacement
@@ -103,15 +111,20 @@ def _walk(node: Any, path: Path, provenance: str | None, status: str | None) -> 
 
 
 def _quantity_rules(
-    value: Quantity | Composition, provenance: str | None, status: str | None, file: str, path: Path, line: int, ids: tuple[str, ...], level: Level
+    value: Quantity | Composition,
+    provenance: str | None,
+    status: str | None,
+    file: str,
+    path: Path,
+    line: int,
+    ids: tuple[str, ...],
+    level: Level,
+    ask_provenance: bool = True,
 ) -> list[Finding]:
     """The rules that need a quantity's context: inherited provenance and status, legacy units."""
     where = ".".join(map(str, path))
     findings = []
-    legacy_point = type(value).__name__ == "LegacyPoint"
-    if legacy_point:
-        findings.append(Finding(file, line, "warning", "pac.value-legacy", f"{where}: a point spelled {{x, y, z, unit}}, as before ADR 0004", f"write {{value: {list(value.value)}, unit: {value.unit!r}}}", ids, path))
-    if provenance is None and not legacy_point:
+    if provenance is None and ask_provenance:
         findings.append(Finding(file, line, level, "pac.provenance-missing", f"{where}: no provenance, here or in an enclosing object", "state specified, given, assumed or calculated", ids, path))
     if isinstance(value, Quantity):
         if value.value == TBD and status not in (None, "draft"):
@@ -146,9 +159,24 @@ def _legacy_provenance_findings(data: Any, file: str, lines: dict[Path, int]) ->
 def _context_findings(model: BaseModel, file: str, data: Any, lines: dict[Path, int]) -> list[Finding]:
     # A tool's extension is its own business: no legacy word in one is reported.
     findings = _legacy_provenance_findings(without_extensions(data, model), file, lines)
+    # A point in the spelling before ADR 0004 (``pac/hazardous-areas/0.2``): a 0.2 file could
+    # not write its provenance, so none is asked of it there; a 0.3 file asks it of every point.
+    old_points = data.get("schema") in _OLD_POINT_SCHEMAS
     for path, value, provenance, status in _walk(model, (), None, None):
-        findings += _quantity_rules(value, provenance, status, file, path, line_of(path, lines), _ids(path, data), "error")
+        line, ids = line_of(path, lines), _ids(path, data)
+        where = ".".join(map(str, path))
+        legacy = isinstance(value, LegacyPoint)
+        if legacy:
+            findings.append(Finding(file, line, "warning", "pac.value-legacy", f"{where}: a point spelled {{x, y, z, unit}}, as before ADR 0004", f"write {{value: {list(value.value)}, unit: {value.unit!r}}}", ids, path))
+        elif old_points and isinstance(value, VectorQuantity):
+            findings.append(Finding(file, line, "warning", "pac.schema-version", f"{where}: a point in 0.3's spelling in a {data['schema']} file, which a 0.2 reader refuses", f"write schema: {_OLD_POINT_SCHEMAS[data['schema']]}, or the point as {{x, y, z, unit}}", ids, path))
+        findings += _quantity_rules(value, provenance, status, file, path, line, ids, "error", ask_provenance=not (legacy and old_points))
     return findings
+
+
+#: The formats that spelled a point ``{x, y, z, unit}``, and the version that spells it as a vector
+#: quantity (ADR 0004).
+_OLD_POINT_SCHEMAS = {"pac/hazardous-areas/0.2": "pac/hazardous-areas/0.3"}
 
 
 def raw_quantity_findings(data: Any, lines: dict[Path, int], file: str) -> list[Finding]:

@@ -13,3 +13,9 @@ equipment:
     type: CentrifugalPump
     UpperLimitDesignPressure: {value: 16, unit: "bar{g}"}
     MaterialOfConstructionCode: SS316
+  - id: eq_v102
+    TagName: V-102
+    type: Vessel
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: CS

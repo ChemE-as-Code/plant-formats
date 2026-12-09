@@ -326,10 +326,35 @@ class VectorQuantity(Quantity):
             raise ValueError("every number of a vector must be finite")
         return self
 
+    def _component(self, i: int, name: str) -> float:
+        if not (isinstance(self.value, list) and len(self.value) == 3):
+            raise ValueError(f"{name} is a coordinate of a point of three numbers, not of {self.value!r}")
+        return self.value[i]
+
+    @property
+    def x(self) -> float:
+        """A point's first coordinate (east), in ``unit``."""
+        return self._component(0, "x")
+
+    @property
+    def y(self) -> float:
+        """A point's second coordinate (north), in ``unit``."""
+        return self._component(1, "y")
+
+    @property
+    def z(self) -> float:
+        """A point's third coordinate (up), in ``unit``."""
+        return self._component(2, "z")
+
+
+class LegacyPoint(VectorQuantity):
+    """A point read from the spelling before ADR 0004, ``{x, y, z, unit}``. It is a vector
+    quantity like any other; the validator reports the spelling (``pac.value-legacy``)."""
+
 
 class Polyline(Quantity):
-    """Points ``[[x, y], ...]`` or ``[[x, y, z], ...]`` in one unit: a road's or rack's axis, a
-    route."""
+    """Points ``[[x, y], ...]`` or ``[[x, y, z], ...]`` in one length unit: a road's or rack's
+    axis, a route."""
 
     value: list[list[float]] | Literal["TBD"]  # type: ignore[assignment]
 

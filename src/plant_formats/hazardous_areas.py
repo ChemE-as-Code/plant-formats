@@ -1,4 +1,4 @@
-"""``pac/hazardous-areas/0.2``: a plant's hazardous area classification.
+"""``pac/hazardous-areas/0.3``: a plant's hazardous area classification (it reads 0.2).
 
 After IEC 60079-10-1 (gas and vapour: sources of release, grade of release, ventilation, zones 0,
 1, 2 and their extent) and IEC 60079-10-2 (combustible dust: zones 20, 21, 22); names only. The
@@ -24,7 +24,7 @@ from typing import Annotated, Any, Literal
 from pydantic import Field, WrapValidator, model_validator
 
 from . import units
-from .core import Id, Point3, Ref, Status, Strict, VectorQuantity, meta, quantity
+from .core import Id, LegacyPoint, Point3, Ref, Status, Strict, meta, quantity
 from .documents import Document
 from .safety import Tag, known, unique
 
@@ -41,17 +41,12 @@ class LegacyPosition(Strict):
     unit: str = Field(description="A UCUM length unit.")
 
 
-class LegacyPoint(VectorQuantity):
-    """A point read from 0.2's spelling. It is a vector quantity like any other; the validator
-    reports its spelling, and does not ask it for a provenance 0.2 could not write."""
-
-
 def _position(value: Any, handler: Any) -> Any:
     if isinstance(value, dict) and "value" not in value and {"x", "y", "z", "unit"} <= set(value):
         old = LegacyPosition.model_validate(value)
         point = LegacyPoint(value=[old.x, old.y, old.z], unit=old.unit)
         try:
-            units.check(units.legacy_replacement(point.unit) or point.unit, "length")
+            units.check(point.unit, "length")
         except units.UnitError as exc:
             raise ValueError(str(exc)) from None
         return point
@@ -59,9 +54,13 @@ def _position(value: Any, handler: Any) -> Any:
 
 
 #: A point in the plant frame (x east, y north, z up): ``{value: [190, 114, 8], unit: m}``, a vector
-#: quantity as in the layout (ADR 0004). 0.2's ``{x, y, z, unit}`` is still read.
+#: quantity as in the layout (ADR 0004). 0.2's ``{x, y, z, unit}`` is still read. Until 0.3 this
+#: was a class with fields ``x``, ``y``, ``z``, ``unit``; a point now has ``x``, ``y``, ``z`` as
+#: properties and ``value`` and ``unit`` as fields.
 Position = Annotated[Point3, WrapValidator(_position, json_schema_input_type=Point3 | LegacyPosition)]
 
+
+_POSITION = "A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}."
 
 _SHAPE_FIELDS: dict[str, tuple[set[str], set[str]]] = {
     # required, allowed
@@ -87,9 +86,9 @@ class Extent(Strict):
     below: quantity("length") | None = None  # type: ignore[valid-type]
     to_floor: bool | None = None
     distance: quantity("length") | None = None  # type: ignore[valid-type]
-    centre: Position | None = None
-    min: Position | None = None
-    max: Position | None = None
+    centre: Position | None = meta(default=None, description=_POSITION)
+    min: Position | None = meta(default=None, description=_POSITION)
+    max: Position | None = meta(default=None, description=_POSITION)
     basis: str | None = meta(default=None, description="Where the extent comes from: a calculation, a table, a code's figure.")
 
     @model_validator(mode="after")
@@ -161,7 +160,7 @@ class SourceOfRelease(Strict):
     grade_of_release: Literal["continuous", "primary", "secondary"] = meta(standard=_IEC60079_10_1)
     item: Tag | None = meta(default=None, description="The equipment or line tag the release comes from.")
     nozzle: str | None = meta(default=None, description="A nozzle of the item.")
-    point: Position | None = meta(default=None, description="Where, where the item does not say.")
+    point: Position | None = meta(default=None, description=f"Where, where the item does not say. {_POSITION}")
     room: str | None = meta(default=None, description="The building's room id.")
     type: SourceType | None = None
     ventilation: Ventilation | None = meta(default=None, standard=_IEC60079_10_1)

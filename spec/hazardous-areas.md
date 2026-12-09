@@ -26,9 +26,10 @@ Renamed from 0.1 (no unit in a key name): `layer_mm` → `layer` (a length); the
 
 Changed in 0.3 (ADR 0004): a position is a vector quantity, `{value: [190, 114, 8], unit: m}`, as
 in the layout, where 0.2 wrote `{x: 190, y: 114, z: 8, unit: m}`. The 0.2 spelling is still read,
-in a file of either version, with a `pac.value-legacy` warning naming the new spelling; such a
-point is not asked for a provenance, which 0.2 could not write. A point in the new spelling
-takes its provenance from the document, or states its own.
+in a file of either version, with a `pac.value-legacy` warning naming the new spelling. In a 0.2
+file such a point is not asked for a provenance, which 0.2 could not write; in a 0.3 file every
+point takes its provenance from the document or states its own, whatever its spelling. A point in
+0.3's spelling in a 0.2 file is read with a `pac.schema-version` warning: a 0.2 reader refuses it.
 
 Rules: ids are unique in each list; a source's and a zone's substance, and a zone's sources, are
 entries of the document; zones 0, 1, 2 are for flammable gases and liquids, 20, 21, 22 for

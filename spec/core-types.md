@@ -214,3 +214,4 @@ reason, is a deviation.
 | `pac.tbd-not-draft` | error | `TBD` in a value that is checked or released |
 | `pac.unit-legacy` | warning | A pre-UCUM unit spelling |
 | `pac.value-legacy` | warning | A value written in an older spelling the format still reads, e.g. a point `{x, y, z, unit}` (ADR 0004) |
+| `pac.schema-version` | warning | A value written in a newer version's spelling than the file's `schema:` names, which a reader of that version refuses |

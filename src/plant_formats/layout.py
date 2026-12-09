@@ -28,25 +28,20 @@ from pydantic import AfterValidator, Field, model_validator
 
 from . import units
 from .core import (
-    Box2,
-    Box3,
     Id,
     Path3,
-    Point,
-    Point3,
     Polyline,
     Provenance,
     Quantity,
     Ref,
     Status,
     Strict,
+    VectorQuantity,
+    _count_check,
     _Dimension,
     _dimension_check,
-    Size3,
-    VectorQuantity,
     meta,
     quantity,
-    vector,
 )
 from .documents import Document
 from .findings import Finding
@@ -56,13 +51,16 @@ from .yamlio import Path, line_of
 # Geometry types
 
 
-#: The vector quantity, now a core type (ADR 0004); the layout's names stay.
-Lengths = VectorQuantity
+class Lengths(VectorQuantity):
+    """A vector quantity: several numbers in one length unit, e.g. a point ``[x, y, z]``, a size
+    ``[length, width, height]`` or a box ``[x0, y0, x1, y1]``. Provenance and status work as for
+    any quantity."""
 
 
 def lengths(*counts: int, what: str = "the vector") -> Any:
-    """A ``Lengths`` type with ``counts`` numbers (any number when empty), in a length unit."""
-    return vector("length", *counts, what=what)
+    """A ``Lengths`` type with ``counts`` numbers (any number when empty), in a length unit: the
+    core ``VectorQuantity`` (ADR 0004) under the name the layout's published schemas use."""
+    return Annotated[Lengths, AfterValidator(_dimension_check("length")), AfterValidator(_count_check(counts, what)), _Dimension("length")]
 
 
 ANGLE_UNITS = ("deg", "rad")
@@ -78,6 +76,11 @@ def _angle_check(q: Quantity) -> Quantity:
 Angle = Annotated[Quantity, AfterValidator(_angle_check), _Dimension("dimensionless")]
 
 Length = quantity("length")
+Point = lengths(2, 3, what="a point")
+Point3 = lengths(3, what="a point [x, y, z]")
+Box2 = lengths(4, what="a plan box [x0, y0, x1, y1]")
+Box3 = lengths(6, what="a box [x0, y0, z0, x1, y1, z1]")
+Size3 = lengths(3, what="a size [length, width, height]")
 
 
 def to_m(q: Quantity) -> float:

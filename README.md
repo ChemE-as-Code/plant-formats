@@ -43,7 +43,7 @@ BCF 3.0 for reviews and UCUM for units. Where no standard has a word, the format
 | Safety | `pac/hazop/0.3`: one linked scenario model; HAZOP, LOPA and bow-tie views generated | IEC 61882, LOPA, IEC 61511 | [hazop](spec/hazop.md) |
 | | `pac/cause-effect/0.4` | IEC 61511 | [cause and effect](spec/cause-effect.md) |
 | | `pac/relief-cases/0.2` | API 520 / 521 / 526 | [relief cases](spec/relief-cases.md) |
-| | `pac/hazardous-areas/0.2` | IEC 60079-10-1 | [hazardous areas](spec/hazardous-areas.md) |
+| | `pac/hazardous-areas/0.3` | IEC 60079-10-1 | [hazardous areas](spec/hazardous-areas.md) |
 | Layout and 3D | `pac/layout-requirements/0.3`, `pac/layout-concept/0.3`, `pac/routing/0.2` | IFC 4.3 classes | [layout concept](spec/layout-concept.md) |
 | | IFCX files with IFC 4.3 classes and the declared `pac::` namespace 0.9 | IFC 4.3, IFCX | [IFCX](spec/ifcx.md) |
 

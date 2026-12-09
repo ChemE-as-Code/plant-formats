@@ -1,0 +1,35 @@
+type: VectorQuantity
+cases:
+  - name: a point in metres
+    data: {value: [45, 30, 0], unit: m, provenance: specified}
+    dimension: length
+    count: [3]
+    valid: true
+  - name: any number of values without a count
+    data: {value: [1.0, 2.0, 3.5, 4.0], unit: kg/h, provenance: given}
+    dimension: mass_flow
+    valid: true
+  - name: TBD while a draft
+    data: {value: TBD, unit: m, status: draft}
+    dimension: length
+    count: [3]
+    valid: true
+  - name: unit of the wrong dimension
+    data: {value: [1, 2, 3], unit: s, provenance: given}
+    dimension: length
+    count: [3]
+    valid: false
+  - name: wrong number of values
+    data: {value: [1, 2], unit: m, provenance: given}
+    dimension: length
+    count: [3]
+    valid: false
+  - name: a value that is not finite
+    data: {value: [1, .nan, 3], unit: m, provenance: given}
+    dimension: length
+    count: [3]
+    valid: false
+  - name: a single number where a list is needed
+    data: {value: 3, unit: m, provenance: given}
+    dimension: length
+    valid: false
