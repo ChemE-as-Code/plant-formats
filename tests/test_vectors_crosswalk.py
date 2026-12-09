@@ -8,7 +8,14 @@ from pydantic import BaseModel, ValidationError
 
 from plant_formats import core, layout
 from plant_formats.core import Quantity, VectorQuantity, vector
-from plant_formats.lists import CROSSWALK, TOLERANCE, Datasheet, EquipmentList, _agrees
+from plant_formats.lists import (
+    CROSSWALK,
+    TEMPERATURE_TOLERANCE,
+    TOLERANCE,
+    Datasheet,
+    EquipmentList,
+    _agrees,
+)
 from plant_formats.validate import validate_text
 
 HA = """\
@@ -57,7 +64,7 @@ def test_a_vector_quantity_checks_its_dimension_and_count() -> None:
 def test_a_point_is_a_vector_quantity_and_the_old_spelling_reads_with_a_warning() -> None:
     assert _rules(HA.format(version="0.3", point="{value: [3, 2, 12], unit: m}")) == []
     old = _rules(HA.format(version="0.2", point="{x: 3, y: 2, z: 12, unit: m}"))
-    assert old == [("warning", "pac.value-legacy")]
+    assert old == []  # the 0.2 file's own spelling
     # the old spelling is read in a 0.3 file too, and still checked for a length unit
     assert _rules(HA.format(version="0.3", point="{x: 3, y: 2, z: 12, unit: m}")) == [("warning", "pac.value-legacy")]
     assert ("error", "pac.value-invalid") in _rules(HA.format(version="0.3", point="{x: 3, y: 2, z: 12, unit: s}"))
@@ -72,8 +79,8 @@ def _without_provenance(version: str, point: str) -> str:
 def test_a_point_in_the_new_spelling_needs_a_provenance_like_any_quantity() -> None:
     assert _rules(_without_provenance("0.3", "{value: [3, 2, 12], unit: m}")) == [("error", "pac.provenance-missing")]
     assert _rules(_without_provenance("0.3", "{value: [3, 2, 12], unit: m, provenance: given}")) == []
-    # 0.2 could not write one: no provenance is asked of a point in its spelling
-    assert _rules(_without_provenance("0.2", "{x: 3, y: 2, z: 12, unit: m}")) == [("warning", "pac.value-legacy")]
+    # 0.2 could not write one: no provenance is asked of a point in its spelling, nor a warning
+    assert _rules(_without_provenance("0.2", "{x: 3, y: 2, z: 12, unit: m}")) == []
     # a 0.3 file asks it of every point, whatever its spelling
     assert _rules(_without_provenance("0.3", "{x: 3, y: 2, z: 12, unit: m}")) == [
         ("warning", "pac.value-legacy"),
@@ -95,16 +102,60 @@ def test_a_point_in_the_new_spelling_needs_a_provenance_like_any_quantity() -> N
         ({"value": 10.0, "unit": "bar{g}"}, {"value": 8.0, "unit": "bar{g}"}, "upper", False),
         ({"value": -40.0, "unit": "Cel"}, {"value": -46.0, "unit": "Cel"}, "lower", True),
         ({"value": -40.0, "unit": "Cel"}, {"value": -20.0, "unit": "Cel"}, "lower", False),
+        # the tolerance hides rounding, not under-ratings
+        ({"value": 20.0, "unit": "mbar{g}"}, {"value": 15.0, "unit": "mbar{g}"}, "upper", False),
+        ({"value": -5.0, "unit": "mbar{g}"}, {"value": -2.0, "unit": "mbar{g}"}, "lower", False),
+        ({"value": -46.0, "unit": "Cel"}, {"value": -45.0, "unit": "Cel"}, "lower", False),
+        ({"value": 200.0, "unit": "Cel"}, {"value": 198.0, "unit": "Cel"}, "upper", False),
+        ({"value": 1000.0, "unit": "Cel"}, {"value": 994.0, "unit": "Cel"}, "upper", False),
+        # full vacuum, spelled -1 bar(g)
+        ({"value": 0.0, "unit": "bar{a}"}, {"value": -1.0, "unit": "bar{g}"}, "lower", True),
+        ({"value": -1.01325, "unit": "bar{g}"}, {"value": -1.0, "unit": "bar{g}"}, "lower", True),
+        # different dimensions are pac.ref-type's, not compared
+        ({"value": 10.0, "unit": "bar{g}"}, {"value": 500.0, "unit": "K"}, "upper", True),
     ],
 )
 def test_values_are_compared_in_a_common_unit(listed: dict, written: dict, relation: str, agrees: bool) -> None:
     assert _agrees(Quantity.model_validate(listed), Quantity.model_validate(written), relation) is agrees
 
 
-def test_materials_compare_without_case_and_spacing() -> None:
-    assert _agrees("SS 316", " ss  316 ")
+def test_materials_compare_without_case_and_whitespace() -> None:
+    assert _agrees("SS 316L", " ss316l ")
+    assert _agrees("TBD", "SS304")
     assert not _agrees("SS316", "SS304")
-    assert TOLERANCE == 0.005
+    assert (TOLERANCE, TEMPERATURE_TOLERANCE) == (1e-4, 0.05)
+
+
+def test_a_02_file_survives_a_load_and_a_dump() -> None:
+    import yaml
+
+    from plant_formats.hazardous_areas import HazardousAreas
+
+    data = yaml.safe_load(HA.format(version="0.2", point="{x: 3, y: 2, z: 12, unit: m, x-cheme: {kept: true}}"))
+    dumped = HazardousAreas.model_validate(data).model_dump(by_alias=True, exclude_none=True, exclude_unset=True)
+    assert dumped["sources_of_release"][0]["point"] == {"x": 3.0, "y": 2.0, "z": 12.0, "unit": "m", "x-cheme": {"kept": True}}
+    assert HazardousAreas.model_validate(dumped).model_dump(by_alias=True, exclude_none=True, exclude_unset=True) == dumped
+
+
+def test_a_02_point_reads_as_it_did() -> None:
+    """A missing coordinate names itself; a coordinate that is not finite is read, as on 0.2."""
+    missing = validate_text(HA.format(version="0.2", point="{x: 3, y: 2, unit: m}"))
+    assert [f.rule for f in missing] == ["pac.field-missing"] and "z" in missing[0].message
+    assert _rules(HA.format(version="0.2", point="{x: 3, y: 2, z: .inf, unit: m}")) == []
+
+
+def test_the_published_02_schema_refuses_03s_spelling() -> None:
+    import json
+    from pathlib import Path
+
+    import jsonschema
+    import yaml
+
+    root = Path(__file__).parents[1] / "schemas"
+    schema_02 = json.loads((root / "hazardous-areas-0.2.schema.json").read_text(encoding="utf-8"))
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(yaml.safe_load(HA.format(version="0.2", point="{value: [3, 2, 12], unit: m}")), schema_02)
+    jsonschema.validate(yaml.safe_load(HA.format(version="0.2", point="{x: 3, y: 2, z: 12, unit: m}")), schema_02)
 
 
 def test_a_03_point_in_a_02_file_is_reported() -> None:

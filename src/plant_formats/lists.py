@@ -26,7 +26,6 @@ pipe classes and insulation a line names, the dimension of a referenced quantity
 
 from __future__ import annotations
 
-import re
 import types
 from collections.abc import Iterator, Mapping
 from typing import Annotated, Any, ClassVar, Literal, Union, get_args, get_origin
@@ -42,6 +41,7 @@ from pydantic import (
     model_validator,
 )
 
+from . import units
 from .core import (
     Id,
     Provenance,
@@ -551,15 +551,26 @@ CROSSWALK: tuple[tuple[tuple[str, ...], tuple[str, ...], str], ...] = (
 
 #: The standard atmosphere, which a gauge pressure is above (Pa).
 _ATMOSPHERE = 101325.0
-#: The relative tolerance of a comparison, after conversion to a common unit: values are written
-#: rounded (``11.013 bar{a}`` for ``10 bar{g}``), so a difference below it is no conflict.
-TOLERANCE = 0.005
+#: The relative tolerance of a comparison: values are written rounded (``11.013 bar{a}`` for
+#: ``10 bar{g}``, a difference of 2.5e-5). It is taken of a pressure's gauge value, so that a few
+#: millibar on a tank are not lost in the atmosphere.
+TOLERANCE = 1e-4
+#: The absolute tolerance of a temperature (K): ``Cel`` and ``K`` written to two decimals agree.
+TEMPERATURE_TOLERANCE = 0.05
+_TEMPERATURE = units.DIMENSIONS["temperature"]
+_PRESSURE = units.DIMENSIONS["pressure"]
 
 
-def _si(q: Quantity) -> float:
-    """``q`` in SI; a gauge pressure as absolute, over the standard atmosphere."""
+def _absolute(q: Quantity) -> tuple[float, Any]:
+    """``q`` in SI, a gauge pressure as absolute over the standard atmosphere; and its unit."""
     unit = unit_of(q.unit)[0]
-    return unit.to_si(float(q.value)) + (_ATMOSPHERE if "g" in unit.annotations else 0.0)
+    value = unit.to_si(float(q.value))  # type: ignore[arg-type]
+    return value + (_ATMOSPHERE if unit.pressure_reference == "gauge" else 0.0), unit
+
+
+def _full_vacuum(q: Quantity, unit: Any) -> bool:
+    """-1 bar(g), the usual spelling of full vacuum (it is 0 bar(a) less 1.3 kPa)."""
+    return unit.pressure_reference == "gauge" and abs(unit.to_si(float(q.value)) + 1e5) <= 1.0  # type: ignore[arg-type]
 
 
 def _known(q: Any) -> bool:
@@ -567,26 +578,41 @@ def _known(q: Any) -> bool:
 
 
 def _agrees(listed: Any, written: Any, relation: str = "equal") -> bool:
-    """Whether the datasheet's value ``written`` stands in ``relation`` to the list's ``listed``:
-    quantities in a common unit within ``TOLERANCE`` (a gauge pressure against an absolute one
-    over the standard atmosphere); texts without regard to case and spacing. A ``TBD`` agrees."""
+    """Whether the datasheet's value ``written`` stands in ``relation`` to the list's ``listed``.
+
+    Quantities are compared in a common unit: within ``TOLERANCE`` of the larger magnitude (a
+    pressure's gauge value), a temperature within ``TEMPERATURE_TOLERANCE``; a gauge pressure
+    against an absolute one over the standard atmosphere, -1 bar(g) as full vacuum. Quantities of
+    different dimensions are not compared (``pac.ref-type`` reports a reference to one). Texts are
+    compared without regard to case and whitespace. A ``TBD`` agrees.
+    """
     if isinstance(listed, Quantity) or isinstance(written, Quantity):
         if not (_known(listed) and _known(written)):
             return True
-        a, b = _si(listed), _si(written)
-        slack = TOLERANCE * max(abs(a), abs(b), 1e-12)
+        a, unit_a = _absolute(listed)
+        b, unit_b = _absolute(written)
+        if unit_a.vector != unit_b.vector:
+            return True
+        if relation == "lower" and _full_vacuum(written, unit_b):
+            b = 0.0
+        if relation == "lower" and _full_vacuum(listed, unit_a):
+            a = 0.0
+        if unit_a.vector == _TEMPERATURE:
+            slack = TEMPERATURE_TOLERANCE
+        elif unit_a.vector == _PRESSURE:
+            slack = TOLERANCE * max(abs(a - _ATMOSPHERE), abs(b - _ATMOSPHERE), 1.0)
+        else:
+            slack = TOLERANCE * max(abs(a), abs(b), 1e-12)
         if relation == "upper":
             return b >= a - slack
         if relation == "lower":
             return b <= a + slack
         return abs(a - b) <= slack
+    if "TBD" in (listed, written):
+        return True
     if isinstance(listed, str) and isinstance(written, str):
-        return " ".join(listed.split()).casefold() == " ".join(written.split()).casefold()
+        return "".join(listed.split()).casefold() == "".join(written.split()).casefold()
     return listed == written
-
-
-#: Kept for callers of 0.3: equality as ``_agrees`` judges it.
-_same = _agrees
 
 
 def _at(node: Any, steps: tuple[str, ...]) -> Any:
@@ -605,39 +631,66 @@ def _field_path(model: Any, steps: tuple[str, ...]) -> tuple[str, ...]:
     return tuple(path)
 
 
-_SELECTOR = re.compile(r"equipment\[([^\]]+)\]\.([A-Za-z]+)")
-
-
-def _followed(plant: _Plant, value: Any) -> tuple[Any, str | None]:
-    """A value with its reference followed (through references to references): the quantity or
-    text it leads to, and the reference's text; ``(None, text)`` when it leads nowhere."""
+def _followed(plant: _Plant, value: Any) -> tuple[Any, list[Any]]:
+    """A value with its reference followed through references to references: the quantity or text
+    it leads to, and every node passed on the way. ``(None, nodes)`` when it leads nowhere: an
+    unresolved reference (``pac.ref-unresolved`` reports it), a cycle, or no quantity or text."""
     if not isinstance(value, Ref):
-        return value, None
-    text = target = value.ref
+        return value, []
+    passed: list[Any] = []
+    target: Any = value.ref
     try:
         for _ in range(8):
             target = resolve(target, plant.data)
+            passed.append(target)
             if not (isinstance(target, dict) and set(target) == {"ref"} and isinstance(target["ref"], str)):
                 break
             target = target["ref"]
+        else:
+            return None, passed  # still a reference after 8 steps: a cycle
     except RefError:
-        return None, text  # pac.ref-unresolved, reported by the plant's reference check
+        return None, passed
     if isinstance(target, dict) and "value" in target and isinstance(target.get("unit"), str):
         try:
-            return Quantity.model_validate({k: v for k, v in target.items() if k in ("value", "unit")}), text
+            return Quantity.model_validate({k: v for k, v in target.items() if k in ("value", "unit")}), passed
         except ValueError:
-            return None, text
-    return (target if isinstance(target, str) else None), text
+            return None, passed
+    return (target if isinstance(target, str) else None), passed
+
+
+def _crosswalk_nodes(plant: _Plant) -> dict[int, tuple[str, str]]:
+    """The raw node of every crosswalked design field of every equipment list item, by identity:
+    ``id(node)`` -> (item id, DEXPI field)."""
+    nodes: dict[int, tuple[str, str]] = {}
+    for alias, _ in plant.of(EquipmentList):
+        for raw in (plant.data.get(alias) or {}).get("equipment") or []:
+            if not isinstance(raw, dict):
+                continue
+            for list_steps, _, _ in CROSSWALK:
+                if list_steps[0] != "dimensions" and isinstance(raw.get(list_steps[-1]), (dict, str)):
+                    nodes[id(raw[list_steps[-1]])] = (str(raw.get("id")), list_steps[-1])
+    return nodes
+
+
+def _kind(field: str) -> str:
+    """What a design field is of: a pressure, a temperature, or itself."""
+    return next((k for k in ("Pressure", "Temperature") if k in field), field)
+
+
+def _list_path(item: Any, index: int, steps: tuple[str, ...]) -> Path:
+    """Where an item's crosswalked field is written, or the item itself when it has none."""
+    return ("equipment", index, *_field_path(item, steps)) if _at(item, steps) is not None else ("equipment", index)
 
 
 def _check_against_datasheets(plant: _Plant) -> None:
     """An item's values in the equipment list and its datasheet agree, concept by concept of the
-    ``CROSSWALK``, wherever both give one; a reference is followed first. A datasheet that refers
-    to another item's value, or to another property of its own item's list entry, is reported
-    too."""
+    ``CROSSWALK``, wherever both give one; references are followed first. A datasheet that refers
+    to another item's value, or to another property of the same kind of its own item, is
+    reported at its reference."""
     sheets: dict[str, tuple[str, Datasheet]] = {}
     for alias, sheet in plant.of(Datasheet):
         sheets.setdefault(sheet.equipment, (alias, sheet))  # a second datasheet is pac.id-duplicate
+    owners = _crosswalk_nodes(plant)
     for alias, plant_list in plant.of(EquipmentList):
         for i, item in enumerate(plant_list.equipment):
             if item.id not in sheets or sheets[item.id][1].mechanical is None:
@@ -646,17 +699,16 @@ def _check_against_datasheets(plant: _Plant) -> None:
             sheet_file = plant.loaded[sheet_alias][0]
             for list_steps, sheet_steps, relation in CROSSWALK:
                 listed, _ = _followed(plant, _at(item, list_steps))
-                written, ref = _followed(plant, _at(sheet.mechanical, sheet_steps))
-                def path(steps: tuple[str, ...] = list_steps) -> Path:
-                    return ("equipment", i, *_field_path(item, steps)) if _at(item, steps) is not None else ("equipment", i, steps[-1])
-
-                if ref is not None and (m := _SELECTOR.search(ref)) and list_steps[0] != "dimensions":
-                    # Another property of another kind is pac.ref-type's (a pressure for a temperature).
-                    other_item = m.group(1) != item.id
-                    other_property = m.group(2) != list_steps[-1] and _kind(m.group(2)) == _kind(list_steps[-1])
+                written_value = _at(sheet.mechanical, sheet_steps)
+                written, passed = _followed(plant, written_value)
+                owner = next((owners[id(node)] for node in passed if id(node) in owners), None)
+                if owner is not None and list_steps[0] != "dimensions":
+                    other_item = owner[0] != item.id
+                    other_property = owner[1] != list_steps[-1] and _kind(owner[1]) == _kind(list_steps[-1])
                     if other_item or other_property:
-                        plant.add(alias, path(), "pac.value-conflict",
-                                  f"the datasheet {sheet_file} refers to {ref}, not to this item's {list_steps[-1]}",
+                        what = f"item {owner[0]}'s {owner[1]}" if other_item else f"this item's {owner[1]}"
+                        plant.add(sheet_alias, ("mechanical", *_field_path(sheet.mechanical, sheet_steps)), "pac.value-conflict",
+                                  f"refers to {what}, not to {item.id}'s {list_steps[-1]} in the equipment list",
                                   f"refer to {plant_list_ref(alias, item.id, list_steps[-1])}", (item.id,), level="warning")
                         continue
                 if listed is None or written is None or _agrees(listed, written, relation):
@@ -671,12 +723,7 @@ def _check_against_datasheets(plant: _Plant) -> None:
                 else:
                     message, hint = f"differs from the datasheet {sheet_file} ({shown})", "write it once: the datasheet refers to the list's value"
                 level = "info" if list_steps == ("MaterialOfConstructionCode",) else "warning"
-                plant.add(alias, path(), "pac.value-conflict", message, hint, (item.id,), level=level)
-
-
-def _kind(field: str) -> str:
-    """What a design field is of: a pressure, a temperature, or itself."""
-    return next((k for k in ("Pressure", "Temperature") if k in field), field)
+                plant.add(alias, _list_path(item, i, list_steps), "pac.value-conflict", message, hint, (item.id,), level=level)
 
 
 def plant_list_ref(alias: str, item_id: str, field: str) -> str:

@@ -105,9 +105,14 @@ refers to another item's value, or to another property of the same kind, is repo
 
 A datasheet may hold its own design value, e.g. a vendor's rating (see the datasheet's
 `mechanical.design`); a rating that covers the list's design envelope agrees with it. Quantities
-are compared in a common unit within 0.5 % (values are written rounded), a gauge pressure against
-an absolute one over the standard atmosphere (101.325 kPa); a `TBD` agrees. The finding is a
-warning, an info for the material.
+are compared in a common unit, a gauge pressure against an absolute one over the standard
+atmosphere (101.325 kPa): within 1e-4 of the larger magnitude, a pressure's gauge value
+(rounding, not an under-rating: 10 bar{g} agrees with 11.013 bar{a}), a temperature within
+0.05 K. -1 bar{g}, full vacuum, agrees with a lower limit of 0 bar{a}. Quantities of different
+dimensions are not compared (`pac.ref-type`), and a `TBD` agrees. References are resolved
+(whatever the selector's spelling) and followed, also through another datasheet; one that leads
+to another item's value is reported on the datasheet, at the reference. The finding is a warning,
+an info for the material.
 
 ## Line list
 

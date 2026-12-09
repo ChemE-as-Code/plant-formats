@@ -348,8 +348,23 @@ class VectorQuantity(Quantity):
 
 
 class LegacyPoint(VectorQuantity):
-    """A point read from the spelling before ADR 0004, ``{x, y, z, unit}``. It is a vector
-    quantity like any other; the validator reports the spelling (``pac.value-legacy``)."""
+    """A point read from the spelling before ADR 0004, ``{x, y, z, unit}``: a vector quantity like
+    any other, which keeps that spelling, and the ``x-<tool>`` keys it carried, on a dump. As
+    before ADR 0004, its numbers need not be finite. The validator reports the spelling in a file
+    that has a newer one (``pac.value-legacy``)."""
+
+    EXTENSIONS: ClassVar[bool] = True
+
+    @model_validator(mode="after")
+    def _finite(self) -> LegacyPoint:  # type: ignore[override]
+        return self
+
+    @model_serializer(mode="wrap")
+    def _write_extensions_back(self, handler: Any) -> Any:
+        x, y, z = self.value if isinstance(self.value, list) else (None, None, None)
+        data: dict[str, Any] = {"x": x, "y": y, "z": z, "unit": self.unit}
+        data.update(copy.deepcopy(self._extensions))
+        return data
 
 
 class Polyline(Quantity):
@@ -380,9 +395,11 @@ def _count_check(counts: tuple[int, ...], what: str):
     return check
 
 
-def vector(dimension: str, *counts: int, what: str = "the vector") -> Any:
+def vector(dimension: str | None, *counts: int, what: str = "the vector") -> Any:
     """A ``VectorQuantity`` type with ``counts`` numbers (any number when empty), its unit of
-    ``dimension``."""
+    ``dimension`` (any unit when None)."""
+    if dimension is None:
+        return Annotated[VectorQuantity, AfterValidator(_count_check(counts, what))]
     if dimension not in units.DIMENSIONS:
         raise ValueError(f"unknown dimension {dimension!r}")
     return Annotated[

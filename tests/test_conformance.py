@@ -40,7 +40,7 @@ def _accepts(type_name: str, case: dict) -> bool:
             return False
         return True
     if type_name == "VectorQuantity":
-        model = vector(dimension or "length", *case.get("count", [])) if dimension else VectorQuantity
+        model = vector(dimension, *case.get("count", []))
     else:
         model = quantity(dimension) if dimension else TYPES[type_name]
     try:

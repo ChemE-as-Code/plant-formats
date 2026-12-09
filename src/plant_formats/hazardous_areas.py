@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from typing import Annotated, Any, Literal
 
-from pydantic import Field, WrapValidator, model_validator
+from pydantic import Field, WrapSerializer, WrapValidator, model_validator
 
 from . import units
 from .core import Id, LegacyPoint, Point3, Ref, Status, Strict, meta, quantity
@@ -41,15 +41,20 @@ class LegacyPosition(Strict):
     unit: str = Field(description="A UCUM length unit.")
 
 
+def _dump_position(value: Any, handler: Any) -> Any:
+    """A point read in 0.2's spelling is written in it: a 0.2 file survives a load and a dump."""
+    return value.model_dump(by_alias=True) if isinstance(value, LegacyPoint) else handler(value)
+
+
 def _position(value: Any, handler: Any) -> Any:
-    if isinstance(value, dict) and "value" not in value and {"x", "y", "z", "unit"} <= set(value):
-        old = LegacyPosition.model_validate(value)
-        point = LegacyPoint(value=[old.x, old.y, old.z], unit=old.unit)
+    if isinstance(value, dict) and "value" not in value and {"x", "y", "z"} & set(value):
+        old = LegacyPosition.model_validate(value)  # its errors: "z" is required, an unknown key
         try:
-            units.check(point.unit, "length")
+            units.check(old.unit, "length")
         except units.UnitError as exc:
             raise ValueError(str(exc)) from None
-        return point
+        # x-<tool> keys stay on the point, as they did on 0.2's Position.
+        return LegacyPoint.model_validate({"value": [old.x, old.y, old.z], "unit": old.unit, **old.extensions})
     return handler(value)
 
 
@@ -57,7 +62,11 @@ def _position(value: Any, handler: Any) -> Any:
 #: quantity as in the layout (ADR 0004). 0.2's ``{x, y, z, unit}`` is still read. Until 0.3 this
 #: was a class with fields ``x``, ``y``, ``z``, ``unit``; a point now has ``x``, ``y``, ``z`` as
 #: properties and ``value`` and ``unit`` as fields.
-Position = Annotated[Point3, WrapValidator(_position, json_schema_input_type=Point3 | LegacyPosition)]
+Position = Annotated[
+    Point3,
+    WrapValidator(_position, json_schema_input_type=Point3 | LegacyPosition),
+    WrapSerializer(_dump_position),
+]
 
 
 _POSITION = "A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}."

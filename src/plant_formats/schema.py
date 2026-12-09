@@ -42,11 +42,21 @@ def core_schema() -> dict[str, Any]:
     return _header({"$defs": dict(sorted(defs.items()))}, "core.schema.json", "plant-formats core types")
 
 
+def _frozen_models() -> dict[tuple[str, str], type[BaseModel]]:
+    """Versions whose published schema is generated from frozen models, not the reading model:
+    the reader of a later version reads the older files too, and must not widen their schema."""
+    from ._hazardous_areas_0_2 import HazardousAreas as HazardousAreas02
+
+    return {("hazardous-areas", "0.2"): HazardousAreas02}
+
+
 def format_schemas() -> dict[str, dict[str, Any]]:
     """File name -> schema, one per format version."""
     out = {}
+    frozen = _frozen_models()
     for name, versions in formats().items():
         for version, model in versions.items():
+            model = frozen.get((name, version), model)
             file = f"{name}-{version}.schema.json"
             out[file] = _header(model.model_json_schema(by_alias=True), file, f"pac/{name}/{version}")
     return out

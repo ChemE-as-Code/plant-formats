@@ -33,3 +33,7 @@ cases:
     data: {value: 3, unit: m, provenance: given}
     dimension: length
     valid: false
+  - name: a count without a dimension
+    data: {value: [1, 2], unit: kg, provenance: given}
+    count: [3]
+    valid: false
