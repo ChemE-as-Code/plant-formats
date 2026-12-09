@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 (unreleased)
+## 0.4.0 (2026-12-10)
 
 Vector quantities are core types, and the lists and datasheets have a crosswalk (ADR 0004).
 Every format still reads files written for 0.3.x.
