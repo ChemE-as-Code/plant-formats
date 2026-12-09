@@ -1,0 +1,4 @@
+schema: pac/line-list/0.2
+provenance: assumed
+lines:
+  - {id: ln_cw_101, LineNumber: CW-101, from: {boundary: sea}, to: eq_e101}

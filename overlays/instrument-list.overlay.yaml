@@ -3,6 +3,7 @@ schema: pac/format-overlay/0.1
 format: instrument-list
 documents: [instrument_list]
 schemas: [pac/instrument-list/0.1]
+extensions: {keys: '^x-[a-z][a-z0-9-]*$', note: 'A tool''s own data on any object (ADR 0003): ignore keys that match.'}
 
 sections:
   - {path: pid, standard: pac}
@@ -14,7 +15,7 @@ fields:
   - {path: description, type: text, mode: value}
   - {path: instruments, type: list, mode: value}
   - {path: 'instruments[*]', type: mapping, mode: value}
-  - {path: 'instruments[*].id', type: text, mode: value, note: Stable across tag changes; the DEXPI object's id once the P&ID is DEXPI YAML.}
+  - {path: 'instruments[*].id', type: text, mode: value, note: 'Stable across tag changes; the list''s own. A {ref} names the P&ID''s object by the P&ID''s id.'}
   - {path: 'instruments[*].note', type: text, mode: value}
   - {path: 'instruments[*].tag', standard: ISA-5.1; DEXPI 2.0.1 ProcessInstrumentationFunctionCategory + ProcessInstrumentationFunctions + ProcessInstrumentationFunctionNumber, type: text, mode: value_or_ref, note: 'Checked against tagging.yaml. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
   - {path: 'instruments[*].service', type: text, mode: value, note: 'What it measures or does, in words.'}

@@ -5,6 +5,11 @@
   "$defs": {
     "ConstraintData": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ID": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -35,6 +40,11 @@
     "EquipmentRequirementData": {
       "additionalProperties": false,
       "description": "The equipment a recipe element needs (BatchML EquipmentRequirement). ``EquipmentClassID``\nand ``EquipmentID`` (names from B2MML's equipment specification) say which: a class, and the\nitems of the plant's equipment list that meet it (any one of them, unless the constraint says\notherwise).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ID": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -114,6 +124,11 @@
     "FormulaData": {
       "additionalProperties": false,
       "description": "A master recipe's formula (BatchML Formula): inputs, outputs and process parameters.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "Parameter": {
           "items": {
@@ -133,6 +148,11 @@
     "GRecipeData": {
       "additionalProperties": false,
       "description": "A general recipe (BatchML GRecipe).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ID": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -270,6 +290,11 @@
     },
     "GRecipeFormulaData": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "Description": {
           "anyOf": [
@@ -350,6 +375,11 @@
     "HeaderData": {
       "additionalProperties": false,
       "description": "What the recipe makes and in what batch (BatchML Header; Plant as Code adds ProductID and\nBatchSize to the general recipe's header). ``BatchSize`` is the nominal size, with BatchML's\nMin and Max as the quantity's ``range``.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "Description": {
           "anyOf": [
@@ -481,6 +511,11 @@
     "MasterRecipeData": {
       "additionalProperties": false,
       "description": "A master recipe (BatchML MasterRecipe): the procedure for the plant's own equipment.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ID": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -627,6 +662,11 @@
     },
     "MaterialsData": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ID": {
           "anyOf": [
@@ -701,6 +741,11 @@
     "ParameterData": {
       "additionalProperties": false,
       "description": "A formula or element parameter: a set point, a duration, an amount (BatchML Parameter,\nProcessElementParameter). ``Value`` is a core quantity, or a reference to one upstream.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ID": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -799,6 +844,11 @@
     "ProcessElementData": {
       "additionalProperties": false,
       "description": "A step of the general recipe's procedure, equipment independent (ISA-88 process model).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ID": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -1101,6 +1151,11 @@
     "RecipeElementData": {
       "additionalProperties": false,
       "description": "A procedural element of the master recipe: procedure, unit procedure, operation or phase.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ID": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -1207,6 +1262,11 @@
     },
     "RecipeMaterialData": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ID": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -1308,6 +1368,11 @@
     "ResourceConstraintData": {
       "additionalProperties": false,
       "description": "A constraint on the resources a general recipe needs (BatchML ResourceConstraint):\n``Range`` holds the values it allows.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ConstraintID": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -1499,6 +1564,11 @@
   },
   "additionalProperties": false,
   "description": "One recipe (``<recipe>.batchml.yaml``): a general recipe or a master recipe.",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/batchml-recipe/0.2",

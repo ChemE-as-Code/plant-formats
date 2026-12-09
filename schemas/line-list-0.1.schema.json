@@ -3,11 +3,55 @@
   "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/line-list-0.1.schema.json",
   "title": "LineList",
   "$defs": {
+    "BoundaryEnd": {
+      "additionalProperties": false,
+      "description": "A line end at a boundary, described: ``{boundary: utility_header, description: CW supply}``\n(added in 0.2). A bare boundary name is also an end.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
+      "properties": {
+        "boundary": {
+          "enum": [
+            "battery_limit",
+            "atmosphere",
+            "drain",
+            "road_tanker",
+            "utility_header"
+          ],
+          "title": "Boundary",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "boundary"
+      ],
+      "title": "BoundaryEnd",
+      "type": "object"
+    },
     "Line": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
-          "description": "Stable across tag changes; the DEXPI object's id once the P&ID is DEXPI YAML.",
+          "description": "Stable across tag changes; the list's own. A {ref} names the P&ID's object by the P&ID's id.",
           "pattern": "^[a-z][a-z0-9_]*$",
           "title": "Id",
           "type": "string",
@@ -176,8 +220,15 @@
             {
               "oneOf": [
                 {
-                  "pattern": "^[a-z][a-z0-9_]*$",
-                  "type": "string"
+                  "oneOf": [
+                    {
+                      "pattern": "^[a-z][a-z0-9_]*$",
+                      "type": "string"
+                    },
+                    {
+                      "$ref": "#/$defs/BoundaryEnd"
+                    }
+                  ]
                 },
                 {
                   "$ref": "#/$defs/Ref"
@@ -189,13 +240,14 @@
             }
           ],
           "default": null,
-          "description": "An equipment or line id, or battery_limit, atmosphere, drain, road_tanker. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "description": "An equipment, line or special item id; a boundary (battery_limit, atmosphere, drain, road_tanker, utility_header); or {boundary, description}. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
           "title": "From",
           "x-pac": {
             "mode": "value_or_ref",
             "of": [
               "equipment_list#equipment[*]",
-              "line_list#lines[*]"
+              "line_list#lines[*]",
+              "special_item_list#special_items[*]"
             ],
             "standard": "pac (DEXPI connectivity)"
           }
@@ -205,8 +257,15 @@
             {
               "oneOf": [
                 {
-                  "pattern": "^[a-z][a-z0-9_]*$",
-                  "type": "string"
+                  "oneOf": [
+                    {
+                      "pattern": "^[a-z][a-z0-9_]*$",
+                      "type": "string"
+                    },
+                    {
+                      "$ref": "#/$defs/BoundaryEnd"
+                    }
+                  ]
                 },
                 {
                   "$ref": "#/$defs/Ref"
@@ -224,7 +283,8 @@
             "mode": "value_or_ref",
             "of": [
               "equipment_list#equipment[*]",
-              "line_list#lines[*]"
+              "line_list#lines[*]",
+              "special_item_list#special_items[*]"
             ],
             "standard": "pac (DEXPI connectivity)"
           }
@@ -342,6 +402,18 @@
           "title": "Service",
           "x-pac": {
             "mode": "value"
+          }
+        },
+        "segments": {
+          "description": "Segments that differ from the line (added in 0.2).",
+          "items": {
+            "$ref": "#/$defs/Segment"
+          },
+          "title": "Segments",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1 PipingNetworkSegment"
           }
         }
       },
@@ -559,6 +631,79 @@
       "title": "Ref",
       "type": "object"
     },
+    "Segment": {
+      "additionalProperties": false,
+      "description": "A part of a line with its own segment number or size (DEXPI 2.0.1 PipingNetworkSegment, added\nin 0.2).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
+      "properties": {
+        "SegmentNumber": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Segmentnumber",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "DEXPI 2.0.1 PipingNetworkSegment.SegmentNumber"
+          }
+        },
+        "NominalDiameterRepresentation": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. DN80. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Nominaldiameterrepresentation",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "Segment",
+      "type": "object"
+    },
     "Uncertainty": {
       "additionalProperties": false,
       "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
@@ -662,10 +807,18 @@
     }
   },
   "additionalProperties": false,
-  "description": "A plant's line list (``line-list.yaml``).",
+  "description": "A plant's line list (``line-list.yaml``); 0.2 reads 0.1 files.",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
-      "const": "pac/line-list/0.1",
+      "enum": [
+        "pac/line-list/0.2",
+        "pac/line-list/0.1"
+      ],
       "title": "Schema",
       "type": "string"
     },
@@ -716,15 +869,28 @@
     "pid": {
       "anyOf": [
         {
-          "pattern": "^[a-z][a-z0-9_-]*$",
-          "type": "string"
+          "oneOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "items": {
+                "pattern": "^[a-z][a-z0-9_-]*$",
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          ]
         },
         {
           "type": "null"
         }
       ],
       "default": null,
-      "description": "The alias of the plant's DEXPI P&ID. Set: the P&ID owns the list's P&ID fields, which are then written only as {ref}.",
+      "description": "The alias of the plant's DEXPI P&ID, or a list of them, one per sheet. Set: the P&ID owns the list's P&ID fields, which are then written only as {ref}.",
       "title": "Pid",
       "x-pac": {
         "mode": "value"

@@ -1,11 +1,11 @@
-# ASU-1 equipment list, 13 of its 40 items, in pac/equipment-list/0.1.
+# ASU-1 equipment list, 13 of its 40 items, in pac/equipment-list/0.2.
 # From the ChemE-as-Code process library (processes/asu-1/equipment/equipment-list.yaml), CC BY 4.0; see README.md.
 #
 # The P&ID (still DEXPI XML drawn from the library's own files) is not DEXPI YAML yet, so this list
 # is where the tags, classes and design conditions are written (no `pid:`). Design conditions are
 # concept values (ASSUMED in the library). Cryogenic items state their minimum design temperature;
 # the library gives a maximum only for some of them.
-schema: pac/equipment-list/0.1
+schema: pac/equipment-list/0.2
 provenance: assumed
 description: Tags per the plant's tagging.yaml (decision D-007); DEXPI 2.0.1 class and attribute names.
 
@@ -73,6 +73,14 @@ equipment:
     UpperLimitDesignTemperature: {value: 250, unit: Cel, origin: estimate}
     LowerLimitDesignTemperature: {value: 0, unit: Cel, origin: estimate}
     MaterialOfConstructionCode: CS (low-temp impact tested)
+    dimensions:  # screening dimensions for layout and lifting (the library's ASSUMED values, D-081)
+      outside diameter: {value: 4.5, unit: m}
+      length: {value: 18, unit: m}
+      height: {value: 6.5, unit: m}
+      dry weight: {value: 61, unit: t, description: "Empty, without the adsorbent."}
+      head type: ellipsoidal_2_1
+      support type: saddles
+      orientation: horizontal
   # ---- P-03 cold box
   - id: eq_e3101
     TagName: E-3101

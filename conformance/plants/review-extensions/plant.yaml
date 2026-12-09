@@ -1,0 +1,6 @@
+schema: pac/plant/0.1
+name: An id written only in a tool's extension is no object of the plant
+documents:
+  equipment_list: equipment-list.yaml
+  review: review.yaml
+order: [equipment_list]

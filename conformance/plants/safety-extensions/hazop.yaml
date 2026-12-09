@@ -1,0 +1,3 @@
+schema: pac/hazop/0.3
+nodes:
+  - {id: n1, title: Compressors, design_intent: Compress the gas., equipment: [K-1101, K-1102]}

@@ -1,0 +1,11 @@
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_v101
+    TagName: V-101
+    type: PressureVessel
+    dimensions:
+      outside diameter: {value: 1200, unit: mm}
+      dry weight: {value: 3.2, unit: t}
+      orientation: vertical
+      support type: skirt

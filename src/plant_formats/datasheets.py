@@ -176,8 +176,12 @@ class Shell(Section):
     material: Any = meta(mode="derived", description="The P&ID's chamber.")
 
 
+#: How an item stands: the datasheet's support type, also an equipment list's ``'support type'``.
+SupportType = Literal["legs", "skirt", "ring_foundation", "saddles", "baseplate", "buried", "lugs", "plinth"]
+
+
 class Support(Section):
-    type: Literal["legs", "skirt", "ring_foundation", "saddles", "baseplate", "buried", "lugs", "plinth"] | None = None
+    type: SupportType | None = None
     bottom_clearance: quantity("length") | None = None  # type: ignore[valid-type]
     spacing: quantity("length") | None = None  # type: ignore[valid-type]
     width: quantity("length") | None = None  # type: ignore[valid-type]

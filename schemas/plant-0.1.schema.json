@@ -4,6 +4,11 @@
   "title": "Plant",
   "additionalProperties": false,
   "description": "A plant's manifest (``plant.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/plant/0.1",

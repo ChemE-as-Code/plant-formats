@@ -1,0 +1,5 @@
+schema: pac/equipment-list/0.2
+equipment:
+  - {id: eq_r101, TagName: R-101}
+x-cheme:
+  ghost: {id: eq_a101}

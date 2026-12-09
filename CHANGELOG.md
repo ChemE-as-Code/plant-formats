@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+The lists hold the data the tools read (ADR 0003). Every format still reads files written for
+0.2.x.
+
+- Extension keys: any object a format models (documents, list items, sections, the plant manifest)
+  may carry `x-<tool>` keys holding one tool's own data. They are never validated, and no check
+  across the plant reads them; a dump writes them back, after the object's fields. A free-keyed
+  mapping's keys stay data, and the value types take none. The JSON Schemas declare them as
+  `patternProperties`, and the overlays name their pattern (`extensions`). **No format's version
+  changes for them:** a file carrying them is refused as an unknown field by an older validator
+  (plant-formats 0.2, or Plant as Code's `acc` until it ignores them).
+- `pac/equipment-list/0.2`: an item's `dimensions` (outside diameter, envelope, dry and lift
+  weight, head and support type, orientation), checked against its datasheet
+  (`pac.value-conflict`, warning).
+- `pac/line-list/0.2`: `segments` (DEXPI `PipingNetworkSegment`); a line end may name a special
+  item, the new boundary `utility_header`, or a described boundary `{boundary, description}`.
+- `pac/special-item-list/0.1`, new: relief valves, silencers and other piping special items, each on
+  its line.
+- `pid` names one P&ID or a list of them in the 0.2 lists and the special item list; the instrument
+  list (0.1) still names one. A list item's `id` is the list's own; a `{ref}` names the P&ID's
+  object by the P&ID's id.
+- A line that ends at a special item on another line is reported (`pac.value-conflict`, warning).
+- Overlays: a field that takes more than one shape lists the others under `also` (a line end's
+  `{boundary, description}`, a `pid` list).
+- `plant_formats.__version__` is read from the installed package.
+- The ASU-1 example: a special-item list, its line ends at relief valves and a silencer, and
+  V-2101A's dimensions.
+
 ## 0.2.1 (2026-12-09)
 
 No change to the formats, the models or the validator.

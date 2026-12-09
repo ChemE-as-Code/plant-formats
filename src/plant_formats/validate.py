@@ -14,7 +14,7 @@ from typing import Any
 import yaml
 from pydantic import BaseModel, ValidationError
 
-from .core import LEGACY_PROVENANCE, TBD, Composition, Quantity
+from .core import LEGACY_PROVENANCE, TBD, Composition, Quantity, without_extensions
 from .documents import UnknownFormat, model_for
 from .findings import Finding, Level
 from .units import legacy_replacement
@@ -141,7 +141,8 @@ def _legacy_provenance_findings(data: Any, file: str, lines: dict[Path, int]) ->
 
 
 def _context_findings(model: BaseModel, file: str, data: Any, lines: dict[Path, int]) -> list[Finding]:
-    findings = _legacy_provenance_findings(data, file, lines)
+    # A tool's extension is its own business: no legacy word in one is reported.
+    findings = _legacy_provenance_findings(without_extensions(data, model), file, lines)
     for path, value, provenance, status in _walk(model, (), None, None):
         findings += _quantity_rules(value, provenance, status, file, path, line_of(path, lines), _ids(path, data), "error")
     return findings

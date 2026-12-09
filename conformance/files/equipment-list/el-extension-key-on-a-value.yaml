@@ -1,0 +1,5 @@
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_v101
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}", x-cheme: {source: sizing}}

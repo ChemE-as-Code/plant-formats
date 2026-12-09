@@ -5,6 +5,11 @@
   "$defs": {
     "ClassificationBasis": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "method": {
           "title": "Method",
@@ -39,6 +44,11 @@
     "ExMarking": {
       "additionalProperties": false,
       "description": "A marking (IEC 60079-0) for what has no datasheet: a board, or a device by tag.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -90,6 +100,11 @@
     "Extent": {
       "additionalProperties": false,
       "description": "The volume a source classifies. ``centre`` defaults to the source's point (or its item);\n``inside``: the inside of the item; ``room``: the whole room; ``margin``: a distance round the\nitem.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "shape": {
           "enum": [
@@ -235,6 +250,11 @@
     "Position": {
       "additionalProperties": false,
       "description": "A point in the plant frame, in one length unit: ``{x: 190, y: 114, z: 8, unit: m}``.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "x": {
           "title": "X",
@@ -473,6 +493,11 @@
     },
     "Room": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -572,6 +597,11 @@
     },
     "SourceOfRelease": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -785,6 +815,11 @@
     },
     "Substance": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -1099,6 +1134,11 @@
     },
     "Ventilation": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "type": {
           "description": "outdoor, indoor-natural, indoor-artificial, ...",
@@ -1161,6 +1201,11 @@
     },
     "ZoneArea": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -1262,6 +1307,11 @@
   },
   "additionalProperties": false,
   "description": "A plant's area classification (``hazardous-areas.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/hazardous-areas/0.2",

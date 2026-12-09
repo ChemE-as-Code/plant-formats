@@ -1,0 +1,13 @@
+schema: pac/plant/0.1
+name: Lists 0.2 with cross-file findings
+documents:
+  equipment_list: equipment-list.yaml
+  line_list: line-list.yaml
+  special_item_list: special-item-list.yaml
+  instrument_list: instrument-list.yaml
+  special_item_list_p02: special-item-list-p02.yaml
+  ds_v101: ds-v101.yaml
+order: [equipment_list, line_list, special_item_list, special_item_list_p02, instrument_list, ds_v101]
+x-cheme:
+  sheets: [P-01]
+  not-followed: {ref: "nowhere#anything"}

@@ -5,6 +5,11 @@
   "$defs": {
     "Bypass": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "kind": {
           "enum": [
@@ -48,6 +53,11 @@
     },
     "Cause": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "title": {
           "title": "Title",
@@ -141,6 +151,11 @@
     },
     "Effect": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "final_elements": {
           "description": "Tags of the valves and equipment, or a package signal's number.",
@@ -194,6 +209,11 @@
     },
     "Function": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "title": {
           "title": "Title",
@@ -396,6 +416,11 @@
     },
     "FunctionEffect": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "delayed": {
           "anyOf": [
@@ -415,6 +440,11 @@
     },
     "Initiator": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "function": {
           "anyOf": [
@@ -506,6 +536,11 @@
     "Limit": {
       "additionalProperties": false,
       "description": "A trip point or healthy state: exactly one comparison with its value.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "above": {
           "anyOf": [
@@ -749,6 +784,11 @@
     },
     "Reset": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "mode": {
           "enum": [
@@ -886,6 +926,11 @@
   },
   "additionalProperties": false,
   "description": "A plant's cause and effect matrix (``cause-effect.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "enum": [

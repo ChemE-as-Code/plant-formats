@@ -5,7 +5,12 @@ from .documents import Document, model_for
 from .findings import Finding
 from .validate import validate_file, validate_text
 
-__version__ = "0.2.0"
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    __version__ = version("plant-formats")  # the installed package's, as pyproject.toml gives it
+except PackageNotFoundError:  # running from a source tree that is not installed
+    __version__ = "0+unknown"
 
 __all__ = [
     "Composition",

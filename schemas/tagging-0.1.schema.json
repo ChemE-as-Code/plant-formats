@@ -5,6 +5,11 @@
   "$defs": {
     "EquipmentTag": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "pattern": {
           "description": "ECMA-262 regular expression with named groups, anchored with ^ and $.",
@@ -23,6 +28,11 @@
     },
     "InstrumentTag": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "pattern": {
           "description": "ECMA-262 regular expression with named groups, anchored with ^ and $.",
@@ -52,6 +62,11 @@
     },
     "LoopPrefix": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "group": {
           "description": "The equipment-tag group a loop number starts with, e.g. unit.",
@@ -77,6 +92,11 @@
     },
     "Structure": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "unit": {
           "description": "The DEXPI class a tag's unit group names, e.g. PlantSection.",
@@ -96,6 +116,11 @@
     },
     "TagPattern": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "pattern": {
           "description": "ECMA-262 regular expression with named groups, anchored with ^ and $.",
@@ -115,6 +140,11 @@
   },
   "additionalProperties": false,
   "description": "A plant's tag conventions (``tagging.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/tagging/0.1",

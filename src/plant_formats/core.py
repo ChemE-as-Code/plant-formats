@@ -7,10 +7,21 @@ value in context (an inherited provenance, a reference target) run in ``plant_fo
 
 from __future__ import annotations
 
+import copy
 import math
-from typing import Annotated, Any, Literal
+import re
+from typing import Annotated, Any, ClassVar, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    PrivateAttr,
+    StringConstraints,
+    model_serializer,
+    model_validator,
+)
 
 from . import units
 
@@ -48,10 +59,64 @@ Mode = Literal["value", "ref", "value_or_ref", "derived"]
 TBD = "TBD"
 
 
-class Strict(BaseModel):
-    """Base of every shared model: unknown keys are refused, so a typo is never ignored."""
+#: A tool's extension key (ADR 0003): ``x-cheme``, ``x-pac``. Its value is the tool's own: never
+#: validated, kept on a round trip. Shared data never goes in one.
+EXTENSION_KEY = r"^x-[a-z][a-z0-9-]*$"
+_EXTENSION = re.compile(EXTENSION_KEY)
 
-    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+
+def is_extension_key(key: object) -> bool:
+    """Whether ``key`` names a tool's extension (``x-<tool>``)."""
+    return isinstance(key, str) and _EXTENSION.match(key) is not None
+
+
+def _extension_schema(schema: dict[str, Any], cls: type[BaseModel]) -> None:
+    if getattr(cls, "EXTENSIONS", False):
+        schema["patternProperties"] = {
+            EXTENSION_KEY: {"description": "A tool's extension (x-<tool>): the tool's own data, never validated."}
+        }
+
+
+class Strict(BaseModel):
+    """Base of every shared model: unknown keys are refused, so a typo is never ignored.
+
+    An object may carry a tool's extension keys (``x-<tool>``, ADR 0003): they are set aside before
+    validation, kept in ``extensions`` and written back on a dump, after the object's fields (a
+    dump does not keep their place among them). A value type (Quantity, Composition, Ref, Range,
+    Uncertainty) sets ``EXTENSIONS = False``: a value carries no tool data. Only an object a model
+    reads has extension keys: the keys of a free-keyed mapping (``facts``, a code-keyed table) are
+    data, whatever they look like.
+    """
+
+    model_config = ConfigDict(extra="forbid", populate_by_name=True, json_schema_extra=_extension_schema)
+
+    EXTENSIONS: ClassVar[bool] = True
+    _extensions: dict[str, Any] = PrivateAttr(default_factory=dict)
+
+    @model_validator(mode="wrap")
+    @classmethod
+    def _set_extensions_aside(cls, data: Any, handler: Any) -> Any:
+        if not (cls.EXTENSIONS and isinstance(data, dict)):
+            return handler(data)
+        extensions = {key: value for key, value in data.items() if is_extension_key(key)}
+        if not extensions:
+            return handler(data)
+        model = handler({key: value for key, value in data.items() if key not in extensions})
+        model._extensions = extensions
+        return model
+
+    @model_serializer(mode="wrap")
+    def _write_extensions_back(self, handler: Any) -> Any:
+        data = handler(self)
+        if self._extensions and isinstance(data, dict):
+            data.update(copy.deepcopy(self._extensions))
+        return data
+
+    @property
+    def extensions(self) -> dict[str, Any]:
+        """The tools' extension keys written on this object (``x-<tool>`` -> value), a copy."""
+        return copy.deepcopy(self._extensions)
+
 
     @model_validator(mode="after")
     def _no_derived_fields(self) -> Strict:
@@ -62,6 +127,31 @@ class Strict(BaseModel):
             if isinstance(meta, dict) and meta.get("mode") == "derived":
                 raise ValueError(f"{info.alias or name} is derived from other files; do not write it")
         return self
+
+
+def without_extensions(data: Any, model: Any) -> Any:
+    """``data`` as loaded, without the extension keys of the objects ``model`` read from it.
+
+    The cross-file checks walk loaded YAML; this gives them the data the format defines, so that
+    nothing in a tool's extension is taken for shared data (a tag, an id, a reference). A free-keyed
+    mapping's keys are kept, as its model reads them as data.
+    """
+    if isinstance(model, BaseModel) and isinstance(data, dict):
+        extensions = model._extensions if isinstance(model, Strict) else {}
+        names: dict[str, str] = {}
+        for name, info in type(model).model_fields.items():
+            names[info.alias or name] = name
+            names.setdefault(name, name)
+        return {
+            key: without_extensions(value, getattr(model, names[key])) if key in names else value
+            for key, value in data.items()
+            if key not in extensions
+        }
+    if isinstance(model, list) and isinstance(data, list) and len(model) == len(data):
+        return [without_extensions(item, read) for item, read in zip(data, model)]
+    if isinstance(model, dict) and isinstance(data, dict):
+        return {key: without_extensions(value, model[key]) if key in model else value for key, value in data.items()}
+    return data
 
 
 def meta(
@@ -88,6 +178,8 @@ def meta(
 
 class Range(Strict):
     """Limits that belong to the value (operating window, design envelope), in its unit."""
+
+    EXTENSIONS = False
 
     min: float | None = None
     max: float | None = None
@@ -117,6 +209,8 @@ class Uncertainty(Strict):
     factors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are
     in the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's
     convention), always relative."""
+
+    EXTENSIONS = False
 
     distribution: Distribution
     relative: bool = True
@@ -157,6 +251,8 @@ class Quantity(Strict):
     states them; the validator then applies the nearest one, and reports a quantity that has
     none. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.
     """
+
+    EXTENSIONS = False
 
     value: float | Literal["TBD"]
     unit: str = Field(description="UCUM code; a pressure carries {g} (gauge) or {a} (absolute).")
@@ -225,6 +321,8 @@ class Composition(Strict):
     """Fractions keyed by component id. They sum to 1 (or 100 with unit ``%``) within
     ``COMPOSITION_TOLERANCE``; that the keys exist in the component list is a cross-file check."""
 
+    EXTENSIONS = False
+
     basis: Literal["mass", "mole"]
     unit: Literal["1", "%"] = "1"
     values: dict[Id, Annotated[float, Field(ge=0)]]
@@ -250,6 +348,8 @@ class Ref(Strict):
     keys (``'upper limit site ambient temperature'``), id selectors (``bunds[bd_tanks]``) and
     filters (``lines[Fluid=steam]``). See ``plant_formats.refs``.
     """
+
+    EXTENSIONS = False
 
     ref: str = Field(pattern=r"^[a-z][a-z0-9_-]*#.+$")
 

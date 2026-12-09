@@ -6,6 +6,11 @@
     "Comment": {
       "additionalProperties": false,
       "description": "A comment on a topic (BCF Comment); the lead's disposition fields are Plant as Code's.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "Author": {
           "title": "Author",
@@ -153,6 +158,11 @@
     "Component": {
       "additionalProperties": false,
       "description": "A selected object: ``AuthoringToolId`` is the plant object's id or tag; ``IfcGuid`` an IFC\nobject's GlobalId.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "IfcGuid": {
           "anyOf": [
@@ -209,6 +219,11 @@
     },
     "ComponentsData": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "Selection": {
           "items": {
@@ -227,6 +242,11 @@
     },
     "DocumentReference": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "Url": {
           "anyOf": [
@@ -284,6 +304,11 @@
     "ExtensionsData": {
       "additionalProperties": false,
       "description": "The values a project allows (BCF 3.0 extensions.xml). A list given here replaces the\ndefault; a list left out leaves the field free (types and statuses: Plant as Code's).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "TopicTypes": {
           "anyOf": [
@@ -386,6 +411,11 @@
     },
     "Seal": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "sha256": {
           "pattern": "^[0-9a-f]{64}$",
@@ -415,6 +445,11 @@
     "Topic": {
       "additionalProperties": false,
       "description": "One finding (BCF Topic).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ServerAssignedId": {
           "description": "The finding's id, unique across the plant, e.g. <review>#<n>.",
@@ -752,6 +787,11 @@
     "TopicDeviation": {
       "additionalProperties": false,
       "description": "On a deviation review's topic: the finding the topic grades.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "rule": {
           "title": "Rule",
@@ -795,6 +835,11 @@
     "Viewpoint": {
       "additionalProperties": false,
       "description": "A view of the topic: the selected objects, and optionally a camera file and a snapshot\n(BCF's markup ViewPoint with its visualization's Components inline).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "Guid": {
           "anyOf": [
@@ -884,6 +929,11 @@
   },
   "additionalProperties": false,
   "description": "A review record (``review-<topic>.yaml``): its header and its topics.",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "enum": [

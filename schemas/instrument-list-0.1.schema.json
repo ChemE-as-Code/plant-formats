@@ -5,9 +5,14 @@
   "$defs": {
     "Instrument": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
-          "description": "Stable across tag changes; the DEXPI object's id once the P&ID is DEXPI YAML.",
+          "description": "Stable across tag changes; the list's own. A {ref} names the P&ID's object by the P&ID's id.",
           "pattern": "^[a-z][a-z0-9_]*$",
           "title": "Id",
           "type": "string",
@@ -524,7 +529,12 @@
     }
   },
   "additionalProperties": false,
-  "description": "A plant's instrument list (``instrument-list.yaml``).",
+  "description": "A plant's instrument list (``instrument-list.yaml``). 0.1 gains only the extension keys: its\n``pid`` names one P&ID, as it did.",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/instrument-list/0.1",

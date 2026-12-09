@@ -2,7 +2,8 @@
 schema: pac/format-overlay/0.1
 format: equipment-list
 documents: [equipment_list]
-schemas: [pac/equipment-list/0.1]
+schemas: [pac/equipment-list/0.1, pac/equipment-list/0.2]
+extensions: {keys: '^x-[a-z][a-z0-9-]*$', note: 'A tool''s own data on any object (ADR 0003): ignore keys that match.'}
 
 sections:
   - {path: pid, standard: pac}
@@ -10,11 +11,16 @@ sections:
   - {path: equipment, standard: DEXPI 2.0.1 Equipment}
 
 fields:
-  - {path: pid, type: text, mode: value, note: 'The alias of the plant''s DEXPI P&ID. Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'}
+  - path: pid
+    type: text
+    also: [list]
+    mode: value
+    note: 'The alias of the plant''s DEXPI P&ID, or a list of them, one per sheet. Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'
+  - {path: 'pid[*]', type: text, mode: value}
   - {path: description, type: text, mode: value}
   - {path: equipment, type: list, mode: value}
   - {path: 'equipment[*]', type: mapping, mode: value}
-  - {path: 'equipment[*].id', type: text, mode: value, note: Stable across tag changes; the DEXPI object's id once the P&ID is DEXPI YAML.}
+  - {path: 'equipment[*].id', type: text, mode: value, note: 'Stable across tag changes; the list''s own. A {ref} names the P&ID''s object by the P&ID''s id.'}
   - {path: 'equipment[*].note', type: text, mode: value}
   - {path: 'equipment[*].TagName', standard: DEXPI 2.0.1 TagName, type: text, mode: value_or_ref, note: 'Checked against tagging.yaml. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
   - {path: 'equipment[*].type', standard: DEXPI 2.0.1 class, type: text, mode: value_or_ref, note: 'One of the classes the tag''s code stands for. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
@@ -25,3 +31,16 @@ fields:
   - {path: 'equipment[*].UpperLimitDesignTemperature', standard: DEXPI 2.0.1 (Chamber), type: quantity, dimension: temperature, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
   - {path: 'equipment[*].LowerLimitDesignTemperature', standard: DEXPI 2.0.1 (Chamber), type: quantity, dimension: temperature, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
   - {path: 'equipment[*].MaterialOfConstructionCode', standard: DEXPI 2.0.1 (Chamber), type: text, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'equipment[*].dimensions', type: mapping, mode: value, note: 'Screening dimensions (added in 0.2); the list''s own, not the P&ID''s.'}
+  - {path: 'equipment[*].dimensions.provenance', type: text, mode: value}
+  - {path: 'equipment[*].dimensions.status', type: text, mode: value}
+  - {path: 'equipment[*].dimensions.source', type: text, mode: value, note: 'Where the dimensions come from, e.g. the sizing rule or tool.'}
+  - {path: 'equipment[*].dimensions.''outside diameter''', standard: CFIHOS 2.0 property name, type: quantity, dimension: length, mode: value}
+  - {path: 'equipment[*].dimensions.height', standard: CFIHOS 2.0 property name, type: quantity, dimension: length, mode: value, note: The overall height (envelope).}
+  - {path: 'equipment[*].dimensions.length', standard: CFIHOS 2.0 property name, type: quantity, dimension: length, mode: value, note: The overall length (envelope); a column or vessel's tangent length is the datasheet's 'length tan tan'.}
+  - {path: 'equipment[*].dimensions.width', standard: CFIHOS 2.0 property name, type: quantity, dimension: length, mode: value, note: The overall width (envelope).}
+  - {path: 'equipment[*].dimensions.''dry weight''', standard: CFIHOS 2.0 property name, type: quantity, dimension: mass, mode: value}
+  - {path: 'equipment[*].dimensions.''lift weight''', standard: pac, type: quantity, dimension: mass, mode: value, note: The heaviest single lift at erection.}
+  - {path: 'equipment[*].dimensions.''head type''', standard: pac, type: text, mode: value, note: 'e.g. ellipsoidal_2_1, torispherical, hemispherical, flat, cone_roof (as the datasheet''s heads).'}
+  - {path: 'equipment[*].dimensions.''support type''', standard: pac, type: text, mode: value, note: As the datasheet's support type.}
+  - {path: 'equipment[*].dimensions.orientation', standard: CFIHOS 2.0 property name, type: text, mode: value}

@@ -3,6 +3,7 @@ schema: pac/format-overlay/0.1
 format: hazardous-areas
 documents: [hazardous_areas]
 schemas: [pac/hazardous-areas/0.2]
+extensions: {keys: '^x-[a-z][a-z0-9-]*$', note: 'A tool''s own data on any object (ADR 0003): ignore keys that match.'}
 
 sections:
   - {path: classification_basis, standard: IEC 60079-10-1 / -10-2; NEC 505/506; ATEX 1999/92/EC}

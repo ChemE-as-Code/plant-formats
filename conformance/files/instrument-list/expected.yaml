@@ -6,3 +6,5 @@ il-set-point-misspelt.yaml:
   - {rule: pac.field-unknown, line: 4}
 il-duplicate-tag.yaml:
   - {rule: pac.value-invalid, line: 1}
+il-pid-list-in-0.1.yaml:
+  - {rule: pac.value-invalid, line: 2}

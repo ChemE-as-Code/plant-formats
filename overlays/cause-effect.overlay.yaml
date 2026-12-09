@@ -3,6 +3,7 @@ schema: pac/format-overlay/0.1
 format: cause-effect
 documents: [cause_effect]
 schemas: [pac/cause-effect/0.3, pac/cause-effect/0.4]
+extensions: {keys: '^x-[a-z][a-z0-9-]*$', note: 'A tool''s own data on any object (ADR 0003): ignore keys that match.'}
 
 sections:
   - {path: description, standard: pac}
@@ -25,7 +26,11 @@ fields:
   - {path: 'causes[*].initiators[*].trip_point.at_or_above', type: quantity, mode: value}
   - {path: 'causes[*].initiators[*].trip_point.below', type: quantity, mode: value}
   - {path: 'causes[*].initiators[*].trip_point.at_or_below', type: quantity, mode: value}
-  - {path: 'causes[*].initiators[*].healthy', type: mapping, mode: value, note: 'The healthy state, as a limit or in words.'}
+  - path: causes[*].initiators[*].healthy
+    type: mapping
+    also: [text]
+    mode: value
+    note: The healthy state, as a limit or in words.
   - {path: 'causes[*].initiators[*].healthy.above', type: quantity, mode: value}
   - {path: 'causes[*].initiators[*].healthy.at_or_above', type: quantity, mode: value}
   - {path: 'causes[*].initiators[*].healthy.below', type: quantity, mode: value}

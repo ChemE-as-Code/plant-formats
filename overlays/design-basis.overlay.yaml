@@ -3,6 +3,7 @@ schema: pac/format-overlay/0.1
 format: design-basis
 documents: [design_basis]
 schemas: [pac/design-basis/0.7, pac/design-basis/0.8]
+extensions: {keys: '^x-[a-z][a-z0-9-]*$', note: 'A tool''s own data on any object (ADR 0003): ignore keys that match.'}
 
 sections:
   - {path: description, standard: pac}
@@ -41,9 +42,17 @@ fields:
   - {path: IfcSite.status, type: text, mode: value}
   - {path: IfcSite.note, type: text, mode: value}
   - {path: IfcSite.RefElevation, standard: IFC 4.3 IfcSite, type: quantity, dimension: length, mode: value}
-  - {path: IfcSite.RefLatitude, standard: IFC 4.3 IfcSite, type: list, mode: value}
+  - path: IfcSite.RefLatitude
+    standard: IFC 4.3 IfcSite
+    type: list
+    also: [number]
+    mode: value
   - {path: 'IfcSite.RefLatitude[*]', type: number, mode: value}
-  - {path: IfcSite.RefLongitude, standard: IFC 4.3 IfcSite, type: list, mode: value}
+  - path: IfcSite.RefLongitude
+    standard: IFC 4.3 IfcSite
+    type: list
+    also: [number]
+    mode: value
   - {path: 'IfcSite.RefLongitude[*]', type: number, mode: value}
   - {path: IfcSite.TrueNorth, standard: IFC 4.3 IfcGeometricRepresentationContext.TrueNorth, type: list, mode: value, note: 'A direction [x, y] in the plant frame.'}
   - {path: 'IfcSite.TrueNorth[*]', type: number, mode: value}

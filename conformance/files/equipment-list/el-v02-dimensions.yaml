@@ -1,0 +1,17 @@
+schema: pac/equipment-list/0.2
+provenance: assumed
+x-cheme: {generated-by: cheme migrate}
+equipment:
+  - id: eq_v101
+    TagName: V-101
+    type: PressureVessel
+    dimensions:
+      source: L/D 3 sizing rule
+      outside diameter: {value: 1.2, unit: m}
+      height: {value: 4.5, unit: m}
+      dry weight: {value: 3.2, unit: t}
+      lift weight: {value: 3.4, unit: t}
+      head type: ellipsoidal_2_1
+      support type: skirt
+      orientation: vertical
+    x-cheme: {variant: standard}

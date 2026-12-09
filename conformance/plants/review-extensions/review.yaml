@@ -1,0 +1,8 @@
+schema: pac/bcf-review/0.2
+Stage: basic
+CreationAuthor: reviewer
+Topics:
+  - ServerAssignedId: r#1
+    Title: Agitator seal not specified
+    Viewpoints:
+      - Components: {Selection: [{AuthoringToolId: eq_r101}, {AuthoringToolId: eq_a101}]}

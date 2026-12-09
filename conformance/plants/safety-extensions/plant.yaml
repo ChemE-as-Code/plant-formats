@@ -1,0 +1,7 @@
+schema: pac/plant/0.1
+name: A tag written only in a tool's extension is no tag of the plant
+documents:
+  tagging: tagging.yaml
+  equipment_list: equipment-list.yaml
+  hazop: hazop.yaml
+order: [tagging, equipment_list, hazop]

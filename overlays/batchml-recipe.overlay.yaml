@@ -3,6 +3,7 @@ schema: pac/format-overlay/0.1
 format: batchml-recipe
 documents: [batchml_recipe]
 schemas: [pac/batchml-recipe/0.2]
+extensions: {keys: '^x-[a-z][a-z0-9-]*$', note: 'A tool''s own data on any object (ADR 0003): ignore keys that match.'}
 
 sections:
   - {path: GRecipe, standard: BatchML V0700 BatchML-GeneralRecipe}

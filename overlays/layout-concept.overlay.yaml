@@ -3,6 +3,7 @@ schema: pac/format-overlay/0.1
 format: layout-concept
 documents: [layout_concept]
 schemas: [pac/layout-concept/0.3]
+extensions: {keys: '^x-[a-z][a-z0-9-]*$', note: 'A tool''s own data on any object (ADR 0003): ignore keys that match.'}
 
 sections:
   - {path: plant, standard: pac}
@@ -72,7 +73,11 @@ fields:
   - {path: 'buildings[*].grid', standard: IFC 4.3 IfcGrid, type: mapping, mode: value}
   - {path: 'buildings[*].grid.x', type: quantity, dimension: length, mode: value, note: 'Column lines along x, as offsets from the origin.'}
   - {path: 'buildings[*].grid.y', type: quantity, dimension: length, mode: value, note: 'Column lines along y, as offsets from the origin.'}
-  - {path: 'buildings[*].walls', type: text, mode: value}
+  - path: buildings[*].walls
+    type: text
+    also: [list]
+    mode: value
+  - {path: 'buildings[*].walls[*]', type: text, mode: value}
   - {path: 'buildings[*].wall_material', type: text, mode: value}
   - {path: 'buildings[*].wall_thickness', type: quantity, dimension: length, mode: value, note: 0.2 m when left out.}
   - {path: 'buildings[*].openings', standard: IFC 4.3 IfcOpeningElement, type: list, mode: value}
@@ -112,7 +117,11 @@ fields:
   - {path: 'structures[*].levels[*].kind', type: text, mode: value}
   - {path: 'structures[*].levels[*].extent', type: quantity, dimension: length, mode: value, note: 'A structure level''s outline in the frame''s coordinates, from its origin; the whole frame when left out.'}
   - {path: 'structures[*].levels[*].use', type: text, mode: value, note: 'e.g. occasional, operation, maintenance'}
-  - {path: 'structures[*].bracing', type: text, mode: value}
+  - path: structures[*].bracing
+    type: text
+    also: [mapping]
+    mode: value
+  - {path: 'structures[*].bracing[*]', type: text, mode: value}
   - {path: 'structures[*].stairs', standard: IFC 4.3 IfcStair, type: list, mode: value}
   - {path: 'structures[*].stairs[*]', type: mapping, mode: value}
   - {path: 'structures[*].stairs[*].provenance', type: text, mode: value}
@@ -135,7 +144,11 @@ fields:
   - {path: 'structures[*].ladders[*].at', type: quantity, dimension: length, mode: value, note: 'Its foot, in the frame''s coordinates.'}
   - {path: 'structures[*].ladders[*].facing', type: text, mode: value}
   - {path: 'structures[*].enclosure', type: mapping, mode: value}
-  - {path: 'structures[*].enclosure.walls', type: text, mode: value}
+  - path: structures[*].enclosure.walls
+    type: text
+    also: [list]
+    mode: value
+  - {path: 'structures[*].enclosure.walls[*]', type: text, mode: value}
   - {path: 'structures[*].enclosure.height', type: quantity, dimension: length, mode: value}
   - {path: 'structures[*].enclosure.material', type: text, mode: value}
   - {path: 'structures[*].enclosure.thickness', type: quantity, dimension: length, mode: value, note: 0.2 m when left out.}

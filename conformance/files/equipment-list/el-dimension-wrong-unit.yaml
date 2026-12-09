@@ -1,0 +1,6 @@
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_v101
+    dimensions:
+      dry weight: {value: 3.2, unit: m}

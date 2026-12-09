@@ -6,6 +6,11 @@
     "Design": {
       "additionalProperties": false,
       "description": "The design conditions. The P&ID owns them (DEXPI chamber attributes): while the P&ID is\nnot DEXPI YAML, the equipment list holds them; either way the datasheet refers to them. A\nvalue written here is the datasheet's own (e.g. a vendor's rating above the design).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -180,6 +185,11 @@
     },
     "Envelope": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -284,6 +294,11 @@
     "HazardousArea": {
       "additionalProperties": false,
       "description": "The item's Ex marking under CFIHOS names; the designations are IEC 60079-0's.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -482,6 +497,11 @@
     },
     "Heads": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "top": {
           "anyOf": [
@@ -517,6 +537,11 @@
     },
     "Hydraulic": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -713,6 +738,11 @@
     },
     "Level": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "name": {
           "title": "Name",
@@ -767,6 +797,11 @@
     "Machine": {
       "additionalProperties": false,
       "description": "A machine's rating under CFIHOS names (added in 0.3; PaC 0.2 has motors and electrical).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -904,6 +939,11 @@
     "Mechanical": {
       "additionalProperties": false,
       "description": "How the item is built: PaC's mechanical datasheet, CFIHOS names where CFIHOS has them.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1335,6 +1375,11 @@
     "MechanicalNozzle": {
       "additionalProperties": false,
       "description": "A nozzle's place on the item, by the P&ID's nozzle id; its size is the P&ID's.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "nozzle": {
           "description": "The nozzle's id in the P&ID.",
@@ -1459,6 +1504,11 @@
     "Process": {
       "additionalProperties": false,
       "description": "What the item does: operating conditions under CFIHOS names, and PaC's levels and nozzle\npurposes. Values from the process model are written with their ``source`` until the process\nmodel is a shared document, then referred to.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -2011,6 +2061,11 @@
     },
     "ProcessNozzle": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "nozzle": {
           "description": "The nozzle's id in the P&ID.",
@@ -2296,6 +2351,11 @@
     },
     "Shell": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -2421,6 +2481,11 @@
     },
     "Support": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -2663,6 +2728,11 @@
     },
     "Weights": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -2768,6 +2838,11 @@
   },
   "additionalProperties": false,
   "description": "One equipment item's datasheet (``datasheets/<id>.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/datasheet/0.3",

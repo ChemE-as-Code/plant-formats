@@ -58,3 +58,17 @@ def test_cli_schema_check(tmp_path: Path) -> None:
     assert main(["schema", "--out", str(tmp_path), "--check"]) == 1
     assert main(["schema", "--out", str(tmp_path)]) == 0
     assert main(["schema", "--out", str(tmp_path), "--check"]) == 0
+
+
+def test_version_is_the_packages(capsys) -> None:
+    """``__version__`` and ``--version`` name the version pyproject.toml gives."""
+    import re
+
+    import plant_formats
+
+    pyproject = (Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8")
+    expected = re.search(r'^version = "(.+)"$', pyproject, re.M).group(1)  # tomllib needs Python 3.11
+    assert plant_formats.__version__ == expected
+    with pytest.raises(SystemExit):
+        main(["--version"])
+    assert capsys.readouterr().out.strip() == f"plant-formats {expected}"

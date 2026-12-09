@@ -3,6 +3,7 @@ schema: pac/format-overlay/0.1
 format: hazop
 documents: [hazop]
 schemas: [pac/hazop/0.3]
+extensions: {keys: '^x-[a-z][a-z0-9-]*$', note: 'A tool''s own data on any object (ADR 0003): ignore keys that match.'}
 
 sections:
   - {path: title, standard: pac}
