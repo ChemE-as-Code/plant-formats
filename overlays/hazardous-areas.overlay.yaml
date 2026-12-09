@@ -2,7 +2,7 @@
 schema: pac/format-overlay/0.1
 format: hazardous-areas
 documents: [hazardous_areas]
-schemas: [pac/hazardous-areas/0.2]
+schemas: [pac/hazardous-areas/0.2, pac/hazardous-areas/0.3]
 extensions: {keys: '^x-[a-z][a-z0-9-]*$', note: 'A tool''s own data on any object (ADR 0003): ignore keys that match.'}
 
 sections:
@@ -45,11 +45,7 @@ fields:
   - {path: 'sources_of_release[*].grade_of_release', standard: IEC 60079-10-1 concepts, type: text, mode: value}
   - {path: 'sources_of_release[*].item', type: text, mode: value, note: The equipment or line tag the release comes from.}
   - {path: 'sources_of_release[*].nozzle', type: text, mode: value, note: A nozzle of the item.}
-  - {path: 'sources_of_release[*].point', type: mapping, mode: value, note: 'Where, where the item does not say.'}
-  - {path: 'sources_of_release[*].point.x', type: number, mode: value}
-  - {path: 'sources_of_release[*].point.y', type: number, mode: value}
-  - {path: 'sources_of_release[*].point.z', type: number, mode: value}
-  - {path: 'sources_of_release[*].point.unit', type: text, mode: value, note: A UCUM length unit.}
+  - {path: 'sources_of_release[*].point', type: quantity, dimension: length, mode: value, note: 'Where, where the item does not say.'}
   - {path: 'sources_of_release[*].room', type: text, mode: value, note: The building's room id.}
   - {path: 'sources_of_release[*].type', type: text, mode: value}
   - {path: 'sources_of_release[*].ventilation', standard: IEC 60079-10-1 concepts, type: mapping, mode: value}
@@ -66,21 +62,9 @@ fields:
   - {path: 'sources_of_release[*].extent[*].below', type: quantity, dimension: length, mode: value}
   - {path: 'sources_of_release[*].extent[*].to_floor', type: bool, mode: value}
   - {path: 'sources_of_release[*].extent[*].distance', type: quantity, dimension: length, mode: value}
-  - {path: 'sources_of_release[*].extent[*].centre', type: mapping, mode: value}
-  - {path: 'sources_of_release[*].extent[*].centre.x', type: number, mode: value}
-  - {path: 'sources_of_release[*].extent[*].centre.y', type: number, mode: value}
-  - {path: 'sources_of_release[*].extent[*].centre.z', type: number, mode: value}
-  - {path: 'sources_of_release[*].extent[*].centre.unit', type: text, mode: value, note: A UCUM length unit.}
-  - {path: 'sources_of_release[*].extent[*].min', type: mapping, mode: value}
-  - {path: 'sources_of_release[*].extent[*].min.x', type: number, mode: value}
-  - {path: 'sources_of_release[*].extent[*].min.y', type: number, mode: value}
-  - {path: 'sources_of_release[*].extent[*].min.z', type: number, mode: value}
-  - {path: 'sources_of_release[*].extent[*].min.unit', type: text, mode: value, note: A UCUM length unit.}
-  - {path: 'sources_of_release[*].extent[*].max', type: mapping, mode: value}
-  - {path: 'sources_of_release[*].extent[*].max.x', type: number, mode: value}
-  - {path: 'sources_of_release[*].extent[*].max.y', type: number, mode: value}
-  - {path: 'sources_of_release[*].extent[*].max.z', type: number, mode: value}
-  - {path: 'sources_of_release[*].extent[*].max.unit', type: text, mode: value, note: A UCUM length unit.}
+  - {path: 'sources_of_release[*].extent[*].centre', type: quantity, dimension: length, mode: value}
+  - {path: 'sources_of_release[*].extent[*].min', type: quantity, dimension: length, mode: value}
+  - {path: 'sources_of_release[*].extent[*].max', type: quantity, dimension: length, mode: value}
   - {path: 'sources_of_release[*].extent[*].basis', type: text, mode: value, note: 'Where the extent comes from: a calculation, a table, a code''s figure.'}
   - {path: 'sources_of_release[*].status', type: text, mode: value}
   - {path: 'sources_of_release[*].note', type: text, mode: value}
@@ -101,21 +85,9 @@ fields:
   - {path: 'zones[*].box.below', type: quantity, dimension: length, mode: value}
   - {path: 'zones[*].box.to_floor', type: bool, mode: value}
   - {path: 'zones[*].box.distance', type: quantity, dimension: length, mode: value}
-  - {path: 'zones[*].box.centre', type: mapping, mode: value}
-  - {path: 'zones[*].box.centre.x', type: number, mode: value}
-  - {path: 'zones[*].box.centre.y', type: number, mode: value}
-  - {path: 'zones[*].box.centre.z', type: number, mode: value}
-  - {path: 'zones[*].box.centre.unit', type: text, mode: value, note: A UCUM length unit.}
-  - {path: 'zones[*].box.min', type: mapping, mode: value}
-  - {path: 'zones[*].box.min.x', type: number, mode: value}
-  - {path: 'zones[*].box.min.y', type: number, mode: value}
-  - {path: 'zones[*].box.min.z', type: number, mode: value}
-  - {path: 'zones[*].box.min.unit', type: text, mode: value, note: A UCUM length unit.}
-  - {path: 'zones[*].box.max', type: mapping, mode: value}
-  - {path: 'zones[*].box.max.x', type: number, mode: value}
-  - {path: 'zones[*].box.max.y', type: number, mode: value}
-  - {path: 'zones[*].box.max.z', type: number, mode: value}
-  - {path: 'zones[*].box.max.unit', type: text, mode: value, note: A UCUM length unit.}
+  - {path: 'zones[*].box.centre', type: quantity, dimension: length, mode: value}
+  - {path: 'zones[*].box.min', type: quantity, dimension: length, mode: value}
+  - {path: 'zones[*].box.max', type: quantity, dimension: length, mode: value}
   - {path: 'zones[*].box.basis', type: text, mode: value, note: 'Where the extent comes from: a calculation, a table, a code''s figure.'}
   - {path: 'zones[*].sources', type: list, mode: value}
   - path: zones[*].sources[*]

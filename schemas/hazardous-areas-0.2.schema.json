@@ -194,7 +194,16 @@
         "centre": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Position"
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/VectorQuantity",
+                  "x-dimension": "length"
+                },
+                {
+                  "$ref": "#/$defs/LegacyPosition"
+                }
+              ],
+              "x-dimension": "length"
             },
             {
               "type": "null"
@@ -205,7 +214,16 @@
         "min": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Position"
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/VectorQuantity",
+                  "x-dimension": "length"
+                },
+                {
+                  "$ref": "#/$defs/LegacyPosition"
+                }
+              ],
+              "x-dimension": "length"
             },
             {
               "type": "null"
@@ -216,7 +234,16 @@
         "max": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Position"
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/VectorQuantity",
+                  "x-dimension": "length"
+                },
+                {
+                  "$ref": "#/$defs/LegacyPosition"
+                }
+              ],
+              "x-dimension": "length"
             },
             {
               "type": "null"
@@ -247,9 +274,9 @@
       "title": "Extent",
       "type": "object"
     },
-    "Position": {
+    "LegacyPosition": {
       "additionalProperties": false,
-      "description": "A point in the plant frame, in one length unit: ``{x: 190, y: 114, z: 8, unit: m}``.",
+      "description": "0.2's spelling of a point, ``{x: 190, y: 114, z: 8, unit: m}``: still read, with a\n``pac.value-legacy`` warning (ADR 0004).",
       "patternProperties": {
         "^x-[a-z][a-z0-9-]*$": {
           "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
@@ -280,7 +307,7 @@
         "z",
         "unit"
       ],
-      "title": "Position",
+      "title": "LegacyPosition",
       "type": "object"
     },
     "Quantity": {
@@ -668,7 +695,16 @@
         "point": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Position"
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/VectorQuantity",
+                  "x-dimension": "length"
+                },
+                {
+                  "$ref": "#/$defs/LegacyPosition"
+                }
+              ],
+              "x-dimension": "length"
             },
             {
               "type": "null"
@@ -1132,6 +1168,169 @@
       "title": "Uncertainty",
       "type": "object"
     },
+    "VectorQuantity": {
+      "additionalProperties": false,
+      "description": "A vector quantity: several numbers in one unit, e.g. a point ``[x, y, z]``, a size\n``[length, width, height]`` or a box ``[x0, y0, x1, y1]`` (ADR 0004). Provenance, status and\nthe other fields work as for any quantity.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "VectorQuantity",
+      "type": "object"
+    },
     "Ventilation": {
       "additionalProperties": false,
       "patternProperties": {
@@ -1314,7 +1513,10 @@
   },
   "properties": {
     "schema": {
-      "const": "pac/hazardous-areas/0.2",
+      "enum": [
+        "pac/hazardous-areas/0.3",
+        "pac/hazardous-areas/0.2"
+      ],
       "title": "Schema",
       "type": "string"
     },

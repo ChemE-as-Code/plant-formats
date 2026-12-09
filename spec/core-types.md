@@ -107,6 +107,21 @@ deviation), `uniform` (`low`, `high`) or `triangular` (`low`, `high`, optional `
 `relative: true` (the default) the parameters are factors on the value; with `relative: false`
 they are in the value's unit. `basis` says where the uncertainty comes from.
 
+### Vector quantities
+
+A vector quantity is several numbers in one unit: a point `[x, y, z]`, a size, a box, a list of
+values. It has every field of a quantity, so provenance, status and inheritance work as above;
+a format declares how many numbers a field takes and the dimension of its unit.
+
+```yaml
+position: {value: [45, 30, 0], unit: m}          # a point [x, y, z]
+axis: {value: [[0, 8], [200, 8]], unit: m}        # a polyline: [[x, y], ...] or [[x, y, z], ...]
+```
+
+Positions are in the plant frame: x east, y north, z up, the origin at the site's south-west
+corner (layout-concept). Vector quantities moved here from the layout in 0.4 (ADR 0004); the layout
+and the hazardous areas use them.
+
 ### Inheritance
 
 A quantity without `provenance` (or `status`) takes it from the nearest enclosing object that
@@ -198,3 +213,4 @@ reason, is a deviation.
 | `pac.provenance-missing` | error | A quantity has no provenance, here or inherited |
 | `pac.tbd-not-draft` | error | `TBD` in a value that is checked or released |
 | `pac.unit-legacy` | warning | A pre-UCUM unit spelling |
+| `pac.value-legacy` | warning | A value written in an older spelling the format still reads, e.g. a point `{x, y, z, unit}` (ADR 0004) |

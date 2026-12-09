@@ -1,0 +1,7 @@
+schema: pac/plant/0.1
+name: An equipment list and its datasheets, compared through the crosswalk (ADR 0004)
+documents:
+  equipment_list: equipment-list.yaml
+  ds_v101: ds-v101.yaml
+  ds_p101: ds-p101.yaml
+order: [equipment_list, ds_v101, ds_p101]

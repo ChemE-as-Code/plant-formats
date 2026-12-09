@@ -108,7 +108,10 @@ def _quantity_rules(
     """The rules that need a quantity's context: inherited provenance and status, legacy units."""
     where = ".".join(map(str, path))
     findings = []
-    if provenance is None:
+    legacy_point = type(value).__name__ == "LegacyPoint"
+    if legacy_point:
+        findings.append(Finding(file, line, "warning", "pac.value-legacy", f"{where}: a point spelled {{x, y, z, unit}}, as before ADR 0004", f"write {{value: {list(value.value)}, unit: {value.unit!r}}}", ids, path))
+    if provenance is None and not legacy_point:
         findings.append(Finding(file, line, level, "pac.provenance-missing", f"{where}: no provenance, here or in an enclosing object", "state specified, given, assumed or calculated", ids, path))
     if isinstance(value, Quantity):
         if value.value == TBD and status not in (None, "draft"):

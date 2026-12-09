@@ -78,5 +78,6 @@ the shell's sizes are the P&ID's or `mechanical.shell`'s, the Ex marking is `haz
 | `pac.value-invalid` | error | A quantity of the wrong dimension; a derived field written; a gas group, dust group, protection level or temperature class not in IEC 60079-0's designations |
 | `pac.field-unknown`, `pac.field-missing`, `pac.provenance-missing` | error | As in the core types (a misspelt CFIHOS name is unknown) |
 | `pac.id-unresolved`, `pac.id-duplicate`, `pac.ref-type` | error | Across the plant: see [lists.md](lists.md) (the item is not in the equipment list; two datasheets for one item; a reference that does not lead to a quantity of the field's dimension) |
+| `pac.value-conflict` | warning | Across the plant: the datasheet and the equipment list write different values for one concept of the [crosswalk](lists.md#the-crosswalk-to-the-datasheet-04) (reported on the list) |
 
 Examples: [`examples/asu-1/datasheets/`](../examples/asu-1/datasheets/).

@@ -13,37 +13,54 @@ CC BY 4.0): classification_basis, substances, sources_of_release, zones, rooms, 
 substance's ``kind`` (adding oxidant, asphyxiant and toxic) and renames the fields that had a unit
 in their name (``layer_mm`` is ``layer``; the derived ``auto_ignition_c``, ``flash_point_c`` and
 ``lel_vol_pct`` are ``auto_ignition_temperature``, ``flash_point`` and ``lower_explosion_limit``).
+0.3 spells a position as a vector quantity, ``{value: [x, y, z], unit: m}``, as the layout does
+(ADR 0004); 0.2's ``{x, y, z, unit}`` is read with a warning.
 """
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, WrapValidator, model_validator
 
 from . import units
-from .core import Id, Ref, Status, Strict, meta, quantity
+from .core import Id, Point3, Ref, Status, Strict, VectorQuantity, meta, quantity
 from .documents import Document
 from .safety import Tag, known, unique
 
 _IEC60079_10_1 = "IEC 60079-10-1 concepts"
 
 
-class Position(Strict):
-    """A point in the plant frame, in one length unit: ``{x: 190, y: 114, z: 8, unit: m}``."""
+class LegacyPosition(Strict):
+    """0.2's spelling of a point, ``{x: 190, y: 114, z: 8, unit: m}``: still read, with a
+    ``pac.value-legacy`` warning (ADR 0004)."""
 
     x: float
     y: float
     z: float
     unit: str = Field(description="A UCUM length unit.")
 
-    @model_validator(mode="after")
-    def _length(self) -> Position:
+
+class LegacyPoint(VectorQuantity):
+    """A point read from 0.2's spelling. It is a vector quantity like any other; the validator
+    reports its spelling, and does not ask it for a provenance 0.2 could not write."""
+
+
+def _position(value: Any, handler: Any) -> Any:
+    if isinstance(value, dict) and "value" not in value and {"x", "y", "z", "unit"} <= set(value):
+        old = LegacyPosition.model_validate(value)
+        point = LegacyPoint(value=[old.x, old.y, old.z], unit=old.unit)
         try:
-            units.check(self.unit, "length")
+            units.check(units.legacy_replacement(point.unit) or point.unit, "length")
         except units.UnitError as exc:
             raise ValueError(str(exc)) from None
-        return self
+        return point
+    return handler(value)
+
+
+#: A point in the plant frame (x east, y north, z up): ``{value: [190, 114, 8], unit: m}``, a vector
+#: quantity as in the layout (ADR 0004). 0.2's ``{x, y, z, unit}`` is still read.
+Position = Annotated[Point3, WrapValidator(_position, json_schema_input_type=Point3 | LegacyPosition)]
 
 
 _SHAPE_FIELDS: dict[str, tuple[set[str], set[str]]] = {
@@ -200,7 +217,7 @@ class ExMarking(Strict):
 class HazardousAreas(Document):
     """A plant's area classification (``hazardous-areas.yaml``)."""
 
-    schema_: Literal["pac/hazardous-areas/0.2"] = Field(alias="schema")
+    schema_: Literal["pac/hazardous-areas/0.3", "pac/hazardous-areas/0.2"] = Field(alias="schema")
     classification_basis: ClassificationBasis | None = meta(default=None, standard="IEC 60079-10-1 / -10-2; NEC 505/506; ATEX 1999/92/EC")
     substances: list[Substance] = meta(default_factory=list, standard=_IEC60079_10_1)
     sources_of_release: list[SourceOfRelease] = meta(default_factory=list, standard=_IEC60079_10_1)
@@ -233,4 +250,4 @@ class HazardousAreas(Document):
         return self
 
 
-FORMATS = {"hazardous-areas": {"0.2": HazardousAreas}}
+FORMATS = {"hazardous-areas": {"0.2": HazardousAreas, "0.3": HazardousAreas}}

@@ -1,0 +1,15 @@
+schema: pac/equipment-list/0.2
+provenance: specified
+equipment:
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    LowerLimitDesignPressure: {value: -1, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 200, unit: Cel}
+    MaterialOfConstructionCode: CS
+  - id: eq_p101
+    TagName: P-101
+    type: CentrifugalPump
+    UpperLimitDesignPressure: {value: 16, unit: "bar{g}"}
+    MaterialOfConstructionCode: SS316

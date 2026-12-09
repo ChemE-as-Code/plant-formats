@@ -313,6 +313,75 @@ def quantity(dimension: str) -> Any:
     return Annotated[Quantity, AfterValidator(_dimension_check(dimension)), _Dimension(dimension)]
 
 
+class VectorQuantity(Quantity):
+    """A vector quantity: several numbers in one unit, e.g. a point ``[x, y, z]``, a size
+    ``[length, width, height]`` or a box ``[x0, y0, x1, y1]`` (ADR 0004). Provenance, status and
+    the other fields work as for any quantity."""
+
+    value: list[float] | Literal["TBD"]  # type: ignore[assignment]
+
+    @model_validator(mode="after")
+    def _finite(self) -> VectorQuantity:
+        if isinstance(self.value, list) and not all(math.isfinite(v) for v in self.value):
+            raise ValueError("every number of a vector must be finite")
+        return self
+
+
+class Polyline(Quantity):
+    """Points ``[[x, y], ...]`` or ``[[x, y, z], ...]`` in one unit: a road's or rack's axis, a
+    route."""
+
+    value: list[list[float]] | Literal["TBD"]  # type: ignore[assignment]
+
+    @model_validator(mode="after")
+    def _points(self) -> Polyline:
+        if isinstance(self.value, list):
+            if len(self.value) < 2:
+                raise ValueError("a polyline needs at least two points")
+            sizes = {len(p) for p in self.value}
+            if not sizes <= {2, 3} or len(sizes) != 1:
+                raise ValueError("every point has two numbers [x, y] or every point three [x, y, z]")
+            if not all(math.isfinite(v) for p in self.value for v in p):
+                raise ValueError("every number of a polyline must be finite")
+        return self
+
+
+def _count_check(counts: tuple[int, ...], what: str):
+    def check(q: VectorQuantity) -> VectorQuantity:
+        if isinstance(q.value, list) and counts and len(q.value) not in counts:
+            raise ValueError(f"{what} has {' or '.join(map(str, counts))} numbers, not {len(q.value)}")
+        return q
+
+    return check
+
+
+def vector(dimension: str, *counts: int, what: str = "the vector") -> Any:
+    """A ``VectorQuantity`` type with ``counts`` numbers (any number when empty), its unit of
+    ``dimension``."""
+    if dimension not in units.DIMENSIONS:
+        raise ValueError(f"unknown dimension {dimension!r}")
+    return Annotated[
+        VectorQuantity,
+        AfterValidator(_dimension_check(dimension)),
+        AfterValidator(_count_check(counts, what)),
+        _Dimension(dimension),
+    ]
+
+
+def _polyline_check(q: Polyline) -> Polyline:
+    return _dimension_check("length")(q)  # type: ignore[return-value]
+
+
+#: Points in the plant frame (x east, y north, z up), sizes and boxes, in a length unit.
+Point = vector("length", 2, 3, what="a point")
+Point3 = vector("length", 3, what="a point [x, y, z]")
+Box2 = vector("length", 4, what="a plan box [x0, y0, x1, y1]")
+Box3 = vector("length", 6, what="a box [x0, y0, z0, x1, y1, z1]")
+Size3 = vector("length", 3, what="a size [length, width, height]")
+#: A polyline in a length unit.
+Path3 = Annotated[Polyline, AfterValidator(_polyline_check), _Dimension("length")]
+
+
 #: Relative tolerance on a composition's sum.
 COMPOSITION_TOLERANCE = 1e-4
 

@@ -1,0 +1,7 @@
+schema: pac/datasheet/0.3
+provenance: specified
+equipment: eq_p101
+mechanical:
+  design:
+    upper limit design pressure: {ref: "equipment_list#equipment[eq_p101].UpperLimitDesignPressure"}
+    material: SS316

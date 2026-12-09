@@ -18,8 +18,9 @@ items have a shape, a size and clearances; `structures` is new.
 The plant frame: x east, y north, z up, the origin at the site's south-west corner. Angles are
 counter-clockwise seen from above, in `deg` or `rad`.
 
-A point, a size or a box is a **vector quantity**: one unit for all its numbers, with the
-provenance, status and source of any quantity (`pac.provenance-missing` applies):
+A point, a size or a box is a **vector quantity** ([core types](core-types.md#vector-quantities)):
+one unit for all its numbers, with the provenance, status and source of any quantity
+(`pac.provenance-missing` applies):
 
 ```yaml
 position: {value: [45, 30, 0], unit: m}          # [x, y, z]

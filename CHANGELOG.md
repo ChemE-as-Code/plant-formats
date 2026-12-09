@@ -1,6 +1,23 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.4.0 (unreleased)
+
+Vector quantities are core types, and the lists and datasheets have a crosswalk (ADR 0004).
+Every format still reads files written for 0.3.x.
+
+- `VectorQuantity` (with `vector(dimension, *counts)`, `Point`, `Point3`, `Box2`, `Box3`,
+  `Size3`, `Polyline`, `Path3`) moved from the layout into the core types (#19). The layout's
+  names stay; its schemas change only in the description of the type.
+- `pac/hazardous-areas/0.3`: a position is a vector quantity, `{value: [x, y, z], unit}`, as in
+  the layout. 0.2's `{x, y, z, unit}` is still read, in a file of either version, with the new
+  warning `pac.value-legacy`; such a point is not asked for a provenance. The JSON Schema accepts
+  both spellings.
+- The crosswalk between the equipment list's DEXPI names and the datasheet's CFIHOS names
+  (`spec/lists.md`, `lists.CROSSWALK`) (#20). `pac.value-conflict` now compares the design
+  pressures and temperatures and the material too, not only the dimensions; a gauge pressure is
+  compared with an absolute one over the standard atmosphere, and a reference is not compared.
+
+## 0.3.0 (2026-12-09)
 
 The lists hold the data the tools read (ADR 0003). Every format still reads files written for
 0.2.x.

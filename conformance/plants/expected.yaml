@@ -56,3 +56,6 @@ safety-extensions:
   - {file: hazop.yaml, rule: pac.tag-unknown, line: 3}
 review-extensions:
   - {file: review.yaml, rule: pac.object-unresolved, line: 7}
+crosswalk:
+  - {file: equipment-list.yaml, rule: pac.value-conflict, line: 8}
+  - {file: equipment-list.yaml, rule: pac.value-conflict, line: 10}
