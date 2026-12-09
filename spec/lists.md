@@ -79,9 +79,40 @@ names are the datasheet's CFIHOS 2.0 property names where CFIHOS has one.
 | `'support type'` | pac | As the datasheet's support type (`legs`, `skirt`, `saddles`, ...) |
 | `orientation` | CFIHOS 2.0 | `vertical` or `horizontal` |
 
-Compared with the datasheet: `'outside diameter'` with `mechanical.shell`, `length`, `width` and
-`height` with `mechanical.envelope`, `'dry weight'` with `mechanical.weights`, `orientation` and
-`'support type'` with `mechanical`'s; quantities in a common unit.
+Compared with the datasheet through the crosswalk below.
+
+### The crosswalk to the datasheet (0.4)
+
+The equipment list spells the P&ID's attributes with DEXPI 2.0.1's names; the datasheet spells
+its properties with CFIHOS 2.0's. Each follows its own standard (ADR 0002), so a concept both hold
+has two names. This table is the crosswalk between them (ADR 0004); it is `CROSSWALK` in
+`plant_formats.lists`, and the plant validator compares the two values wherever both files write
+one (`pac.value-conflict`). A reference on either side is followed first; a datasheet that
+refers to another item's value, or to another property of the same kind, is reported.
+
+| Concept | Equipment list (DEXPI 2.0.1) | Datasheet `mechanical` (CFIHOS 2.0) | Agrees when the datasheet's value is |
+| --- | --- | --- | --- |
+| Design pressure, upper | `UpperLimitDesignPressure` | `design.'upper limit design pressure'` | at or above the list's |
+| Design pressure, lower | `LowerLimitDesignPressure` | `design.'lower limit design pressure'` | at or below the list's |
+| Design temperature, upper | `UpperLimitDesignTemperature` | `design.'upper limit design temperature'` | at or above the list's |
+| Design temperature, lower | `LowerLimitDesignTemperature` | `design.'lower limit design temperature'` | at or below the list's |
+| Material of construction | `MaterialOfConstructionCode` | `design.material` | the same text, regardless of case and spacing (info) |
+| Outside diameter | `dimensions.'outside diameter'` | `shell.'outside diameter'` | equal |
+| Overall length, width, height | `dimensions.length`, `.width`, `.height` | `envelope.length`, `.width`, `.height` | equal |
+| Dry weight | `dimensions.'dry weight'` | `weights.'dry weight'` | equal |
+| Orientation | `dimensions.orientation` | `orientation` | equal |
+| Support type | `dimensions.'support type'` | `support.type` | equal |
+
+A datasheet may hold its own design value, e.g. a vendor's rating (see the datasheet's
+`mechanical.design`); a rating that covers the list's design envelope agrees with it. Quantities
+are compared in a common unit, a gauge pressure against an absolute one over the standard
+atmosphere (101.325 kPa): within 1e-4 of the larger magnitude, a pressure's gauge value
+(rounding, not an under-rating: 10 bar{g} agrees with 11.013 bar{a}), a temperature within
+0.05 K. -1 bar{g}, full vacuum, agrees with a lower limit of 0 bar{a}. Quantities of different
+dimensions are not compared (`pac.ref-type`), and a `TBD` agrees. References are resolved
+(whatever the selector's spelling) and followed, also through another datasheet; one that leads
+to another item's value is reported on the datasheet, at the reference. The finding is a warning,
+an info for the material.
 
 ## Line list
 
@@ -149,7 +180,7 @@ runs when the plant has the documents it needs):
 | `pac.tag-duplicate` | error | A tag is listed in two documents |
 | `pac.id-duplicate` | error | An id is in two lists of the same kind; two datasheets for one item |
 | `pac.id-unresolved` | error | A line end, a special item's `line`, `SensingLocation`, `PipingClassCode`, `InsulationType`, a datasheet's `equipment` or a level's `instrument` names nothing the plant's lists or pipe classes declare; a `pid` alias that is not a YAML document of the plant |
-| `pac.value-conflict` | warning | An item's `dimensions` and its datasheet give different values for the same property; a line ends at a special item that sits on another line |
+| `pac.value-conflict` | warning (info for the material) | An item and its datasheet disagree on one concept of the crosswalk, or the datasheet refers to another item's value; a line ends at a special item that sits on another line |
 | `pac.ref-type` | error | A `{ref}` in a field with a dimension does not lead (through references to references) to a quantity of that dimension |
 
 Conventional aliases (the overlays' `of:`): `equipment_list`, `line_list`, `instrument_list`,

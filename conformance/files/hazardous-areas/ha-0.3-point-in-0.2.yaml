@@ -1,0 +1,12 @@
+schema: pac/hazardous-areas/0.2
+provenance: assumed
+classification_basis: {method: "IEC 60079-10-1 concepts; outdoor", standards: [IEC 60079-10-1]}
+substances:
+  - {id: n2, component: nitrogen, kind: asphyxiant}
+sources_of_release:
+  - id: n2_vent
+    substance: n2
+    grade_of_release: primary
+    type: vent
+    point: {value: [3, 2, 12], unit: m}
+    extent: [{shape: sphere, radius: {value: 5, unit: m, provenance: given}}]

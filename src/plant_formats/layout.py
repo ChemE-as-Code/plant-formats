@@ -29,11 +29,15 @@ from pydantic import AfterValidator, Field, model_validator
 from . import units
 from .core import (
     Id,
+    Path3,
+    Polyline,
     Provenance,
     Quantity,
     Ref,
     Status,
     Strict,
+    VectorQuantity,
+    _count_check,
     _Dimension,
     _dimension_check,
     meta,
@@ -47,59 +51,17 @@ from .yamlio import Path, line_of
 # Geometry types
 
 
-class Lengths(Quantity):
+class Lengths(VectorQuantity):
     """A vector quantity: several numbers in one length unit, e.g. a point ``[x, y, z]``, a size
     ``[length, width, height]`` or a box ``[x0, y0, x1, y1]``. Provenance and status work as for
     any quantity."""
 
-    value: list[float] | Literal["TBD"]  # type: ignore[assignment]
-
-    @model_validator(mode="after")
-    def _finite(self) -> Lengths:
-        if isinstance(self.value, list) and not all(math.isfinite(v) for v in self.value):
-            raise ValueError("every number of a vector must be finite")
-        return self
-
-
-class Polyline(Quantity):
-    """Points ``[[x, y], ...]`` or ``[[x, y, z], ...]`` in one length unit: a road's or rack's
-    axis, a route."""
-
-    value: list[list[float]] | Literal["TBD"]  # type: ignore[assignment]
-
-    @model_validator(mode="after")
-    def _points(self) -> Polyline:
-        if isinstance(self.value, list):
-            if len(self.value) < 2:
-                raise ValueError("a polyline needs at least two points")
-            sizes = {len(p) for p in self.value}
-            if not sizes <= {2, 3} or len(sizes) != 1:
-                raise ValueError("every point has two numbers [x, y] or every point three [x, y, z]")
-            if not all(math.isfinite(v) for p in self.value for v in p):
-                raise ValueError("every number of a polyline must be finite")
-        return self
-
-
-def _count_check(counts: tuple[int, ...], what: str):
-    def check(q: Lengths) -> Lengths:
-        if isinstance(q.value, list) and counts and len(q.value) not in counts:
-            raise ValueError(f"{what} has {' or '.join(map(str, counts))} numbers, not {len(q.value)}")
-        return q
-
-    return check
-
 
 def lengths(*counts: int, what: str = "the vector") -> Any:
-    """A ``Lengths`` type with ``counts`` numbers (any number when empty), in a length unit."""
+    """A ``Lengths`` type with ``counts`` numbers (any number when empty), in a length unit: the
+    core ``VectorQuantity`` (ADR 0004) under the name the layout's published schemas use."""
     return Annotated[Lengths, AfterValidator(_dimension_check("length")), AfterValidator(_count_check(counts, what)), _Dimension("length")]
 
-
-def _polyline_check(q: Polyline) -> Polyline:
-    return _dimension_check("length")(q)  # type: ignore[return-value]
-
-
-#: A polyline in a length unit.
-Path3 = Annotated[Polyline, AfterValidator(_polyline_check), _Dimension("length")]
 
 ANGLE_UNITS = ("deg", "rad")
 

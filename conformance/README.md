@@ -6,7 +6,7 @@ CC BY 4.0.
 ## Core types: `core/*.yaml`
 
 ```yaml
-type: Quantity            # Quantity, Composition, Ref, Uncertainty or Unit
+type: Quantity            # Quantity, VectorQuantity, Composition, Ref, Uncertainty or Unit
 cases:
   - name: gauge pressure
     dimension: pressure   # optional: the dimension the field declares
@@ -14,7 +14,8 @@ cases:
     valid: true
 ```
 
-For `type: Unit`, `data` is the unit code. An implementation passes when it accepts exactly the
+For `type: Unit`, `data` is the unit code. For `type: VectorQuantity`, `count` (optional) lists
+how many numbers the field takes, e.g. `[3]` for a point `[x, y, z]`. An implementation passes when it accepts exactly the
 cases marked `valid: true`. Messages are not compared; they are each implementation's own.
 
 ## Files: `files/<format>/*.yaml` and `files/<format>/expected.yaml`

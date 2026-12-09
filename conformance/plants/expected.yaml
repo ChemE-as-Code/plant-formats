@@ -30,6 +30,8 @@ safety-links:
   - {file: hazardous-areas.yaml, rule: pac.component-unknown, line: 4}
 lists-crossfile:
   - {file: equipment-list.yaml, rule: pac.tag-class, line: 5}
+  - {file: ds-p101.yaml, rule: pac.value-conflict, line: 6}
+  - {file: ds-p101.yaml, rule: pac.value-conflict, line: 7}
   - {file: equipment-list.yaml, rule: pac.tag-invalid, line: 6}
   - {file: line-list.yaml, rule: pac.id-unresolved, line: 4}
   - {file: line-list.yaml, rule: pac.fluid-code, line: 5}
@@ -56,3 +58,8 @@ safety-extensions:
   - {file: hazop.yaml, rule: pac.tag-unknown, line: 3}
 review-extensions:
   - {file: review.yaml, rule: pac.object-unresolved, line: 7}
+crosswalk:
+  - {file: equipment-list.yaml, rule: pac.value-conflict, line: 8}
+  - {file: equipment-list.yaml, rule: pac.value-conflict, line: 10}
+  - {file: equipment-list.yaml, rule: pac.value-conflict, line: 19}
+  - {file: ds-v102.yaml, rule: pac.value-conflict, line: 7}

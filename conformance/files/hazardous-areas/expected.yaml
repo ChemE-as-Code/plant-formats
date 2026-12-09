@@ -7,6 +7,15 @@ ha-flammable-without-zone.yaml:
   - {rule: pac.value-invalid, line: 1}
 ha-grade.yaml:
   - {rule: pac.value-invalid, line: 11}
+ha-legacy-point-0.2-no-provenance.yaml: []
+ha-legacy-point-0.3-no-provenance.yaml:
+  - {rule: pac.value-legacy, line: 10}
+  - {rule: pac.provenance-missing, line: 10}
+ha-0.3-point-in-0.2.yaml:
+  - {rule: pac.schema-version, line: 11}
+ha-legacy-position.yaml: []
+ha-point-count.yaml:
+  - {rule: pac.value-invalid, line: 26}
 ha-position-not-length.yaml:
   - {rule: pac.value-invalid, line: 26}
 ha-source-nowhere.yaml:

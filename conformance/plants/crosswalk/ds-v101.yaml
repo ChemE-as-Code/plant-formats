@@ -1,0 +1,9 @@
+schema: pac/datasheet/0.3
+provenance: specified
+equipment: eq_v101
+mechanical:
+  design:
+    upper limit design pressure: {value: 11.01325, unit: "bar{a}"}
+    lower limit design pressure: {value: 0.5, unit: "bar{g}"}
+    upper limit design temperature: {value: 523.15, unit: K}
+    material: SS304

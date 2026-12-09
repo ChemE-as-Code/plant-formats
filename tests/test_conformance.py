@@ -9,11 +9,19 @@ import yaml
 from pydantic import TypeAdapter, ValidationError
 
 from plant_formats import units
-from plant_formats.core import Composition, Quantity, Ref, Uncertainty, quantity
+from plant_formats.core import (
+    Composition,
+    Quantity,
+    Ref,
+    Uncertainty,
+    VectorQuantity,
+    quantity,
+    vector,
+)
 from plant_formats.validate import validate_file
 
 ROOT = Path(__file__).parents[1] / "conformance"
-TYPES = {"Quantity": Quantity, "Composition": Composition, "Ref": Ref, "Uncertainty": Uncertainty}
+TYPES = {"Quantity": Quantity, "VectorQuantity": VectorQuantity, "Composition": Composition, "Ref": Ref, "Uncertainty": Uncertainty}
 
 
 def _cases():
@@ -31,7 +39,10 @@ def _accepts(type_name: str, case: dict) -> bool:
         except units.UnitError:
             return False
         return True
-    model = quantity(dimension) if dimension else TYPES[type_name]
+    if type_name == "VectorQuantity":
+        model = vector(dimension, *case.get("count", []))
+    else:
+        model = quantity(dimension) if dimension else TYPES[type_name]
     try:
         TypeAdapter(model).validate_python(case["data"])
     except ValidationError:

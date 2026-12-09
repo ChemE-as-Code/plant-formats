@@ -30,9 +30,30 @@ import types
 from collections.abc import Iterator, Mapping
 from typing import Annotated, Any, ClassVar, Literal, Union, get_args, get_origin
 
-from pydantic import BaseModel, Discriminator, Field, StringConstraints, Tag, ValidationError, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    Discriminator,
+    Field,
+    StringConstraints,
+    Tag,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
 
-from .core import Id, Provenance, Quantity, Ref, Status, Strict, _Dimension, meta, quantity, unit_of
+from . import units
+from .core import (
+    Id,
+    Provenance,
+    Quantity,
+    Ref,
+    Status,
+    Strict,
+    _Dimension,
+    meta,
+    quantity,
+    unit_of,
+)
 from .datasheets import Datasheet, SupportType, value_or_ref
 from .documents import Document, UnknownFormat, model_for
 from .findings import Finding
@@ -508,49 +529,206 @@ def _check_ids(plant: _Plant, tagging: Tagging | None) -> None:
 
 
 #: An equipment list's dimension and the datasheet property it must agree with (``pac.value-conflict``).
-_DATASHEET_DIMENSIONS = (
-    ("outside_diameter", ("shell", "outside_diameter")),
-    ("length", ("envelope", "length")),
-    ("width", ("envelope", "width")),
-    ("height", ("envelope", "height")),
-    ("dry_weight", ("weights", "dry_weight")),
-    ("orientation", ("orientation",)),
-    ("support_type", ("support", "type")),
+#: The crosswalk between the equipment list (DEXPI 2.0.1 attribute names) and the datasheet
+#: (CFIHOS 2.0 property names) (ADR 0004): the list field's path under an item, the datasheet
+#: field's path under ``mechanical``, and how the two values must relate: ``equal``; ``upper``,
+#: the datasheet's rating at or above the list's design value; ``lower``, at or below it.
+#: spec/lists.md shows it as a table.
+CROSSWALK: tuple[tuple[tuple[str, ...], tuple[str, ...], str], ...] = (
+    (("UpperLimitDesignPressure",), ("design", "upper_limit_design_pressure"), "upper"),
+    (("LowerLimitDesignPressure",), ("design", "lower_limit_design_pressure"), "lower"),
+    (("UpperLimitDesignTemperature",), ("design", "upper_limit_design_temperature"), "upper"),
+    (("LowerLimitDesignTemperature",), ("design", "lower_limit_design_temperature"), "lower"),
+    (("MaterialOfConstructionCode",), ("design", "material"), "equal"),
+    (("dimensions", "outside_diameter"), ("shell", "outside_diameter"), "equal"),
+    (("dimensions", "length"), ("envelope", "length"), "equal"),
+    (("dimensions", "width"), ("envelope", "width"), "equal"),
+    (("dimensions", "height"), ("envelope", "height"), "equal"),
+    (("dimensions", "dry_weight"), ("weights", "dry_weight"), "equal"),
+    (("dimensions", "orientation"), ("orientation",), "equal"),
+    (("dimensions", "support_type"), ("support", "type"), "equal"),
 )
 
+#: The standard atmosphere, which a gauge pressure is above (Pa).
+_ATMOSPHERE = 101325.0
+#: The relative tolerance of a comparison: values are written rounded (``11.013 bar{a}`` for
+#: ``10 bar{g}``, a difference of 2.5e-5). It is taken of a pressure's gauge value, so that a few
+#: millibar on a tank are not lost in the atmosphere.
+TOLERANCE = 1e-4
+#: The absolute tolerance of a temperature (K): ``Cel`` and ``K`` written to two decimals agree.
+TEMPERATURE_TOLERANCE = 0.05
+_TEMPERATURE = units.DIMENSIONS["temperature"]
+_PRESSURE = units.DIMENSIONS["pressure"]
 
-def _same(listed: Any, written: Any) -> bool:
-    """Whether two values agree: quantities in a common unit (to 1e-6 relative), texts as written."""
-    if isinstance(listed, Quantity) and isinstance(written, Quantity):
-        if not (isinstance(listed.value, float) and isinstance(written.value, float)):
-            return True  # a TBD is no conflict
-        a, b = unit_of(listed.unit)[0].to_si(listed.value), unit_of(written.unit)[0].to_si(written.value)
-        return abs(a - b) <= 1e-6 * max(abs(a), abs(b), 1e-12)
+
+def _absolute(q: Quantity) -> tuple[float, Any]:
+    """``q`` in SI, a gauge pressure as absolute over the standard atmosphere; and its unit."""
+    unit = unit_of(q.unit)[0]
+    value = unit.to_si(float(q.value))  # type: ignore[arg-type]
+    return value + (_ATMOSPHERE if unit.pressure_reference == "gauge" else 0.0), unit
+
+
+def _full_vacuum(q: Quantity, unit: Any) -> bool:
+    """-1 bar(g), the usual spelling of full vacuum (it is 0 bar(a) less 1.3 kPa)."""
+    return unit.pressure_reference == "gauge" and abs(unit.to_si(float(q.value)) + 1e5) <= 1.0  # type: ignore[arg-type]
+
+
+def _known(q: Any) -> bool:
+    return isinstance(q, Quantity) and isinstance(q.value, float)
+
+
+def _agrees(listed: Any, written: Any, relation: str = "equal") -> bool:
+    """Whether the datasheet's value ``written`` stands in ``relation`` to the list's ``listed``.
+
+    Quantities are compared in a common unit: within ``TOLERANCE`` of the larger magnitude (a
+    pressure's gauge value), a temperature within ``TEMPERATURE_TOLERANCE``; a gauge pressure
+    against an absolute one over the standard atmosphere, -1 bar(g) as full vacuum. Quantities of
+    different dimensions are not compared (``pac.ref-type`` reports a reference to one). Texts are
+    compared without regard to case and whitespace. A ``TBD`` agrees.
+    """
+    if isinstance(listed, Quantity) or isinstance(written, Quantity):
+        if not (_known(listed) and _known(written)):
+            return True
+        a, unit_a = _absolute(listed)
+        b, unit_b = _absolute(written)
+        if unit_a.vector != unit_b.vector:
+            return True
+        if relation == "lower" and _full_vacuum(written, unit_b):
+            b = 0.0
+        if relation == "lower" and _full_vacuum(listed, unit_a):
+            a = 0.0
+        if unit_a.vector == _TEMPERATURE:
+            slack = TEMPERATURE_TOLERANCE
+        elif unit_a.vector == _PRESSURE:
+            slack = TOLERANCE * max(abs(a - _ATMOSPHERE), abs(b - _ATMOSPHERE), 1.0)
+        else:
+            slack = TOLERANCE * max(abs(a), abs(b), 1e-12)
+        if relation == "upper":
+            return b >= a - slack
+        if relation == "lower":
+            return b <= a + slack
+        return abs(a - b) <= slack
+    if "TBD" in (listed, written):
+        return True
+    if isinstance(listed, str) and isinstance(written, str):
+        return "".join(listed.split()).casefold() == "".join(written.split()).casefold()
     return listed == written
 
 
-def _check_dimensions(plant: _Plant) -> None:
-    """An item's dimensions in the equipment list agree with its datasheet where both give one."""
+def _at(node: Any, steps: tuple[str, ...]) -> Any:
+    for step in steps:
+        node = getattr(node, step, None) if node is not None else None
+    return node
+
+
+def _field_path(model: Any, steps: tuple[str, ...]) -> tuple[str, ...]:
+    """The YAML spelling (alias) of a field path under ``model``."""
+    path = []
+    for step in steps:
+        info = type(model).model_fields[step]
+        path.append(info.alias or step)
+        model = getattr(model, step)
+    return tuple(path)
+
+
+def _followed(plant: _Plant, value: Any) -> tuple[Any, list[Any]]:
+    """A value with its reference followed through references to references: the quantity or text
+    it leads to, and every node passed on the way. ``(None, nodes)`` when it leads nowhere: an
+    unresolved reference (``pac.ref-unresolved`` reports it), a cycle, or no quantity or text."""
+    if not isinstance(value, Ref):
+        return value, []
+    passed: list[Any] = []
+    target: Any = value.ref
+    try:
+        for _ in range(8):
+            target = resolve(target, plant.data)
+            passed.append(target)
+            if not (isinstance(target, dict) and set(target) == {"ref"} and isinstance(target["ref"], str)):
+                break
+            target = target["ref"]
+        else:
+            return None, passed  # still a reference after 8 steps: a cycle
+    except RefError:
+        return None, passed
+    if isinstance(target, dict) and "value" in target and isinstance(target.get("unit"), str):
+        try:
+            return Quantity.model_validate({k: v for k, v in target.items() if k in ("value", "unit")}), passed
+        except ValueError:
+            return None, passed
+    return (target if isinstance(target, str) else None), passed
+
+
+def _crosswalk_nodes(plant: _Plant) -> dict[int, tuple[str, str]]:
+    """The raw node of every crosswalked design field of every equipment list item, by identity:
+    ``id(node)`` -> (item id, DEXPI field)."""
+    nodes: dict[int, tuple[str, str]] = {}
+    for alias, _ in plant.of(EquipmentList):
+        for raw in (plant.data.get(alias) or {}).get("equipment") or []:
+            if not isinstance(raw, dict):
+                continue
+            for list_steps, _, _ in CROSSWALK:
+                if list_steps[0] != "dimensions" and isinstance(raw.get(list_steps[-1]), (dict, str)):
+                    nodes[id(raw[list_steps[-1]])] = (str(raw.get("id")), list_steps[-1])
+    return nodes
+
+
+def _kind(field: str) -> str:
+    """What a design field is of: a pressure, a temperature, or itself."""
+    return next((k for k in ("Pressure", "Temperature") if k in field), field)
+
+
+def _list_path(item: Any, index: int, steps: tuple[str, ...]) -> Path:
+    """Where an item's crosswalked field is written, or the item itself when it has none."""
+    return ("equipment", index, *_field_path(item, steps)) if _at(item, steps) is not None else ("equipment", index)
+
+
+def _check_against_datasheets(plant: _Plant) -> None:
+    """An item's values in the equipment list and its datasheet agree, concept by concept of the
+    ``CROSSWALK``, wherever both give one; references are followed first. A datasheet that refers
+    to another item's value, or to another property of the same kind of its own item, is
+    reported at its reference."""
     sheets: dict[str, tuple[str, Datasheet]] = {}
     for alias, sheet in plant.of(Datasheet):
         sheets.setdefault(sheet.equipment, (alias, sheet))  # a second datasheet is pac.id-duplicate
+    owners = _crosswalk_nodes(plant)
     for alias, plant_list in plant.of(EquipmentList):
         for i, item in enumerate(plant_list.equipment):
-            if item.dimensions is None or item.id not in sheets or sheets[item.id][1].mechanical is None:
+            if item.id not in sheets or sheets[item.id][1].mechanical is None:
                 continue
             sheet_alias, sheet = sheets[item.id]
-            for name, steps in _DATASHEET_DIMENSIONS:
-                listed = getattr(item.dimensions, name)
-                node: Any = sheet.mechanical
-                for step in steps:
-                    node = getattr(node, step, None) if node is not None else None
-                if listed is None or node is None or _same(listed, node):
+            sheet_file = plant.loaded[sheet_alias][0]
+            for list_steps, sheet_steps, relation in CROSSWALK:
+                listed, _ = _followed(plant, _at(item, list_steps))
+                written_value = _at(sheet.mechanical, sheet_steps)
+                written, passed = _followed(plant, written_value)
+                owner = next((owners[id(node)] for node in passed if id(node) in owners), None)
+                if owner is not None and list_steps[0] != "dimensions":
+                    other_item = owner[0] != item.id
+                    other_property = owner[1] != list_steps[-1] and _kind(owner[1]) == _kind(list_steps[-1])
+                    if other_item or other_property:
+                        what = f"item {owner[0]}'s {owner[1]}" if other_item else f"this item's {owner[1]}"
+                        plant.add(sheet_alias, ("mechanical", *_field_path(sheet.mechanical, sheet_steps)), "pac.value-conflict",
+                                  f"refers to {what}, not to {item.id}'s {list_steps[-1]} in the equipment list",
+                                  f"refer to {plant_list_ref(alias, item.id, list_steps[-1])}", (item.id,), level="warning")
+                        continue
+                if listed is None or written is None or _agrees(listed, written, relation):
                     continue
-                field_alias = type(item.dimensions).model_fields[name].alias or name
-                shown = f"{node.value} {node.unit}" if isinstance(node, Quantity) else repr(node)
-                plant.add(alias, ("equipment", i, "dimensions", field_alias), "pac.value-conflict",
-                          f"differs from the datasheet {plant.loaded[sheet_alias][0]} ({shown})",
-                          "keep one value: the datasheet's is the engineered one", (item.id,), level="warning")
+                shown = f"{written.value} {written.unit}" if isinstance(written, Quantity) else repr(written)
+                if relation == "upper":
+                    message, hint = f"the datasheet {sheet_file} rates it below this design value ({shown})", "raise the datasheet's rating to the design value, or refer to the list's value"
+                elif relation == "lower":
+                    message, hint = f"the datasheet {sheet_file} rates it above this design value ({shown})", "lower the datasheet's rating to the design value, or refer to the list's value"
+                elif list_steps[0] == "dimensions":
+                    message, hint = f"differs from the datasheet {sheet_file} ({shown})", "keep one value: the datasheet's is the engineered one"
+                else:
+                    message, hint = f"differs from the datasheet {sheet_file} ({shown})", "write it once: the datasheet refers to the list's value"
+                level = "info" if list_steps == ("MaterialOfConstructionCode",) else "warning"
+                plant.add(alias, _list_path(item, i, list_steps), "pac.value-conflict", message, hint, (item.id,), level=level)
+
+
+def plant_list_ref(alias: str, item_id: str, field: str) -> str:
+    """The reference text of an equipment list item's field."""
+    return f'{{ref: "{alias}#equipment[{item_id}].{field}"}}'
 
 
 def _check_ref_dimensions(plant: _Plant) -> None:
@@ -584,7 +762,7 @@ def plant_findings(loaded: Loaded) -> list[Finding]:
     tagging = taggings[0][1] if taggings else None
     _check_tags(plant, tagging)
     _check_ids(plant, tagging)
-    _check_dimensions(plant)
+    _check_against_datasheets(plant)
     _check_ref_dimensions(plant)
     return plant.findings
 

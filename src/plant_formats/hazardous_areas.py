@@ -1,4 +1,4 @@
-"""``pac/hazardous-areas/0.2``: a plant's hazardous area classification.
+"""``pac/hazardous-areas/0.3``: a plant's hazardous area classification (it reads 0.2).
 
 After IEC 60079-10-1 (gas and vapour: sources of release, grade of release, ventilation, zones 0,
 1, 2 and their extent) and IEC 60079-10-2 (combustible dust: zones 20, 21, 22); names only. The
@@ -13,38 +13,63 @@ CC BY 4.0): classification_basis, substances, sources_of_release, zones, rooms, 
 substance's ``kind`` (adding oxidant, asphyxiant and toxic) and renames the fields that had a unit
 in their name (``layer_mm`` is ``layer``; the derived ``auto_ignition_c``, ``flash_point_c`` and
 ``lel_vol_pct`` are ``auto_ignition_temperature``, ``flash_point`` and ``lower_explosion_limit``).
+0.3 spells a position as a vector quantity, ``{value: [x, y, z], unit: m}``, as the layout does
+(ADR 0004); 0.2's ``{x, y, z, unit}`` is read with a warning.
 """
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, WrapSerializer, WrapValidator, model_validator
 
 from . import units
-from .core import Id, Ref, Status, Strict, meta, quantity
+from .core import Id, LegacyPoint, Point3, Ref, Status, Strict, meta, quantity
 from .documents import Document
 from .safety import Tag, known, unique
 
 _IEC60079_10_1 = "IEC 60079-10-1 concepts"
 
 
-class Position(Strict):
-    """A point in the plant frame, in one length unit: ``{x: 190, y: 114, z: 8, unit: m}``."""
+class LegacyPosition(Strict):
+    """0.2's spelling of a point, ``{x: 190, y: 114, z: 8, unit: m}``: still read, with a
+    ``pac.value-legacy`` warning (ADR 0004)."""
 
     x: float
     y: float
     z: float
     unit: str = Field(description="A UCUM length unit.")
 
-    @model_validator(mode="after")
-    def _length(self) -> Position:
+
+def _dump_position(value: Any, handler: Any) -> Any:
+    """A point read in 0.2's spelling is written in it: a 0.2 file survives a load and a dump."""
+    return value.model_dump(by_alias=True) if isinstance(value, LegacyPoint) else handler(value)
+
+
+def _position(value: Any, handler: Any) -> Any:
+    if isinstance(value, dict) and "value" not in value and {"x", "y", "z"} & set(value):
+        old = LegacyPosition.model_validate(value)  # its errors: "z" is required, an unknown key
         try:
-            units.check(self.unit, "length")
+            units.check(old.unit, "length")
         except units.UnitError as exc:
             raise ValueError(str(exc)) from None
-        return self
+        # x-<tool> keys stay on the point, as they did on 0.2's Position.
+        return LegacyPoint.model_validate({"value": [old.x, old.y, old.z], "unit": old.unit, **old.extensions})
+    return handler(value)
 
+
+#: A point in the plant frame (x east, y north, z up): ``{value: [190, 114, 8], unit: m}``, a vector
+#: quantity as in the layout (ADR 0004). 0.2's ``{x, y, z, unit}`` is still read. Until 0.3 this
+#: was a class with fields ``x``, ``y``, ``z``, ``unit``; a point now has ``x``, ``y``, ``z`` as
+#: properties and ``value`` and ``unit`` as fields.
+Position = Annotated[
+    Point3,
+    WrapValidator(_position, json_schema_input_type=Point3 | LegacyPosition),
+    WrapSerializer(_dump_position),
+]
+
+
+_POSITION = "A point [x, y, z] in the plant frame, {value: [x, y, z], unit}; a 0.2 file writes {x, y, z, unit}."
 
 _SHAPE_FIELDS: dict[str, tuple[set[str], set[str]]] = {
     # required, allowed
@@ -70,9 +95,9 @@ class Extent(Strict):
     below: quantity("length") | None = None  # type: ignore[valid-type]
     to_floor: bool | None = None
     distance: quantity("length") | None = None  # type: ignore[valid-type]
-    centre: Position | None = None
-    min: Position | None = None
-    max: Position | None = None
+    centre: Position | None = meta(default=None, description=_POSITION)
+    min: Position | None = meta(default=None, description=_POSITION)
+    max: Position | None = meta(default=None, description=_POSITION)
     basis: str | None = meta(default=None, description="Where the extent comes from: a calculation, a table, a code's figure.")
 
     @model_validator(mode="after")
@@ -144,7 +169,7 @@ class SourceOfRelease(Strict):
     grade_of_release: Literal["continuous", "primary", "secondary"] = meta(standard=_IEC60079_10_1)
     item: Tag | None = meta(default=None, description="The equipment or line tag the release comes from.")
     nozzle: str | None = meta(default=None, description="A nozzle of the item.")
-    point: Position | None = meta(default=None, description="Where, where the item does not say.")
+    point: Position | None = meta(default=None, description=f"Where, where the item does not say. {_POSITION}")
     room: str | None = meta(default=None, description="The building's room id.")
     type: SourceType | None = None
     ventilation: Ventilation | None = meta(default=None, standard=_IEC60079_10_1)
@@ -200,7 +225,7 @@ class ExMarking(Strict):
 class HazardousAreas(Document):
     """A plant's area classification (``hazardous-areas.yaml``)."""
 
-    schema_: Literal["pac/hazardous-areas/0.2"] = Field(alias="schema")
+    schema_: Literal["pac/hazardous-areas/0.3", "pac/hazardous-areas/0.2"] = Field(alias="schema")
     classification_basis: ClassificationBasis | None = meta(default=None, standard="IEC 60079-10-1 / -10-2; NEC 505/506; ATEX 1999/92/EC")
     substances: list[Substance] = meta(default_factory=list, standard=_IEC60079_10_1)
     sources_of_release: list[SourceOfRelease] = meta(default_factory=list, standard=_IEC60079_10_1)
@@ -233,4 +258,4 @@ class HazardousAreas(Document):
         return self
 
 
-FORMATS = {"hazardous-areas": {"0.2": HazardousAreas}}
+FORMATS = {"hazardous-areas": {"0.2": HazardousAreas, "0.3": HazardousAreas}}

@@ -1,6 +1,33 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.4.0 (unreleased)
+
+Vector quantities are core types, and the lists and datasheets have a crosswalk (ADR 0004).
+Every format still reads files written for 0.3.x.
+
+- `VectorQuantity` (with `vector(dimension, *counts)`, `Point`, `Point3`, `Box2`, `Box3`,
+  `Size3`, `Polyline`, `Path3`) is a core type (#19), in the core schema and with conformance
+  cases (a `count` key for core cases). A vector of three numbers has `x`, `y`, `z` properties.
+  The layout keeps its own `Lengths`, so the layout and routing schemas are unchanged.
+- `pac/hazardous-areas/0.3`: a position is a vector quantity, `{value: [x, y, z], unit}`, as in
+  the layout. A 0.2 file reads and dumps as it did, in its own spelling, without a finding. In a
+  0.3 file the old spelling is read with the new warning `pac.value-legacy` and needs a
+  provenance. A 0.3 spelling in a 0.2 file is read with the new warning `pac.schema-version`. The
+  published 0.2 schema is unchanged; the 0.3 schema accepts both spellings, and the overlay
+  describes both. **Python API:** `hazardous_areas.Position`
+  is now the type of a point (a vector quantity), no longer a class with fields `x`, `y`, `z`,
+  `unit`; `LegacyPosition` is the old shape.
+- The crosswalk between the equipment list's DEXPI names and the datasheet's CFIHOS names
+  (`spec/lists.md`, `lists.CROSSWALK`) (#20). `pac.value-conflict` now compares the design
+  pressures, temperatures and material too, not only the dimensions; references are resolved and
+  followed. A datasheet's rating may cover more than the design (an upper limit at or above the
+  list's, a lower at or below). The tolerance hides rounding only: 1e-4 of a pressure's gauge
+  value or of another magnitude, 0.05 K for a temperature; -1 bar{g} is full vacuum. A material
+  differs only as info, compared without case and whitespace. **New warnings** on existing plants
+  whose equipment list (0.1 or 0.2) and datasheets disagree, or whose datasheet refers to another
+  item's value.
+
+## 0.3.0 (2026-12-09)
 
 The lists hold the data the tools read (ADR 0003). Every format still reads files written for
 0.2.x.
