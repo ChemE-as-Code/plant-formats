@@ -5,6 +5,11 @@
   "$defs": {
     "DeferredDefect": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "rule": {
           "description": "The finding's rule id, e.g. pac.unit-legacy or cheme.line-crossing; * and ? match any.",
@@ -154,6 +159,11 @@
     },
     "Deviation": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "rule": {
           "description": "The finding's rule id, e.g. pac.unit-legacy or cheme.line-crossing; * and ? match any.",
@@ -377,6 +387,11 @@
   },
   "additionalProperties": false,
   "description": "The plant's accepted findings (``deviations.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "enum": [

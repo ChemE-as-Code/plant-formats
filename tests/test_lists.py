@@ -23,6 +23,7 @@ ASU_DOCUMENTS = {
     "pipe_classes": "pipe-classes.yaml",
     "equipment_list": "equipment-list.yaml",
     "line_list": "line-list.yaml",
+    "special_item_list": "special-item-list.yaml",
     "instrument_list": "instrument-list.yaml",
     "ds_k1101": "datasheets/eq_k1101.yaml",
     "ds_c3101": "datasheets/eq_c3101.yaml",
@@ -116,7 +117,7 @@ def test_value_or_ref_reports_only_the_branch_written() -> None:
     assert finding.message == "equipment.0.UpperLimitDesignPressure: 'K' is not a unit of pressure"
 
 
-@pytest.mark.parametrize("name", ["equipment-list", "line-list", "instrument-list", "datasheet", "pipe-classes"])
+@pytest.mark.parametrize("name", ["equipment-list", "line-list", "instrument-list", "special-item-list", "datasheet", "pipe-classes"])
 def test_valid_files_pass_their_json_schema(name: str) -> None:
     """A tool that only has the JSON Schema accepts every valid file of the family."""
     schemas = schema.format_schemas()
@@ -165,3 +166,72 @@ def test_datasheet_overlay_keeps_pacs_cfihos_names() -> None:
     assert fields["hazardous_area.'explosion protection zone'"]["mode"] == "derived"
     assert fields["mechanical.design.'upper limit design pressure'"]["mode"] == "value_or_ref"
     assert fields["mechanical.design.'upper limit design pressure'"]["dimension"] == "pressure"
+
+
+# ---- ADR 0003: lists 0.2 and extension keys ---------------------------------------------------
+
+
+def test_extension_keys_are_kept_and_written_back() -> None:
+    """A tool's x- keys on a document, an item and a nested object survive a round trip and are
+    never validated."""
+    from plant_formats.lists import EquipmentList
+
+    data = {
+        "schema": "pac/equipment-list/0.2",
+        "x-cheme": {"generated-by": "cheme", "anything": [1, {"provenance": "estimated"}]},
+        "equipment": [{"id": "eq_v101", "x-cheme": {"variant": "standard"}, "dimensions": {"x-cheme": {"fingerprint": "abc"}}}],
+    }
+    model = EquipmentList.model_validate(data)
+    assert model.extensions == {"x-cheme": data["x-cheme"]}
+    assert model.equipment[0].extensions == {"x-cheme": {"variant": "standard"}}
+    dumped = model.model_dump(by_alias=True, exclude_none=True, exclude_defaults=True)
+    assert dumped["x-cheme"] == data["x-cheme"]
+    assert dumped["equipment"][0]["x-cheme"] == {"variant": "standard"}
+    assert dumped["equipment"][0]["dimensions"]["x-cheme"] == {"fingerprint": "abc"}
+    # A legacy provenance word inside an extension is the tool's business: no warning.
+    assert validate_text(yaml.safe_dump(data, sort_keys=False)) == []
+
+
+def test_a_value_carries_no_extension_keys_and_other_keys_stay_refused() -> None:
+    text = "schema: pac/equipment-list/0.2\nprovenance: assumed\nequipment:\n  - {id: eq_v101, UpperLimitDesignPressure: {value: 1, unit: 'bar{g}', x-cheme: 1}}\n"
+    assert [f.rule for f in validate_text(text)] == ["pac.field-unknown"]
+    assert [f.rule for f in validate_text(text.replace("x-cheme: 1}}", "}, x_cheme: 1}"))] == ["pac.field-unknown"]
+
+
+def test_the_json_schema_allows_extension_keys_on_objects_only() -> None:
+    schemas = schema.format_schemas()
+    equipment = schemas["equipment-list-0.2.schema.json"]
+    assert "^x-[a-z][a-z0-9-]*$" in equipment["patternProperties"]
+    assert "^x-[a-z][a-z0-9-]*$" in equipment["$defs"]["Equipment"]["patternProperties"]
+    assert "patternProperties" not in schema.core_schema()["$defs"]["Quantity"]
+    validator = jsonschema.Draft202012Validator(equipment)
+    assert validator.is_valid({"schema": "pac/equipment-list/0.2", "x-pac": {"a": 1}, "equipment": []})
+    assert not validator.is_valid({"schema": "pac/equipment-list/0.2", "y-pac": 1, "equipment": []})
+
+
+@pytest.mark.parametrize("name", ["equipment-list", "line-list"])
+def test_version_0_2_reads_0_1_files(name: str) -> None:
+    from plant_formats.documents import formats
+
+    assert formats()[name]["0.1"] is formats()[name]["0.2"]
+    for file in ("el-valid.yaml",) if name == "equipment-list" else ("ll-valid.yaml",):
+        text = (FILES / name / file).read_text(encoding="utf-8")
+        assert text.startswith(f"schema: pac/{name}/0.1")
+        assert validate_text(text) == []
+
+
+def test_pid_names_one_or_several_pids() -> None:
+    from plant_formats.lists import EquipmentList
+
+    one = EquipmentList.model_validate({"schema": "pac/equipment-list/0.2", "pid": "pid"})
+    several = EquipmentList.model_validate({"schema": "pac/equipment-list/0.2", "pid": ["pid_p_01", "pid_p_02"]})
+    assert (one.pids(), several.pids()) == (["pid"], ["pid_p_01", "pid_p_02"])
+    for bad in ([], ["P-01"], "P-01"):
+        assert [f.rule for f in validate_text(yaml.safe_dump({"schema": "pac/equipment-list/0.2", "pid": bad}))] == ["pac.value-invalid"]
+
+
+def test_dimensions_agree_with_the_datasheet_in_any_unit(tmp_path: Path) -> None:
+    """1200 mm and 1.2 m agree; 3.2 t and 3.5 t do not (a warning)."""
+    plant = ROOT / "conformance" / "plants" / "lists-0.2"
+    found = [(f.rule, f.level, f.path[-1]) for f in validate_file(plant) if f.rule == "pac.value-conflict"]
+    assert found == [("pac.value-conflict", "warning", "dry weight")]

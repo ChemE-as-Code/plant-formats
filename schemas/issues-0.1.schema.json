@@ -6,6 +6,11 @@
     "HoldAccepted": {
       "additionalProperties": false,
       "description": "A hold the issue goes out with, still open.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "value": {
           "description": "The hold: its id, or its target as the holds file writes it.",
@@ -47,6 +52,11 @@
     },
     "Issue": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "revision": {
           "description": "e.g. A, B, 0",
@@ -134,6 +144,11 @@
   },
   "additionalProperties": false,
   "description": "The plant's issue register (``issues.yaml``), oldest issue first.",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/issues/0.1",

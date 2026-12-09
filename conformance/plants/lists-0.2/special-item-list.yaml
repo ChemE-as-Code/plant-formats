@@ -1,0 +1,5 @@
+schema: pac/special-item-list/0.1
+provenance: assumed
+special_items:
+  - {id: si_psv_101, TagName: PSV-101, type: SpringLoadedGlobeSafetyValve, line: ln_ps_101}
+  - {id: si_psv_102, TagName: PSV-102, type: SpringLoadedGlobeSafetyValve, line: ln_xx_999}

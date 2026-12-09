@@ -5,6 +5,11 @@
   "$defs": {
     "Band": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "code": {
           "title": "Code",
@@ -45,6 +50,11 @@
     },
     "Category": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -65,6 +75,11 @@
     },
     "Deviation": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -182,6 +197,11 @@
     "FrequencyBand": {
       "additionalProperties": false,
       "description": "A likelihood level's band of frequencies: from ``min`` up to ``max``; one may be open.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "min": {
           "anyOf": [
@@ -213,6 +233,11 @@
     },
     "InitiatingEvent": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "cause": {
           "anyOf": [
@@ -248,6 +273,11 @@
     "Level": {
       "additionalProperties": false,
       "description": "A severity or likelihood level of the owner's matrix.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "code": {
           "title": "Code",
@@ -305,6 +335,11 @@
     },
     "Mode": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -337,6 +372,11 @@
     },
     "Node": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -434,6 +474,11 @@
     "ProtectionLayer": {
       "additionalProperties": false,
       "description": "A safeguard credited as an independent protection layer, with its probability of failure\non demand in this scenario.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "safeguard": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -669,6 +714,11 @@
     "Rating": {
       "additionalProperties": false,
       "description": "One rating of a scenario in one category of the matrix.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "category": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -732,6 +782,11 @@
     },
     "Recommendation": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -803,6 +858,11 @@
     },
     "Risk": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "initial": {
           "description": "Before any safeguard is credited: the cause's likelihood.",
@@ -833,6 +893,11 @@
     "RiskMatrix": {
       "additionalProperties": false,
       "description": "The plant's risk matrix, as the owner writes it (IEC 61882 leaves the criteria to the\norganisation). Levels and bands are listed from the least to the most: severity least severe\nfirst, likelihood least likely first, bands lowest risk first.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "title": {
           "anyOf": [
@@ -929,6 +994,11 @@
     },
     "Safeguard": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -1040,6 +1110,11 @@
     "Scenario": {
       "additionalProperties": false,
       "description": "One cause and one consequence of a deviation: a worksheet row, a LOPA row, a path of the\nbow-tie.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -1301,6 +1376,11 @@
     "Sif": {
       "additionalProperties": false,
       "description": "A safety instrumented function and its SIL (IEC 61511). Its sensors, logic and final\nelements are the cause and effect's function it names.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -1520,6 +1600,11 @@
   },
   "additionalProperties": false,
   "description": "A hazard study (``hazop.yaml``): the linked scenario model.",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/hazop/0.3",

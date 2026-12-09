@@ -1,0 +1,12 @@
+schema: pac/line-list/0.2
+provenance: assumed
+lines:
+  - id: ln_cw_101
+    LineNumber: CW-101
+    from: {boundary: utility_header, description: CW supply}
+    to: eq_e101
+    NominalDiameterRepresentation: DN100
+    segments:
+      - {SegmentNumber: CW-101-1, NominalDiameterRepresentation: DN80, note: reducer at E-101}
+  - {id: ln_ps_101, LineNumber: PS-101, from: eq_v101, to: si_psv_101}
+  - {id: ln_cw_102, LineNumber: CW-102, from: eq_e101, to: utility_header}

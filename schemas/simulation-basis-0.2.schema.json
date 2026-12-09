@@ -6,6 +6,11 @@
     "CapeOpenPackage": {
       "additionalProperties": false,
       "description": "A CAPE-OPEN Thermo property package that provides the method, where a simulator loads it\nthrough CAPE-OPEN instead of its own package. Optional: the method stays the source.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "package": {
           "description": "The property package's name, as its manager lists it.",
@@ -90,6 +95,11 @@
     "Case": {
       "additionalProperties": false,
       "description": "An operating or design case: the operating point a value or a simulation run belongs to\n(a quantity names it in ``case``).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -196,6 +206,11 @@
     },
     "CatalystData": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "MaterialReference": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -322,6 +337,11 @@
     "Convergence": {
       "additionalProperties": false,
       "description": "How the torn loops are converged.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "method": {
           "default": "wegstein",
@@ -376,6 +396,11 @@
     "ConvergenceTolerance": {
       "additionalProperties": false,
       "description": "``|x_new - x| <= abs + rel * |x|`` per component flow of every tear stream.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "abs": {
           "anyOf": [
@@ -411,6 +436,11 @@
     },
     "FlowSpec": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -489,6 +519,11 @@
     "Guess": {
       "additionalProperties": false,
       "description": "A tear stream's first guess: never a stream value.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -606,6 +641,11 @@
     },
     "HeatIntegration": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "condenser_of": {
           "description": "The column whose condenser is this column's reboiler.",
@@ -629,6 +669,11 @@
     "InteractionParameter": {
       "additionalProperties": false,
       "description": "A binary interaction parameter of the method's equation of state, where the package's own\nvalue is not the one to use.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "components": {
           "description": "The two component ids.",
@@ -666,6 +711,11 @@
     "MaterialStateData": {
       "additionalProperties": false,
       "description": "What a material state of the process model holds where no stream gives it (PaC 0.1). A\nlist holds one value per scope, e.g. ``scope: operating`` and ``scope: design``.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -818,6 +868,11 @@
     "MethodSelection": {
       "additionalProperties": false,
       "description": "Why this method: the facts a selection rule takes (pressure, polarity, electrolytes, ...),\nand the reason a method the rule does not recommend is used anyway.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "facts": {
           "additionalProperties": {
@@ -869,6 +924,11 @@
     "PropertyMethod": {
       "additionalProperties": false,
       "description": "The thermodynamic method the simulation uses.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1211,6 +1271,11 @@
     "Reaction": {
       "additionalProperties": false,
       "description": "A reaction of a reacting step (DEXPI ReactingChemicals), after PaC 0.1.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1416,6 +1481,11 @@
     },
     "SideDraw": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1509,6 +1579,11 @@
     "StepSpec": {
       "additionalProperties": false,
       "description": "What a process step's model fixes. The step is the key, an id of the process model; port\nkeys name the step's ports. Every value is a quantity; counts (stages) are integers.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1960,6 +2035,11 @@
     "StoichiometryData": {
       "additionalProperties": false,
       "description": "Per component id its coefficient: negative consumed, positive formed.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "basis": {
           "default": "mole",
@@ -2095,6 +2175,11 @@
   },
   "additionalProperties": false,
   "description": "A plant's simulation basis (``simulation-basis.yaml``), profile ``pac-process``.",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/simulation-basis/0.2",

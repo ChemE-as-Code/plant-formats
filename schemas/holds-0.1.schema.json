@@ -6,6 +6,11 @@
     "Hold": {
       "additionalProperties": false,
       "description": "A value or decision on hold.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "anyOf": [
@@ -171,6 +176,11 @@
   },
   "additionalProperties": false,
   "description": "The plant's engineering holds (``holds.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/holds/0.1",

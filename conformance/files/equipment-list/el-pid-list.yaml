@@ -1,0 +1,5 @@
+schema: pac/equipment-list/0.2
+pid: [pid_p_01, pid_p_02]
+equipment:
+  - id: eq_v101
+    TagName: {ref: "pid_p_01#V101.tagName"}

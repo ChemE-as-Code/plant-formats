@@ -6,6 +6,11 @@
     "Corridor": {
       "additionalProperties": false,
       "description": "A rack's tiers and the services each carries (CaC: rules.tiers).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -268,6 +273,11 @@
     "LineIntent": {
       "additionalProperties": false,
       "description": "A line's routing intent: a pinned route, a rack and tier, or why it is not routed. Added\nin 0.2 (CaC: lines).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -416,6 +426,11 @@
     },
     "LocalRack": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -546,6 +561,11 @@
     },
     "Plane": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -977,6 +997,11 @@
     },
     "RoutingArea": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1057,6 +1082,11 @@
     },
     "Scope": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "lines": {
           "description": "Line-number prefixes.",
@@ -1089,6 +1119,11 @@
     },
     "Supports": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "near_elbow": {
           "anyOf": [
@@ -1197,6 +1232,11 @@
     "TieIn": {
       "additionalProperties": false,
       "description": "Where a line leaves the plot: a battery limit, a tanker coupling, a drain hub. Keyed by\nthe P&ID's off-page connector id where there is one.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1435,6 +1475,11 @@
     "Vent": {
       "additionalProperties": false,
       "description": "How far a vent or relief outlet rises (CaC: rules.vents).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1540,6 +1585,11 @@
     },
     "Walkway": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1621,6 +1671,11 @@
   },
   "additionalProperties": false,
   "description": "Pipe-routing rules and intent (``piping/routing.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/routing/0.2",

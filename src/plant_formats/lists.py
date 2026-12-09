@@ -1,18 +1,23 @@
-"""Equipment, line and instrument lists (``pac/equipment-list/0.1``, ``pac/line-list/0.1``,
-``pac/instrument-list/0.1``), and the checks across a plant's lists, datasheets and pipe classes.
+"""Equipment, line, instrument and special item lists (``pac/equipment-list/0.2``,
+``pac/line-list/0.2``, ``pac/instrument-list/0.1``, ``pac/special-item-list/0.1``), and the checks
+across a plant's lists, datasheets and pipe classes. The 0.2 lists read 0.1 files; 0.2 adds an
+equipment item's ``dimensions``, a line's ``segments``, line ends that name a special item or a
+described boundary, and ``pid`` naming several P&IDs (ADR 0003).
 
 In the target state these lists are views of the DEXPI P&ID: every tag, class, line number,
 connection and design condition is written once, in the P&ID, and a list is generated from it
 (Gate D: no derived field written in a source file). Until a plant's P&ID is DEXPI YAML, its lists
 are where those facts are written. The formats model both states honestly:
 
-- Fields the P&ID owns carry DEXPI 2.0.1's attribute names as the DEXPI YAML writes them
-  (``TagName``, ``type``, ``UpperLimitDesignPressure``, ``LineNumber``, ``FluidCode``,
-  ``PipingClassCode``), so deriving them is a copy. They are ``value_or_ref``: a value while the
-  list is their source, a ``{ref}`` into the P&ID once it is.
-- A list names its P&ID with ``pid: <alias>``. From then on the P&ID owns those fields, and a
-  value written in one is an error; only the list's own fields (``note``, an instrument's set
-  points) stay values. A list without ``pid`` is the source of its P&ID fields.
+- Fields the P&ID owns carry DEXPI 2.0.1's attribute names (``TagName``, ``type``,
+  ``UpperLimitDesignPressure``, ``LineNumber``, ``FluidCode``, ``PipingClassCode``); the DEXPI YAML
+  writes them in camelCase, so deriving them is a copy with that change of spelling. They are
+  ``value_or_ref``: a value while the list is their source, a ``{ref}`` into the P&ID once it is.
+- A list names its P&ID with ``pid: <alias>`` (or a list of aliases, one per sheet). From then on
+  the P&ID owns those fields, and a value written in one is an error; only the list's own fields
+  (``note``, an instrument's set points, an item's dimensions) stay values. A list without ``pid``
+  is the source of its P&ID fields. A list item's ``id`` is the list's own; a ``{ref}`` names the
+  P&ID's object by the id the P&ID gives it.
 
 The cross-file checks (tags against the plant's ``tagging.yaml``, ids a list or datasheet names,
 pipe classes and insulation a line names, the dimension of a referenced quantity) are in
@@ -25,10 +30,10 @@ import types
 from collections.abc import Iterator, Mapping
 from typing import Annotated, Any, ClassVar, Literal, Union, get_args, get_origin
 
-from pydantic import BaseModel, Field, StringConstraints, ValidationError, model_validator
+from pydantic import BaseModel, Discriminator, Field, StringConstraints, Tag, ValidationError, field_validator, model_validator
 
-from .core import Id, Quantity, Ref, Strict, _Dimension, meta, quantity
-from .datasheets import Datasheet, value_or_ref
+from .core import Id, Provenance, Quantity, Ref, Status, Strict, _Dimension, meta, quantity, unit_of
+from .datasheets import Datasheet, SupportType, value_or_ref
 from .documents import Document, UnknownFormat, model_for
 from .findings import Finding
 from .pipe_classes import PipeClasses
@@ -42,8 +47,9 @@ _CFIHOS = "CFIHOS 2.0 property name"
 _FROM_PID = " The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid)."
 ALIAS = r"^[a-z][a-z0-9_-]*$"
 
-#: Where a line may start or end besides an equipment item or another line.
-BOUNDARIES = ("battery_limit", "atmosphere", "drain", "road_tanker")
+#: Where a line may start or end besides an equipment item, another line or a special item.
+BOUNDARIES = ("battery_limit", "atmosphere", "drain", "road_tanker", "utility_header")
+Boundary = Literal["battery_limit", "atmosphere", "drain", "road_tanker", "utility_header"]
 
 DexpiClass = Annotated[str, StringConstraints(pattern=DEXPI_CLASS)]
 
@@ -61,8 +67,27 @@ class Item(Strict):
     TAG: ClassVar[str] = ""
     KIND: ClassVar[TagKind]
 
-    id: Id = meta(description="Stable across tag changes; the DEXPI object's id once the P&ID is DEXPI YAML.")
+    id: Id = meta(description="Stable across tag changes; the list's own. A {ref} names the P&ID's object by the P&ID's id.")
     note: str | None = None
+
+
+class Dimensions(Strict):
+    """An item's screening dimensions, for layout, estimates and lifting (added in 0.2). A datasheet
+    holds the engineered values; where both give one, they must agree (``pac.value-conflict``).
+    The names are the datasheet's CFIHOS 2.0 property names where CFIHOS has one."""
+
+    provenance: Provenance | None = None
+    status: Status | None = None
+    source: str | None = meta(default=None, description="Where the dimensions come from, e.g. the sizing rule or tool.")
+    outside_diameter: quantity("length") | None = meta(default=None, alias="outside diameter", standard=_CFIHOS)  # type: ignore[valid-type]
+    height: quantity("length") | None = meta(default=None, standard=_CFIHOS, description="The overall height (envelope).")  # type: ignore[valid-type]
+    length: quantity("length") | None = meta(default=None, standard=_CFIHOS, description="The overall length (envelope); a column or vessel's tangent length is the datasheet's 'length tan tan'.")  # type: ignore[valid-type]
+    width: quantity("length") | None = meta(default=None, standard=_CFIHOS, description="The overall width (envelope).")  # type: ignore[valid-type]
+    dry_weight: quantity("mass") | None = meta(default=None, alias="dry weight", standard=_CFIHOS)  # type: ignore[valid-type]
+    lift_weight: quantity("mass") | None = meta(default=None, alias="lift weight", standard="pac", description="The heaviest single lift at erection.")  # type: ignore[valid-type]
+    head_type: str | None = meta(default=None, alias="head type", standard="pac", description="e.g. ellipsoidal_2_1, torispherical, hemispherical, flat, cone_roof (as the datasheet's heads).")
+    support_type: SupportType | None = meta(default=None, alias="support type", standard="pac", description="As the datasheet's support type.")
+    orientation: Literal["vertical", "horizontal"] | None = meta(default=None, standard=_CFIHOS)
 
 
 class Equipment(Item):
@@ -80,6 +105,38 @@ class Equipment(Item):
     UpperLimitDesignTemperature: value_or_ref(quantity("temperature")) | None = pid_field(f"{_DEXPI} (Chamber)")  # type: ignore[valid-type]
     LowerLimitDesignTemperature: value_or_ref(quantity("temperature")) | None = pid_field(f"{_DEXPI} (Chamber)")  # type: ignore[valid-type]
     MaterialOfConstructionCode: value_or_ref(str) | None = pid_field(f"{_DEXPI} (Chamber)")  # type: ignore[valid-type]
+    dimensions: Dimensions | None = meta(default=None, description="Screening dimensions (added in 0.2); the list's own, not the P&ID's.")
+
+
+class Segment(Strict):
+    """A part of a line with its own segment number or size (DEXPI 2.0.1 PipingNetworkSegment, added
+    in 0.2)."""
+
+    PID_FIELDS: ClassVar[tuple[str, ...]] = ("SegmentNumber", "NominalDiameterRepresentation")
+
+    SegmentNumber: value_or_ref(str) | None = pid_field(f"{_DEXPI} PipingNetworkSegment.SegmentNumber")  # type: ignore[valid-type]
+    NominalDiameterRepresentation: value_or_ref(str) | None = pid_field(_DEXPI, "e.g. DN80.")  # type: ignore[valid-type]
+    note: str | None = None
+
+
+class BoundaryEnd(Strict):
+    """A line end at a boundary, described: ``{boundary: utility_header, description: CW supply}``
+    (added in 0.2). A bare boundary name is also an end."""
+
+    boundary: Boundary
+    description: str | None = None
+
+
+def _end_kind(value: Any) -> str:
+    return "described" if isinstance(value, (dict, BoundaryEnd)) else "id"
+
+
+#: A line end: an id or a bare boundary name, or a described boundary, told apart by their shape
+#: so that an error names the one that was meant.
+End = Annotated[Union[Annotated[Id, Tag("id")], Annotated[BoundaryEnd, Tag("described")]], Discriminator(_end_kind)]  # noqa: UP007
+
+_ENDS = ["equipment_list#equipment[*]", "line_list#lines[*]", "special_item_list#special_items[*]"]
+_END = "An equipment, line or special item id; a boundary (battery_limit, atmosphere, drain, road_tanker, utility_header); or {boundary, description}."
 
 
 class Line(Item):
@@ -94,19 +151,14 @@ class Line(Item):
     PipingClassCode: value_or_ref(str) | None = pid_field(_DEXPI, "A class of the plant's pipe classes.")  # type: ignore[valid-type]
     InsulationType: value_or_ref(str) | None = pid_field(_DEXPI, "A type of the plant's pipe classes; none: bare.")  # type: ignore[valid-type]
     HeatTracingType: value_or_ref(str) | None = pid_field(_DEXPI)  # type: ignore[valid-type]
-    from_: value_or_ref(Id) | None = pid_field(  # type: ignore[valid-type]
-        "pac (DEXPI connectivity)", "An equipment or line id, or battery_limit, atmosphere, drain, road_tanker.",
-        alias="from", of=["equipment_list#equipment[*]", "line_list#lines[*]"],
-    )
-    to: value_or_ref(Id) | None = pid_field(  # type: ignore[valid-type]
-        "pac (DEXPI connectivity)", "As from.", of=["equipment_list#equipment[*]", "line_list#lines[*]"]
-    )
+    from_: value_or_ref(End) | None = pid_field("pac (DEXPI connectivity)", _END, alias="from", of=_ENDS)  # type: ignore[valid-type]
+    to: value_or_ref(End) | None = pid_field("pac (DEXPI connectivity)", "As from.", of=_ENDS)  # type: ignore[valid-type]
     sheet: value_or_ref(str) | None = pid_field("pac", "The P&ID sheet the line starts on.")  # type: ignore[valid-type]
     UpperLimitDesignPressure: value_or_ref(quantity("pressure")) | None = pid_field(_DEXPI)  # type: ignore[valid-type]
     UpperLimitDesignTemperature: value_or_ref(quantity("temperature")) | None = pid_field(_DEXPI)  # type: ignore[valid-type]
     LowerLimitDesignTemperature: value_or_ref(quantity("temperature")) | None = pid_field(_DEXPI)  # type: ignore[valid-type]
     service: str | None = meta(default=None, description="What the line carries, in words.")
-
+    segments: list[Segment] = meta(default_factory=list, standard=f"{_DEXPI} PipingNetworkSegment", description="Segments that differ from the line (added in 0.2).")
 
 
 class Instrument(Item):
@@ -130,16 +182,48 @@ class Instrument(Item):
     signal_type: str | None = meta(default=None, alias="signal type", standard=_CFIHOS, description="e.g. 4-20 mA HART, Foundation Fieldbus, discrete")
 
 
+class SpecialItem(Item):
+    """A piping special item a line carries that is no equipment: a relief valve, a silencer, a
+    strainer (``pac/special-item-list/0.1``)."""
+
+    PID_FIELDS = ("TagName", "dexpi_class", "line", "sheet")
+    TAG = "TagName"
+    KIND = "instrument"  # not checked against tagging.yaml until it has a kind for special items
+
+    TagName: value_or_ref(str) | None = pid_field(f"{_DEXPI} TagName")  # type: ignore[valid-type]
+    dexpi_class: value_or_ref(DexpiClass) | None = pid_field(f"{_DEXPI} class", "e.g. SpringLoadedGlobeSafetyValve, Silencer.", alias="type")  # type: ignore[valid-type]
+    line: value_or_ref(Id) | None = pid_field("pac (DEXPI connectivity)", "The id of the line it sits in.", of=["line_list#lines[*]"])  # type: ignore[valid-type]
+    sheet: value_or_ref(str) | None = pid_field("pac", "The P&ID sheet it is on.")  # type: ignore[valid-type]
+    set_pressure: value_or_ref(quantity("pressure")) | None = meta(default=None, alias="set pressure", standard=_CFIHOS, mode="value_or_ref")  # type: ignore[valid-type]
+
+
 class PlantList(Document):
-    """Base of the three lists: the P&ID they come from, unique ids and tags, Gate D."""
+    """Base of the lists: the P&ID they come from, unique ids and tags, Gate D."""
 
     ITEMS: ClassVar[str] = ""
 
-    pid: str | None = meta(
-        default=None, pattern=ALIAS,
-        description="The alias of the plant's DEXPI P&ID. Set: the P&ID owns the list's P&ID fields, which are then written only as {ref}.",
+    pid: str | list[str] | None = meta(
+        default=None,
+        description="The alias of the plant's DEXPI P&ID, or a list of them (one per sheet; a list added in 0.2). "
+        "Set: the P&ID owns the list's P&ID fields, which are then written only as {ref}.",
     )
     description: str | None = None
+
+    @field_validator("pid")
+    @classmethod
+    def _aliases(cls, value: str | list[str] | None) -> str | list[str] | None:
+        import re
+
+        for alias in [value] if isinstance(value, str) else value or []:
+            if not re.fullmatch(ALIAS, alias):
+                raise ValueError(f"pid {alias!r}: an alias, lower-case letters, digits, '_' and '-', starting with a letter")
+        if isinstance(value, list) and not value:
+            raise ValueError("pid lists no alias; leave it out instead")
+        return value
+
+    def pids(self) -> list[str]:
+        """The aliases of the P&IDs the list names."""
+        return [self.pid] if isinstance(self.pid, str) else list(self.pid or [])
 
     def items(self) -> list[Item]:
         return getattr(self, self.ITEMS)
@@ -158,30 +242,32 @@ class PlantList(Document):
                     raise ValueError(f"{self.ITEMS}: {item.TAG} {tag!r} appears twice")
                 tags.add(tag)
             if self.pid:
-                for name in item.PID_FIELDS:
-                    value = getattr(item, name)
+                owned = [(item, "", name) for name in item.PID_FIELDS]
+                owned += [(segment, f".segments[{j}]", name) for j, segment in enumerate(getattr(item, "segments", [])) for name in segment.PID_FIELDS]
+                for owner, where, name in owned:
+                    value = getattr(owner, name)
                     if value is not None and not isinstance(value, Ref):
-                        alias = type(item).model_fields[name].alias or name
+                        alias = type(owner).model_fields[name].alias or name
                         raise ValueError(
-                            f"{self.ITEMS}[{item.id}].{alias} is written as a value, but the P&ID ({self.pid}) owns it: "
+                            f"{self.ITEMS}[{item.id}]{where}.{alias} is written as a value, but the P&ID ({', '.join(self.pids())}) owns it: "
                             "refer to it with {ref}, or leave it out"
                         )
         return self
 
 
 class EquipmentList(PlantList):
-    """A plant's equipment list (``equipment-list.yaml``)."""
+    """A plant's equipment list (``equipment-list.yaml``); 0.2 reads 0.1 files."""
 
     ITEMS = "equipment"
-    schema_: Literal["pac/equipment-list/0.1"] = Field(alias="schema")
+    schema_: Literal["pac/equipment-list/0.2", "pac/equipment-list/0.1"] = Field(alias="schema")
     equipment: list[Equipment] = meta(default_factory=list, standard="DEXPI 2.0.1 Equipment")
 
 
 class LineList(PlantList):
-    """A plant's line list (``line-list.yaml``)."""
+    """A plant's line list (``line-list.yaml``); 0.2 reads 0.1 files."""
 
     ITEMS = "lines"
-    schema_: Literal["pac/line-list/0.1"] = Field(alias="schema")
+    schema_: Literal["pac/line-list/0.2", "pac/line-list/0.1"] = Field(alias="schema")
     lines: list[Line] = meta(default_factory=list, standard="DEXPI 2.0.1 PipingNetworkSystem")
 
 
@@ -193,10 +279,19 @@ class InstrumentList(PlantList):
     instruments: list[Instrument] = meta(default_factory=list, standard="DEXPI 2.0.1 ProcessInstrumentationFunction")
 
 
+class SpecialItemList(PlantList):
+    """A plant's piping special items (``special-item-list.yaml``)."""
+
+    ITEMS = "special_items"
+    schema_: Literal["pac/special-item-list/0.1"] = Field(alias="schema")
+    special_items: list[SpecialItem] = meta(default_factory=list, standard="DEXPI 2.0.1 PipingComponent")
+
+
 FORMATS = {
-    "equipment-list": {"0.1": EquipmentList},
-    "line-list": {"0.1": LineList},
+    "equipment-list": {"0.1": EquipmentList, "0.2": EquipmentList},
+    "line-list": {"0.1": LineList, "0.2": LineList},
     "instrument-list": {"0.1": InstrumentList},
+    "special-item-list": {"0.1": SpecialItemList},
 }
 
 
@@ -260,10 +355,10 @@ class _Plant:
     def of(self, kind: type[Document]) -> list[tuple[str, Any]]:
         return [(alias, model) for alias, model in self.models.items() if isinstance(model, kind)]
 
-    def add(self, alias: str, path: Path, rule: str, message: str, hint: str, ids: tuple[str, ...] = ()) -> None:
+    def add(self, alias: str, path: Path, rule: str, message: str, hint: str, ids: tuple[str, ...] = (), level: str = "error") -> None:
         file, _, lines = self.loaded[alias]
         where = ".".join(map(str, path))
-        self.findings.append(Finding(file, line_of(path, lines), "error", rule, f"{where}: {message}", hint, ids, path))
+        self.findings.append(Finding(file, line_of(path, lines), level, rule, f"{where}: {message}", hint, ids, path))  # type: ignore[arg-type]
 
 
 def _item_path(plant_list: PlantList, index: int, item: Item, name: str) -> Path:
@@ -284,8 +379,8 @@ def _check_tags(plant: _Plant, tagging: Tagging | None) -> None:
                 plant.add(alias, path, "pac.tag-duplicate", f"{tag} is also listed in {seen[tag][0]}:{seen[tag][1]}",
                           "keep each tag in one file; the others refer to it by id", (item.id,))
             seen.setdefault(tag, (file, line_of(path, lines)))
-            if tagging is None:
-                continue
+            if tagging is None or isinstance(item, SpecialItem):
+                continue  # tagging.yaml has no kind for special items yet
             try:
                 groups = match_tag(tag, tagging, item.KIND)
             except TagError as exc:
@@ -320,9 +415,10 @@ def _check_ids(plant: _Plant, tagging: Tagging | None) -> None:
                 found.setdefault(item.id, plant.loaded[alias][0])
         return found
 
-    equipment, lines, instruments = ids(EquipmentList), ids(LineList), ids(InstrumentList)
-    have_lists = {kind: bool(plant.of(kind)) for kind in (EquipmentList, LineList, InstrumentList)}
-    places = equipment.keys() | lines.keys()  # where a line ends or an instrument measures
+    equipment, lines, instruments, special = ids(EquipmentList), ids(LineList), ids(InstrumentList), ids(SpecialItemList)
+    have_lists = {kind: bool(plant.of(kind)) for kind in (EquipmentList, LineList, InstrumentList, SpecialItemList)}
+    places = equipment.keys() | lines.keys()  # where an instrument measures
+    ends = places | special.keys()  # where a line starts or ends, besides a boundary
     located = have_lists[EquipmentList] or have_lists[LineList]
     pipe_classes = plant.of(PipeClasses)
     class_codes = {c.PipingClassCode for _, pc in pipe_classes for c in pc.classes}
@@ -332,14 +428,18 @@ def _check_ids(plant: _Plant, tagging: Tagging | None) -> None:
         plant.add(alias, path, "pac.id-unresolved", f"{value!r} is not {what}", hint, (item_id,) if item_id else ())
 
     for alias, plant_list in plant.of(PlantList):
-        if plant_list.pid and plant_list.pid not in plant.loaded:
-            unresolved(alias, ("pid",), plant_list.pid, "a YAML document of plant.yaml", "declare the DEXPI YAML P&ID in plant.yaml documents", "")
+        many = isinstance(plant_list.pid, list)
+        for j, pid in enumerate(plant_list.pids()):
+            if pid not in plant.loaded:
+                unresolved(alias, ("pid", j) if many else ("pid",), pid, "a YAML document of plant.yaml", "declare the DEXPI YAML P&ID in plant.yaml documents", "")
         for i, item in enumerate(plant_list.items()):
+            if isinstance(item, SpecialItem) and have_lists[LineList] and isinstance(item.line, str) and item.line not in lines:
+                unresolved(alias, _item_path(plant_list, i, item, "line"), item.line, "a line id", "use the id of the line from the line list", item.id)
             if isinstance(item, Line):
                 for name in ("from_", "to"):
                     value = getattr(item, name)
-                    if located and isinstance(value, str) and value not in places and value not in BOUNDARIES:
-                        unresolved(alias, _item_path(plant_list, i, item, name), value, "an equipment or line id or a boundary",
+                    if located and isinstance(value, str) and value not in ends and value not in BOUNDARIES:
+                        unresolved(alias, _item_path(plant_list, i, item, name), value, "an equipment, line or special item id or a boundary",
                                    f"use an id from the lists, or one of {', '.join(BOUNDARIES)}", item.id)
                 if isinstance(item.PipingClassCode, str) and pipe_classes and item.PipingClassCode not in class_codes:
                     unresolved(alias, _item_path(plant_list, i, item, "PipingClassCode"), item.PipingClassCode, "a class of the pipe classes",
@@ -382,6 +482,50 @@ def _check_ids(plant: _Plant, tagging: Tagging | None) -> None:
                                   "use a declared fluid code, or declare it", ())
 
 
+#: An equipment list's dimension and the datasheet property it must agree with (``pac.value-conflict``).
+_DATASHEET_DIMENSIONS = (
+    ("outside_diameter", ("shell", "outside_diameter")),
+    ("length", ("envelope", "length")),
+    ("width", ("envelope", "width")),
+    ("height", ("envelope", "height")),
+    ("dry_weight", ("weights", "dry_weight")),
+    ("orientation", ("orientation",)),
+    ("support_type", ("support", "type")),
+)
+
+
+def _same(listed: Any, written: Any) -> bool:
+    """Whether two values agree: quantities in a common unit (to 1e-6 relative), texts as written."""
+    if isinstance(listed, Quantity) and isinstance(written, Quantity):
+        if not (isinstance(listed.value, float) and isinstance(written.value, float)):
+            return True  # a TBD is no conflict
+        a, b = unit_of(listed.unit)[0].to_si(listed.value), unit_of(written.unit)[0].to_si(written.value)
+        return abs(a - b) <= 1e-6 * max(abs(a), abs(b), 1e-12)
+    return listed == written
+
+
+def _check_dimensions(plant: _Plant) -> None:
+    """An item's dimensions in the equipment list agree with its datasheet where both give one."""
+    sheets = {sheet.equipment: (alias, sheet) for alias, sheet in plant.of(Datasheet)}
+    for alias, plant_list in plant.of(EquipmentList):
+        for i, item in enumerate(plant_list.equipment):
+            if item.dimensions is None or item.id not in sheets or sheets[item.id][1].mechanical is None:
+                continue
+            sheet_alias, sheet = sheets[item.id]
+            for name, steps in _DATASHEET_DIMENSIONS:
+                listed = getattr(item.dimensions, name)
+                node: Any = sheet.mechanical
+                for step in steps:
+                    node = getattr(node, step, None) if node is not None else None
+                if listed is None or node is None or _same(listed, node):
+                    continue
+                field_alias = type(item.dimensions).model_fields[name].alias or name
+                shown = f"{node.value} {node.unit}" if isinstance(node, Quantity) else repr(node)
+                plant.add(alias, ("equipment", i, "dimensions", field_alias), "pac.value-conflict",
+                          f"differs from the datasheet {plant.loaded[sheet_alias][0]} ({shown})",
+                          "keep one value: the datasheet's is the engineered one", (item.id,), level="warning")
+
+
 def _check_ref_dimensions(plant: _Plant) -> None:
     """A reference in a field with a dimension points at a quantity of that dimension."""
     for alias, model in plant.models.items():
@@ -413,6 +557,7 @@ def plant_findings(loaded: Loaded) -> list[Finding]:
     tagging = taggings[0][1] if taggings else None
     _check_tags(plant, tagging)
     _check_ids(plant, tagging)
+    _check_dimensions(plant)
     _check_ref_dimensions(plant)
     return plant.findings
 

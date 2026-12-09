@@ -1,0 +1,15 @@
+# ASU-1 piping special items, five of its relief valves and silencers, in pac/special-item-list/0.1.
+# From the ChemE-as-Code process library (processes/asu-1/piping/special-items.yaml), CC BY 4.0; see
+# README.md. The governing relief cases are in relief-cases.yaml.
+schema: pac/special-item-list/0.1
+provenance: assumed
+
+special_items:
+  - {id: si_s_1101, TagName: S-1101, type: Silencer, line: ln_air_1003, sheet: P-01,
+     note: "MAC anti-surge blow-off silencer (UV-1102), outside the MAC house east wall, outlet elevated."}
+  - {id: si_psv_1109, TagName: PSV-1109, type: SpringLoadedGlobeSafetyValve, line: ln_air_1004, sheet: P-01, note: "To atmosphere, local (air)."}
+  - {id: si_psv_3114, TagName: PSV-3114, type: SpringLoadedGlobeSafetyValve, line: ln_vnt_3002, sheet: P-03,
+     note: "Outside the cold box, elevated (O2-rich, zone Z-O2-VENTS)."}
+  - {id: si_psv_3116, TagName: PSV-3116, type: SpringLoadedGlobeSafetyValve, line: ln_vnt_3003, sheet: P-03,
+     note: "Outside the cold box, elevated (N2, zone Z-N2-VENTS)."}
+  - {id: si_psv_3119, TagName: PSV-3119, type: SpringLoadedGlobeSafetyValve, line: ln_air_3002, sheet: P-03, note: "To atmosphere (air), local."}

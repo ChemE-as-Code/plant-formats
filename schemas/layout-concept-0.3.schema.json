@@ -6,6 +6,11 @@
     "AccessWay": {
       "additionalProperties": false,
       "description": "A walkway or escape route at grade or on a level (PaC: access).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -116,6 +121,11 @@
     "Block": {
       "additionalProperties": false,
       "description": "A plot area (PaC: block), e.g. a process area or the storage area.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -211,6 +221,11 @@
     "Building": {
       "additionalProperties": false,
       "description": "A building (``IfcBuilding``): a rectangle from its south-west corner. Its width and depth\nare outside dimensions; the walls stand inside them.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -439,6 +454,11 @@
     "Clearance": {
       "additionalProperties": false,
       "description": "Space kept free next to an item, in its own frame: ``front`` is its -x end (a horizontal\nitem's head, a pump's suction), ``back`` +x, ``left`` +y, ``right`` -y, ``all`` round the\nfootprint. The box is the face's size unless ``width`` and ``height`` say otherwise.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -551,6 +571,11 @@
     },
     "Crane": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "capacity": {
           "$ref": "#/$defs/Quantity",
@@ -578,6 +603,11 @@
     "CriticalLine": {
       "additionalProperties": false,
       "description": "A line whose route the layout fixes (a gravity line, a relief tailpipe).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -678,6 +708,11 @@
     },
     "DesignVehicle": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "name": {
           "title": "Name",
@@ -729,6 +764,11 @@
     "Enclosure": {
       "additionalProperties": false,
       "description": "Walls round a frame (a cold box casing, a fire wall); they stand outside the frame.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "walls": {
           "anyOf": [
@@ -803,6 +843,11 @@
     },
     "Grid": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "x": {
           "$ref": "#/$defs/Lengths",
@@ -831,6 +876,11 @@
     "Item": {
       "additionalProperties": false,
       "description": "An equipment item's placement: its footprint centre at the bottom (``position``), its\nturn about the vertical, its shape and size. ``id`` is the item's id in the equipment list,\n``tag`` its tag (checked against the plant's tagging).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1077,6 +1127,11 @@
     },
     "ItemAccess": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "platforms": {
           "items": {
@@ -1116,6 +1171,11 @@
     "ItemPlatform": {
       "additionalProperties": false,
       "description": "A platform round a vertical item, at an elevation above the plant's zero, over the arc\nfrom ``arc_from`` to ``arc_to`` (counter-clockwise from the item's x).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1202,6 +1262,11 @@
     },
     "Ladder": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1487,6 +1552,11 @@
     "Level": {
       "additionalProperties": false,
       "description": "A floor of a building (an ``IfcBuildingStorey``) or a deck or platform of a structure.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1632,6 +1702,11 @@
     "Mount": {
       "additionalProperties": false,
       "description": "What an item stands on: a building level or a structure level.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "building": {
           "anyOf": [
@@ -1674,6 +1749,11 @@
     "Opening": {
       "additionalProperties": false,
       "description": "An opening in a wall: a door, a louvre, a pipe band. ``offset`` is from the left end of\nthe side seen from outside (west side: from its north end; south: from the west end; east:\nfrom the south end; north: from the east end).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -1788,6 +1868,11 @@
     },
     "Plot": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "width": {
           "$ref": "#/$defs/Quantity",
@@ -2158,6 +2243,11 @@
     "Rack": {
       "additionalProperties": false,
       "description": "A pipe rack: a centreline, a width and its tiers (top of steel).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -2320,6 +2410,11 @@
     },
     "Road": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -2422,6 +2517,11 @@
     "Room": {
       "additionalProperties": false,
       "description": "A room (``IfcSpace``) on a building level.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -2540,6 +2640,11 @@
     },
     "Site": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "IfcSite": {
           "anyOf": [
@@ -2616,6 +2721,11 @@
     },
     "Stair": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -2746,6 +2856,11 @@
     "Structure": {
       "additionalProperties": false,
       "description": "A steel frame from ``origin`` with bays ``spans_x`` x ``spans_y`` (``IfcElementAssembly``\nof ``IfcColumn``, ``IfcBeam`` and ``IfcSlab``), or a free-standing wall (no levels, an\nenclosure). Added in 0.3.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -3025,6 +3140,11 @@
     "Zone": {
       "additionalProperties": false,
       "description": "A volume: a box, a sphere or a vertical cylinder, or (``sources``) one a tool sizes from\nits release sources. Hazardous-area classification itself is the safety family's format.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -3241,6 +3361,11 @@
   },
   "additionalProperties": false,
   "description": "A plant's layout (``layout/layout-concept.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/layout-concept/0.3",

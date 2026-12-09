@@ -28,6 +28,7 @@ from typing import Any, Literal
 import yaml
 from pydantic import Field, field_validator, model_validator
 
+from .core import is_extension_key
 from .documents import Document
 from .findings import Finding
 from .refs import RefError, check_upstream, resolve
@@ -69,13 +70,15 @@ class Plant(Document):
 
 
 def _refs(node: Any, path: Path = ()) -> Iterator[tuple[Path, str]]:
-    """Every ``{ref: "..."}`` value in loaded YAML data, with its path."""
+    """Every ``{ref: "..."}`` value in loaded YAML data, with its path; a tool's extension
+    (``x-<tool>``) is its own business and not searched."""
     if isinstance(node, dict):
         if set(node) == {"ref"} and isinstance(node["ref"], str):
             yield path, node["ref"]
             return
         for key, value in node.items():
-            yield from _refs(value, (*path, key))
+            if not is_extension_key(key):
+                yield from _refs(value, (*path, key))
     elif isinstance(node, list):
         for i, value in enumerate(node):
             yield from _refs(value, (*path, i))

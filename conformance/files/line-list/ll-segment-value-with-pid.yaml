@@ -1,0 +1,7 @@
+schema: pac/line-list/0.2
+pid: pid
+lines:
+  - id: ln_cw_101
+    LineNumber: {ref: "pid#Line_CW101.lineNumber"}
+    segments:
+      - {SegmentNumber: CW-101-1}

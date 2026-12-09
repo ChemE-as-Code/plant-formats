@@ -5,9 +5,14 @@
   "$defs": {
     "Instrument": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
-          "description": "Stable across tag changes; the DEXPI object's id once the P&ID is DEXPI YAML.",
+          "description": "Stable across tag changes; the list's own. A {ref} names the P&ID's object by the P&ID's id.",
           "pattern": "^[a-z][a-z0-9_]*$",
           "title": "Id",
           "type": "string",
@@ -525,6 +530,11 @@
   },
   "additionalProperties": false,
   "description": "A plant's instrument list (``instrument-list.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/instrument-list/0.1",
@@ -578,15 +588,20 @@
     "pid": {
       "anyOf": [
         {
-          "pattern": "^[a-z][a-z0-9_-]*$",
           "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         {
           "type": "null"
         }
       ],
       "default": null,
-      "description": "The alias of the plant's DEXPI P&ID. Set: the P&ID owns the list's P&ID fields, which are then written only as {ref}.",
+      "description": "The alias of the plant's DEXPI P&ID, or a list of them (one per sheet; a list added in 0.2). Set: the P&ID owns the list's P&ID fields, which are then written only as {ref}.",
       "title": "Pid",
       "x-pac": {
         "mode": "value"

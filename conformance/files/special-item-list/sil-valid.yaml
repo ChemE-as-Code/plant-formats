@@ -1,0 +1,10 @@
+schema: pac/special-item-list/0.1
+provenance: assumed
+special_items:
+  - id: si_psv_101
+    TagName: PSV-101
+    type: SpringLoadedGlobeSafetyValve
+    line: ln_ps_101
+    sheet: P-01
+    set pressure: {value: 10, unit: "bar{g}"}
+  - {id: si_s_101, TagName: S-101, type: Silencer, note: on the vent}

@@ -5,6 +5,11 @@
   "$defs": {
     "Deferred": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "phase": {
           "anyOf": [
@@ -32,6 +37,11 @@
     "WorkPackage": {
       "additionalProperties": false,
       "description": "A change that closes one or more topics (an action item of the review).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -192,6 +202,11 @@
   },
   "additionalProperties": false,
   "description": "The actions that answer a review (``review-actions.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "enum": [

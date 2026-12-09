@@ -17,3 +17,9 @@ el-no-provenance.yaml:
   - {rule: pac.provenance-missing, line: 4}
 el-missing-id.yaml:
   - {rule: pac.field-missing, line: 3}
+el-v02-dimensions.yaml: []
+el-pid-list.yaml: []
+el-dimension-wrong-unit.yaml:
+  - {rule: pac.value-invalid, line: 6}
+el-extension-key-misspelt.yaml:
+  - {rule: pac.field-unknown, line: 5}

@@ -6,6 +6,11 @@
     "LayoutRequirement": {
       "additionalProperties": false,
       "description": "One requirement around a relation between items, areas or a line, e.g. a separation\n(``relation: apart, pairs: [[cb_1, b1]], min_distance: 53 m``).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -592,6 +597,11 @@
   },
   "additionalProperties": false,
   "description": "What the layout must satisfy (``layout/layout-requirements.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/layout-requirements/0.3",

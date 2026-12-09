@@ -1,0 +1,9 @@
+schema: pac/datasheet/0.3
+provenance: assumed
+equipment: eq_v101
+mechanical:
+  orientation: vertical
+  shell:
+    outside diameter: {value: 1.2, unit: m}
+  weights:
+    dry weight: {value: 3.5, unit: t}

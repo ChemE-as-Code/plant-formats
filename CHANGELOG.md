@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+The lists hold the data the tools read (ADR 0003). Every format still reads its 0.2 files.
+
+- Extension keys: any object of a shared format (documents, list items, sections, the plant
+  manifest) may carry `x-<tool>` keys holding one tool's own data. They are never validated, never
+  searched for references, and are written back on a dump. The value types take none. The JSON
+  Schemas declare them as `patternProperties`.
+- `pac/equipment-list/0.2`: an item's `dimensions` (outside diameter, envelope, dry and lift
+  weight, head and support type, orientation), checked against its datasheet
+  (`pac.value-conflict`, warning).
+- `pac/line-list/0.2`: `segments` (DEXPI `PipingNetworkSegment`); a line end may name a special
+  item, the new boundary `utility_header`, or a described boundary `{boundary, description}`.
+- `pac/special-item-list/0.1`, new: relief valves, silencers and other piping special items, each on
+  its line.
+- `pid` names one P&ID or a list of them. A list item's `id` is the list's own; a `{ref}` names the
+  P&ID's object by the P&ID's id.
+- The ASU-1 example: a special-item list, its line ends at relief valves and a silencer, and
+  V-2101A's dimensions.
+
 ## 0.2.1 (2026-12-09)
 
 No change to the formats, the models or the validator.

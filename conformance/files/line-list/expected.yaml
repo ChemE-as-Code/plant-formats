@@ -8,3 +8,8 @@ ll-temperature-in-pressure.yaml:
   - {rule: pac.value-invalid, line: 4}
 ll-dn-key.yaml:
   - {rule: pac.field-unknown, line: 3}
+ll-v02-segments-and-ends.yaml: []
+ll-boundary-unknown.yaml:
+  - {rule: pac.value-invalid, line: 4}
+ll-segment-value-with-pid.yaml:
+  - {rule: pac.value-invalid, line: 1}

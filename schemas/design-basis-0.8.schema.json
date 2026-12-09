@@ -5,6 +5,11 @@
   "$defs": {
     "Batch": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -97,6 +102,11 @@
     "Climate": {
       "additionalProperties": false,
       "description": "Site climate under CFIHOS 2.0 property names, copied onto each tag that has them in a\nCFIHOS handover.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -363,6 +373,11 @@
     },
     "Constraints": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -438,6 +453,11 @@
     "Delivery": {
       "additionalProperties": false,
       "description": "Where and how a product leaves the plant, or a raw material arrives.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "pressure": {
           "anyOf": [
@@ -485,6 +505,11 @@
     },
     "IfcSiteData": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -621,6 +646,11 @@
     "Material": {
       "additionalProperties": false,
       "description": "A raw material, product or by-product (ISA-95 / B2MML MaterialDefinition).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ID": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -776,6 +806,11 @@
     },
     "Operation": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "provenance": {
           "anyOf": [
@@ -934,6 +969,11 @@
     },
     "ProcessPlantData": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ProcessPlantName": {
           "title": "Processplantname",
@@ -1161,6 +1201,11 @@
     "Requirement": {
       "additionalProperties": false,
       "description": "One requirement, after ISO/IEC/IEEE 29148's concepts: an id and the text.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -1240,6 +1285,11 @@
     },
     "ScopeEntry": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -1333,6 +1383,11 @@
     },
     "SiteData": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "SiteName": {
           "title": "Sitename",
@@ -1351,6 +1406,11 @@
     },
     "StandardRef": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -1384,6 +1444,11 @@
     },
     "TestCriterion": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "Sequence": {
           "title": "Sequence",
@@ -1411,6 +1476,11 @@
     },
     "TestSpec": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "ID": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -1559,6 +1629,11 @@
     "Utility": {
       "additionalProperties": false,
       "description": "A utility the site provides.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "anyOf": [
@@ -1744,6 +1819,11 @@
   },
   "additionalProperties": false,
   "description": "A plant's design basis (``design-basis.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "enum": [

@@ -140,6 +140,26 @@ Rules (cross-file): the reference resolves; its target has the type the field de
 points upstream in the plant's document order (design basis → process → P&ID → datasheets → 3D →
 safety).
 
+## Extension keys
+
+An object of a shared format (a document, a list item, a section, any mapping the format defines
+besides the value types below) may carry keys named `x-<tool>`: `x-` followed by a lower-case
+letter, then lower-case letters, digits and `-` (`^x-[a-z][a-z0-9-]*$`), e.g. `x-cheme`, `x-pac`.
+Such a key holds one tool's own data. A validator neither checks it nor refuses it, follows no
+reference in it, and a tool that rewrites the file keeps it. Every other unknown key is still
+refused (`pac.field-unknown`). The value types (Quantity, Composition, Ref, Range, Uncertainty) take
+no extension keys: a value carries no tool data.
+
+Shared data never goes in an extension key. A field that a second tool needs moves out of `x-` into
+the format, by an ADR (ADR 0003). The JSON Schema declares the keys as `patternProperties`.
+
+```yaml
+equipment:
+  - id: eq_v101
+    TagName: V-101
+    x-cheme: {variant: standard}      # ChemE-as-Code's own; Plant as Code ignores it
+```
+
 ## Field metadata
 
 A format field states, once, in its model: the standard and clause it follows, its CFIHOS id where

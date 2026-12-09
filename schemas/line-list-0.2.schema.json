@@ -1,0 +1,919 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/line-list-0.2.schema.json",
+  "title": "LineList",
+  "$defs": {
+    "BoundaryEnd": {
+      "additionalProperties": false,
+      "description": "A line end at a boundary, described: ``{boundary: utility_header, description: CW supply}``\n(added in 0.2). A bare boundary name is also an end.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
+      "properties": {
+        "boundary": {
+          "enum": [
+            "battery_limit",
+            "atmosphere",
+            "drain",
+            "road_tanker",
+            "utility_header"
+          ],
+          "title": "Boundary",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "boundary"
+      ],
+      "title": "BoundaryEnd",
+      "type": "object"
+    },
+    "Line": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
+      "properties": {
+        "id": {
+          "description": "Stable across tag changes; the list's own. A {ref} names the P&ID's object by the P&ID's id.",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "LineNumber": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Checked against tagging.yaml. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Linenumber",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "DEXPI 2.0.1 PipingNetworkSystem.LineNumber"
+          }
+        },
+        "FluidCode": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "One of tagging.yaml's fluid_codes, the one the line number names. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Fluidcode",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "DEXPI 2.0.1 FluidCode"
+          }
+        },
+        "NominalDiameterRepresentation": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. DN150. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Nominaldiameterrepresentation",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "PipingClassCode": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A class of the plant's pipe classes. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Pipingclasscode",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "InsulationType": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A type of the plant's pipe classes; none: bare. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Insulationtype",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "HeatTracingType": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Heattracingtype",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "from": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "oneOf": [
+                    {
+                      "pattern": "^[a-z][a-z0-9_]*$",
+                      "type": "string"
+                    },
+                    {
+                      "$ref": "#/$defs/BoundaryEnd"
+                    }
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "An equipment, line or special item id; a boundary (battery_limit, atmosphere, drain, road_tanker, utility_header); or {boundary, description}. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "From",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "of": [
+              "equipment_list#equipment[*]",
+              "line_list#lines[*]",
+              "special_item_list#special_items[*]"
+            ],
+            "standard": "pac (DEXPI connectivity)"
+          }
+        },
+        "to": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "oneOf": [
+                    {
+                      "pattern": "^[a-z][a-z0-9_]*$",
+                      "type": "string"
+                    },
+                    {
+                      "$ref": "#/$defs/BoundaryEnd"
+                    }
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "As from. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "To",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "of": [
+              "equipment_list#equipment[*]",
+              "line_list#lines[*]",
+              "special_item_list#special_items[*]"
+            ],
+            "standard": "pac (DEXPI connectivity)"
+          }
+        },
+        "sheet": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The P&ID sheet the line starts on. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Sheet",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "pac"
+          }
+        },
+        "UpperLimitDesignPressure": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "pressure"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Upperlimitdesignpressure",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "UpperLimitDesignTemperature": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "temperature"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Upperlimitdesigntemperature",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "LowerLimitDesignTemperature": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Quantity",
+                  "x-dimension": "temperature"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Lowerlimitdesigntemperature",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "service": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the line carries, in words.",
+          "title": "Service",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "segments": {
+          "description": "Segments that differ from the line (added in 0.2).",
+          "items": {
+            "$ref": "#/$defs/Segment"
+          },
+          "title": "Segments",
+          "type": "array",
+          "x-pac": {
+            "mode": "value",
+            "standard": "DEXPI 2.0.1 PipingNetworkSegment"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Line",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A value with its unit and where it came from.\n\n``provenance`` and ``status`` may be left out when an enclosing object or the document\nstates them; the validator then applies the nearest one, and reports a quantity that has\nnone. ``TBD`` stands for a value not known yet, allowed only while the value is a draft.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "TBD",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "description": "UCUM code; a pressure carries {g} (gauge) or {a} (absolute).",
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "vendor",
+                "literature",
+                "design-rule",
+                "estimate",
+                "simulated",
+                "correlation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Citation, document or ref the value comes from.",
+          "title": "Source"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the value applies to, e.g. 'per batch', 'per train'.",
+          "title": "Scope"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "case": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The operating or design case the value belongs to.",
+          "title": "Case"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Limits that belong to the value (operating window, design envelope), in its unit.",
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "Ref": {
+      "additionalProperties": false,
+      "description": "A reference to a value in another document: ``{ref: \"<alias>#<path>\"}``.\n\nThe alias is declared in the plant manifest; the path walks keys (``climate.wind``), quoted\nkeys (``'upper limit site ambient temperature'``), id selectors (``bunds[bd_tanks]``) and\nfilters (``lines[Fluid=steam]``). See ``plant_formats.refs``.",
+      "properties": {
+        "ref": {
+          "pattern": "^[a-z][a-z0-9_-]*#.+$",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "title": "Ref",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "description": "A part of a line with its own segment number or size (DEXPI 2.0.1 PipingNetworkSegment, added\nin 0.2).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
+      "properties": {
+        "SegmentNumber": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Segmentnumber",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "DEXPI 2.0.1 PipingNetworkSegment.SegmentNumber"
+          }
+        },
+        "NominalDiameterRepresentation": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/Ref"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. DN80. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).",
+          "title": "Nominaldiameterrepresentation",
+          "x-pac": {
+            "mode": "value_or_ref",
+            "standard": "DEXPI 2.0.1"
+          }
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "Segment",
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "description": "A value's uncertainty as a distribution. ``relative`` (the default): parameters are\nfactors on the value (``sd: 0.05`` is 5 %, ``low: 0.9`` is 90 % of it); otherwise they are\nin the value's unit. ``gsd2`` is the squared geometric standard deviation (ecoinvent's\nconvention), always relative.",
+      "properties": {
+        "distribution": {
+          "enum": [
+            "normal",
+            "lognormal",
+            "uniform",
+            "triangular"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "relative": {
+          "default": true,
+          "title": "Relative",
+          "type": "boolean"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sd"
+        },
+        "gsd2": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gsd2"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the uncertainty comes from (evidence, pedigree, source).",
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "title": "Uncertainty",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A plant's line list (``line-list.yaml``); 0.2 reads 0.1 files.",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
+  "properties": {
+    "schema": {
+      "enum": [
+        "pac/line-list/0.2",
+        "pac/line-list/0.1"
+      ],
+      "title": "Schema",
+      "type": "string"
+    },
+    "profiles": {
+      "description": "Profiles the file also follows, e.g. pac-process.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Profiles",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "enum": [
+            "specified",
+            "given",
+            "assumed",
+            "calculated",
+            "estimated"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provenance"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "draft",
+            "checked",
+            "released"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "pid": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The alias of the plant's DEXPI P&ID, or a list of them (one per sheet; a list added in 0.2). Set: the P&ID owns the list's P&ID fields, which are then written only as {ref}.",
+      "title": "Pid",
+      "x-pac": {
+        "mode": "value"
+      }
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/Line"
+      },
+      "title": "Lines",
+      "type": "array",
+      "x-pac": {
+        "mode": "value",
+        "standard": "DEXPI 2.0.1 PipingNetworkSystem"
+      }
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "type": "object"
+}

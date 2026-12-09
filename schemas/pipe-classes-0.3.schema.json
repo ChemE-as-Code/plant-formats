@@ -6,6 +6,11 @@
     "Insulation": {
       "additionalProperties": false,
       "description": "An insulation type and its thickness by line size (added in 0.3).",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
           "pattern": "^[a-z][a-z0-9_]*$",
@@ -106,6 +111,11 @@
     },
     "PipeClass": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "PipingClassCode": {
           "title": "Pipingclasscode",
@@ -590,6 +600,11 @@
     },
     "Size": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "nominal diameter": {
           "description": "The DN number (EN ISO 6708): a size code, not a length.",
@@ -628,6 +643,11 @@
     },
     "Thickness": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "max_nominal_diameter": {
           "anyOf": [
@@ -765,6 +785,11 @@
   },
   "additionalProperties": false,
   "description": "A plant's pipe classes (``pipe-classes.yaml``).",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
       "const": "pac/pipe-classes/0.3",

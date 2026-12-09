@@ -1,0 +1,28 @@
+# Generated from the plant-formats models by `plant-formats overlay`; do not edit.
+schema: pac/format-overlay/0.1
+format: special-item-list
+documents: [special_item_list]
+schemas: [pac/special-item-list/0.1]
+
+sections:
+  - {path: pid, standard: pac}
+  - {path: description, standard: pac}
+  - {path: special_items, standard: DEXPI 2.0.1 PipingComponent}
+
+fields:
+  - {path: pid, type: text, mode: value, note: 'The alias of the plant''s DEXPI P&ID, or a list of them (one per sheet; a list added in 0.2). Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'}
+  - {path: description, type: text, mode: value}
+  - {path: special_items, type: list, mode: value}
+  - {path: 'special_items[*]', type: mapping, mode: value}
+  - {path: 'special_items[*].id', type: text, mode: value, note: 'Stable across tag changes; the list''s own. A {ref} names the P&ID''s object by the P&ID''s id.'}
+  - {path: 'special_items[*].note', type: text, mode: value}
+  - {path: 'special_items[*].TagName', standard: DEXPI 2.0.1 TagName, type: text, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'special_items[*].type', standard: DEXPI 2.0.1 class, type: text, mode: value_or_ref, note: 'e.g. SpringLoadedGlobeSafetyValve, Silencer. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - path: special_items[*].line
+    standard: pac (DEXPI connectivity)
+    type: id
+    of: ['line_list#lines[*]']
+    mode: value_or_ref
+    note: 'The id of the line it sits in. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'
+  - {path: 'special_items[*].sheet', standard: pac, type: text, mode: value_or_ref, note: 'The P&ID sheet it is on. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'special_items[*].''set pressure''', standard: CFIHOS 2.0 property name, type: quantity, dimension: pressure, mode: value_or_ref}

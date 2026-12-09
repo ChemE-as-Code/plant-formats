@@ -14,7 +14,7 @@ from typing import Any
 import yaml
 from pydantic import BaseModel, ValidationError
 
-from .core import LEGACY_PROVENANCE, TBD, Composition, Quantity
+from .core import LEGACY_PROVENANCE, TBD, Composition, Quantity, is_extension_key
 from .documents import UnknownFormat, model_for
 from .findings import Finding, Level
 from .units import legacy_replacement
@@ -119,12 +119,13 @@ def _quantity_rules(
 
 
 def _legacy_provenance(data: Any, path: Path = ()) -> Iterator[Path]:
-    """Every place a legacy provenance word is written."""
+    """Every place a legacy provenance word is written, outside a tool's extensions."""
     if isinstance(data, dict):
         if data.get("provenance") in LEGACY_PROVENANCE:
             yield (*path, "provenance")
         for key, value in data.items():
-            yield from _legacy_provenance(value, (*path, key))
+            if not is_extension_key(key):
+                yield from _legacy_provenance(value, (*path, key))
     elif isinstance(data, list):
         for i, value in enumerate(data):
             yield from _legacy_provenance(value, (*path, i))

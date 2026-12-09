@@ -2,7 +2,7 @@
 schema: pac/format-overlay/0.1
 format: line-list
 documents: [line_list]
-schemas: [pac/line-list/0.1]
+schemas: [pac/line-list/0.1, pac/line-list/0.2]
 
 sections:
   - {path: pid, standard: pac}
@@ -10,11 +10,11 @@ sections:
   - {path: lines, standard: DEXPI 2.0.1 PipingNetworkSystem}
 
 fields:
-  - {path: pid, type: text, mode: value, note: 'The alias of the plant''s DEXPI P&ID. Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'}
+  - {path: pid, type: text, mode: value, note: 'The alias of the plant''s DEXPI P&ID, or a list of them (one per sheet; a list added in 0.2). Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'}
   - {path: description, type: text, mode: value}
   - {path: lines, type: list, mode: value}
   - {path: 'lines[*]', type: mapping, mode: value}
-  - {path: 'lines[*].id', type: text, mode: value, note: Stable across tag changes; the DEXPI object's id once the P&ID is DEXPI YAML.}
+  - {path: 'lines[*].id', type: text, mode: value, note: 'Stable across tag changes; the list''s own. A {ref} names the P&ID''s object by the P&ID''s id.'}
   - {path: 'lines[*].note', type: text, mode: value}
   - {path: 'lines[*].LineNumber', standard: DEXPI 2.0.1 PipingNetworkSystem.LineNumber, type: text, mode: value_or_ref, note: 'Checked against tagging.yaml. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
   - {path: 'lines[*].FluidCode', standard: DEXPI 2.0.1 FluidCode, type: text, mode: value_or_ref, note: 'One of tagging.yaml''s fluid_codes, the one the line number names. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
@@ -25,13 +25,13 @@ fields:
   - path: lines[*].from
     standard: pac (DEXPI connectivity)
     type: id
-    of: ['equipment_list#equipment[*]', 'line_list#lines[*]']
+    of: ['equipment_list#equipment[*]', 'line_list#lines[*]', 'special_item_list#special_items[*]']
     mode: value_or_ref
-    note: 'An equipment or line id, or battery_limit, atmosphere, drain, road_tanker. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'
+    note: 'An equipment, line or special item id; a boundary (battery_limit, atmosphere, drain, road_tanker, utility_header); or {boundary, description}. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'
   - path: lines[*].to
     standard: pac (DEXPI connectivity)
     type: id
-    of: ['equipment_list#equipment[*]', 'line_list#lines[*]']
+    of: ['equipment_list#equipment[*]', 'line_list#lines[*]', 'special_item_list#special_items[*]']
     mode: value_or_ref
     note: 'As from. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'
   - {path: 'lines[*].sheet', standard: pac, type: text, mode: value_or_ref, note: 'The P&ID sheet the line starts on. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
@@ -39,3 +39,8 @@ fields:
   - {path: 'lines[*].UpperLimitDesignTemperature', standard: DEXPI 2.0.1, type: quantity, dimension: temperature, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
   - {path: 'lines[*].LowerLimitDesignTemperature', standard: DEXPI 2.0.1, type: quantity, dimension: temperature, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
   - {path: 'lines[*].service', type: text, mode: value, note: 'What the line carries, in words.'}
+  - {path: 'lines[*].segments', standard: DEXPI 2.0.1 PipingNetworkSegment, type: list, mode: value, note: Segments that differ from the line (added in 0.2).}
+  - {path: 'lines[*].segments[*]', type: mapping, mode: value}
+  - {path: 'lines[*].segments[*].SegmentNumber', standard: DEXPI 2.0.1 PipingNetworkSegment.SegmentNumber, type: text, mode: value_or_ref, note: 'The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'lines[*].segments[*].NominalDiameterRepresentation', standard: DEXPI 2.0.1, type: text, mode: value_or_ref, note: 'e.g. DN80. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
+  - {path: 'lines[*].segments[*].note', type: text, mode: value}

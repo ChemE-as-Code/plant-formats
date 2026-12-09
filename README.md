@@ -33,7 +33,7 @@ BCF 3.0 for reviews and UCUM for units. Where no standard has a word, the format
 | Process | `pac/components/0.1`: the chemical components | DEXPI MaterialComponent | [components](spec/components.md) |
 | | `pac/simulation-basis/0.2` (profile `pac-process`): thermo method, cases, specs, tears | DEXPI process model ids, CAPE-OPEN | [simulation basis](spec/simulation-basis.md) |
 | P&ID | pyDEXPI's YAML notation (`*.dexpi.yaml`), owned and checked by pyDEXPI | DEXPI 2.0.1 | [plant](spec/plant.md) |
-| Lists and datasheets | `pac/equipment-list/0.1`, `pac/line-list/0.1`, `pac/instrument-list/0.1` | DEXPI 2.0.1 attribute names | [lists](spec/lists.md) |
+| Lists and datasheets | `pac/equipment-list/0.2`, `pac/line-list/0.2`, `pac/instrument-list/0.1`, `pac/special-item-list/0.1` | DEXPI 2.0.1 attribute names | [lists](spec/lists.md) |
 | | `pac/datasheet/0.3` | CFIHOS 2.0 property names | [datasheet](spec/datasheet.md) |
 | | `pac/pipe-classes/0.3` | — | [pipe classes](spec/pipe-classes.md) |
 | Lifecycle | `pac/batchml-recipe/0.2` | ISA-88 / BatchML | [recipe](spec/batchml-recipe.md) |

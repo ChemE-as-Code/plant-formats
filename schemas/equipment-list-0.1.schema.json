@@ -3,11 +3,245 @@
   "$id": "https://raw.githubusercontent.com/ChemE-as-Code/plant-formats/main/schemas/equipment-list-0.1.schema.json",
   "title": "EquipmentList",
   "$defs": {
+    "Dimensions": {
+      "additionalProperties": false,
+      "description": "An item's screening dimensions, for layout, estimates and lifting (added in 0.2). A datasheet\nholds the engineered values; where both give one, they must agree (``pac.value-conflict``).\nThe names are the datasheet's CFIHOS 2.0 property names where CFIHOS has one.",
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
+      "properties": {
+        "provenance": {
+          "anyOf": [
+            {
+              "enum": [
+                "specified",
+                "given",
+                "assumed",
+                "calculated",
+                "estimated"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "draft",
+                "checked",
+                "released"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the dimensions come from, e.g. the sizing rule or tool.",
+          "title": "Source",
+          "x-pac": {
+            "mode": "value"
+          }
+        },
+        "outside diameter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The overall height (envelope).",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "length": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The overall length (envelope); a column or vessel's tangent length is the datasheet's 'length tan tan'.",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "width": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "length"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The overall width (envelope).",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "dry weight": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "mass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        },
+        "lift weight": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity",
+              "x-dimension": "mass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The heaviest single lift at erection.",
+          "x-pac": {
+            "mode": "value",
+            "standard": "pac"
+          }
+        },
+        "head type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. ellipsoidal_2_1, torispherical, hemispherical, flat, cone_roof (as the datasheet's heads).",
+          "title": "Head Type",
+          "x-pac": {
+            "mode": "value",
+            "standard": "pac"
+          }
+        },
+        "support type": {
+          "anyOf": [
+            {
+              "enum": [
+                "legs",
+                "skirt",
+                "ring_foundation",
+                "saddles",
+                "baseplate",
+                "buried",
+                "lugs",
+                "plinth"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "As the datasheet's support type.",
+          "title": "Support Type",
+          "x-pac": {
+            "mode": "value",
+            "standard": "pac"
+          }
+        },
+        "orientation": {
+          "anyOf": [
+            {
+              "enum": [
+                "vertical",
+                "horizontal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orientation",
+          "x-pac": {
+            "mode": "value",
+            "standard": "CFIHOS 2.0 property name"
+          }
+        }
+      },
+      "title": "Dimensions",
+      "type": "object"
+    },
     "Equipment": {
       "additionalProperties": false,
+      "patternProperties": {
+        "^x-[a-z][a-z0-9-]*$": {
+          "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+        }
+      },
       "properties": {
         "id": {
-          "description": "Stable across tag changes; the DEXPI object's id once the P&ID is DEXPI YAML.",
+          "description": "Stable across tag changes; the list's own. A {ref} names the P&ID's object by the P&ID's id.",
           "pattern": "^[a-z][a-z0-9_]*$",
           "title": "Id",
           "type": "string",
@@ -246,6 +480,21 @@
           "x-pac": {
             "mode": "value_or_ref",
             "standard": "DEXPI 2.0.1 (Chamber)"
+          }
+        },
+        "dimensions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Dimensions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Screening dimensions (added in 0.2); the list's own, not the P&ID's.",
+          "x-pac": {
+            "mode": "value"
           }
         }
       },
@@ -566,10 +815,18 @@
     }
   },
   "additionalProperties": false,
-  "description": "A plant's equipment list (``equipment-list.yaml``).",
+  "description": "A plant's equipment list (``equipment-list.yaml``); 0.2 reads 0.1 files.",
+  "patternProperties": {
+    "^x-[a-z][a-z0-9-]*$": {
+      "description": "A tool's extension (x-<tool>): the tool's own data, never validated."
+    }
+  },
   "properties": {
     "schema": {
-      "const": "pac/equipment-list/0.1",
+      "enum": [
+        "pac/equipment-list/0.2",
+        "pac/equipment-list/0.1"
+      ],
       "title": "Schema",
       "type": "string"
     },
@@ -620,15 +877,20 @@
     "pid": {
       "anyOf": [
         {
-          "pattern": "^[a-z][a-z0-9_-]*$",
           "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         {
           "type": "null"
         }
       ],
       "default": null,
-      "description": "The alias of the plant's DEXPI P&ID. Set: the P&ID owns the list's P&ID fields, which are then written only as {ref}.",
+      "description": "The alias of the plant's DEXPI P&ID, or a list of them (one per sheet; a list added in 0.2). Set: the P&ID owns the list's P&ID fields, which are then written only as {ref}.",
       "title": "Pid",
       "x-pac": {
         "mode": "value"

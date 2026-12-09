@@ -10,11 +10,11 @@ sections:
   - {path: instruments, standard: DEXPI 2.0.1 ProcessInstrumentationFunction}
 
 fields:
-  - {path: pid, type: text, mode: value, note: 'The alias of the plant''s DEXPI P&ID. Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'}
+  - {path: pid, type: text, mode: value, note: 'The alias of the plant''s DEXPI P&ID, or a list of them (one per sheet; a list added in 0.2). Set: the P&ID owns the list''s P&ID fields, which are then written only as {ref}.'}
   - {path: description, type: text, mode: value}
   - {path: instruments, type: list, mode: value}
   - {path: 'instruments[*]', type: mapping, mode: value}
-  - {path: 'instruments[*].id', type: text, mode: value, note: Stable across tag changes; the DEXPI object's id once the P&ID is DEXPI YAML.}
+  - {path: 'instruments[*].id', type: text, mode: value, note: 'Stable across tag changes; the list''s own. A {ref} names the P&ID''s object by the P&ID''s id.'}
   - {path: 'instruments[*].note', type: text, mode: value}
   - {path: 'instruments[*].tag', standard: ISA-5.1; DEXPI 2.0.1 ProcessInstrumentationFunctionCategory + ProcessInstrumentationFunctions + ProcessInstrumentationFunctionNumber, type: text, mode: value_or_ref, note: 'Checked against tagging.yaml. The P&ID owns it: a value while the list is its source, a {ref} into the P&ID once the list names it (pid).'}
   - {path: 'instruments[*].service', type: text, mode: value, note: 'What it measures or does, in words.'}
