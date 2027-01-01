@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use plant-formats, please cite it as below."
+title: "plant-formats"
+type: software
+authors:
+  - family-names: Demeyer
+    given-names: Davy
+    affiliation: Acceleer
+  - family-names: Schweidtmann
+    given-names: Artur M.
+    affiliation: Delft University of Technology
+version: 0.4.1
+date-released: 2027-01-01
+license: Apache-2.0
+repository-code: "https://github.com/ChemE-as-Code/plant-formats"
+abstract: >-
+  Shared, standards-based file formats for chemical plants written as code: core types, models,
+  JSON Schema and a conformance suite. The code and schemas are licensed under Apache-2.0; the
+  specification, conformance suite and examples under CC BY 4.0.
+keywords:
+  - DEXPI
+  - CFIHOS
+  - IFC
+  - process engineering
+  - JSON Schema

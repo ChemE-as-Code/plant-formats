@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 (2027-01-01)
+
+`CITATION.cff` names the authors, so a release can be archived on Zenodo and cited. No format or
+API changed.
+
 ## 0.4.0 (2026-12-10)
 
 Vector quantities are core types, and the lists and datasheets have a crosswalk (ADR 0004).
