@@ -10,6 +10,10 @@ authors:
     given-names: Artur M.
     affiliation: Delft University of Technology
 version: 0.4.1
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25868179
+    description: Zenodo DOI for all versions of the software
 date-released: 2027-01-01
 license: Apache-2.0
 repository-code: "https://github.com/ChemE-as-Code/plant-formats"

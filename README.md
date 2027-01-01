@@ -1,5 +1,7 @@
 # plant-formats
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25868179.svg)](https://doi.org/10.5281/zenodo.25868179)
+
 Shared, standards-based file formats for chemical plants written as code: one data model that
 [ChemE-as-Code](https://github.com/ChemE-as-Code) and [Plant as Code](https://github.com/acceleer/plant-as-code)
 both read and write, so a plant described in git is not tied to one tool.
@@ -99,6 +101,12 @@ schema: pac/tagging/0.1
 The shared model and its migration plan were worked out in a comparison of ChemE-as-Code and
 Plant as Code (November–December 2026); the decisions are recorded in
 [docs/adr/0001-shared-formats.md](docs/adr/0001-shared-formats.md).
+
+## Citation
+
+Please cite plant-formats with its Zenodo DOI, which always resolves to the latest version:
+[10.5281/zenodo.25868179](https://doi.org/10.5281/zenodo.25868179). The authors and version are in
+[`CITATION.cff`](CITATION.cff).
 
 ## Licence
 
