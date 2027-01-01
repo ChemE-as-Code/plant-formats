@@ -10,6 +10,7 @@ authors:
     given-names: Artur M.
     affiliation: Delft University of Technology
 version: 0.4.1
+doi: 10.5281/zenodo.25868179
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25868179
